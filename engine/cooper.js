@@ -37,21 +37,21 @@ scene.fog = new THREE.Fog('#0b1326', 40, 260);
 const hemi = new THREE.HemisphereLight('#5d74b8', '#1b1a22', 0.7); scene.add(hemi);
 const key = new THREE.DirectionalLight('#a9bfff', 1.1); key.castShadow = true; key.shadow.mapSize.set(2048, 2048); key.shadow.bias = -0.0006; key.shadow.normalBias = 0.03; scene.add(key, key.target);
 let KEYDIR = V(-0.35, 0.8, -0.5).normalize();
-const SR = await makeStickRig(scene, './assets/rigs/Xbot.glb'); SR.setInkRes(WW, HH);
+const SR = await makeStickRig(scene, './assets/rigs/Xbot.glb'); SR.setInkRes(WW, HH); SR.setInk('#141216'); SR.setFaceRes(2048);   // near-black outlines + sharper faces (2026-11-30 quality pass)
 const post = makePost({ renderer, scene, camera, W: WW, H: HH });
 const U = post.grade.uniforms;
 post.bloomPass.threshold = 0.95; post.bloomPass.strength = 0.45; post.bloomPass.radius = 0.7;
 // a look = grade + lights + sky + fog for one kind of place
 const LOOKS = {
-  night:    { exp: 1.05, sat: 1.05, warm: 0.05, teal: 0.38, con: 1.12, vig: 0.58, mul: [0.97, 1.0, 1.07], rim: '#9fb8ff', hemi: ['#5d74b8', '#1b1a22', 0.7], key: ['#a9bfff', 1.1], fog: ['#0b1326', 40, 320], sky: [[0.10, 0.13, 0.24], [0.015, 0.025, 0.07]], stars: 1 },
-  forest:   { exp: 1.55, sat: 1.0, warm: 0.04, teal: 0.38, con: 1.1, vig: 0.55, mul: [0.96, 1.0, 1.08], rim: '#a8c0ff', hemi: ['#7088c8', '#20242c', 1.3], key: ['#b8c8ff', 1.8], fog: ['#101a2c', 20, 160], sky: [[0.12, 0.15, 0.26], [0.02, 0.03, 0.08]], stars: 1 },
-  storm:    { exp: 1.1, sat: 0.9, warm: 0.0, teal: 0.45, con: 1.15, vig: 0.62, mul: [0.95, 1.0, 1.08], rim: '#a8c0ff', hemi: ['#4c5e86', '#141619', 0.75], key: ['#9fb2d8', 0.7], fog: ['#0d1420', 30, 420], sky: [[0.09, 0.11, 0.16], [0.03, 0.04, 0.07]], stars: 0 },
-  terminal: { exp: 1.05, sat: 1.08, warm: 0.14, teal: 0.12, con: 1.1, vig: 0.55, mul: [1.03, 1.0, 0.95], rim: '#ffe0b0', hemi: ['#e8dcc4', '#5a4a3a', 0.9], key: ['#ffe2b8', 1.3], fog: ['#a9b4bf', 60, 400], sky: [[0.62, 0.67, 0.72], [0.50, 0.56, 0.64]], stars: 0 },
-  cabin:    { exp: 1.05, sat: 1.05, warm: 0.12, teal: 0.18, con: 1.1, vig: 0.58, mul: [1.02, 1.0, 0.97], rim: '#ffe0b0', hemi: ['#d8d0c0', '#3a3028', 0.75], key: ['#ffe8c8', 0.5], fog: ['#7d8794', 60, 500], sky: [[0.55, 0.6, 0.66], [0.42, 0.48, 0.56]], stars: 0 },
-  nightcab: { exp: 1.05, sat: 1.02, warm: 0.12, teal: 0.25, con: 1.12, vig: 0.62, mul: [1.02, 1.0, 0.98], rim: '#ffd9a8', hemi: ['#b8ae9c', '#2a2420', 0.6], key: ['#ffe2c0', 0.35], fog: ['#0d1420', 60, 500], sky: [[0.06, 0.08, 0.14], [0.02, 0.03, 0.06]], stars: 0 },
-  office:   { exp: 1.0, sat: 1.0, warm: 0.12, teal: 0.2, con: 1.14, vig: 0.6, mul: [1.02, 1.0, 0.96], rim: '#ffd9a8', hemi: ['#b8b0a0', '#2a2420', 0.65], key: ['#ffe2c0', 0.6], fog: ['#20242c', 30, 200], sky: [[0.1, 0.12, 0.16], [0.04, 0.05, 0.08]], stars: 0 },
-  day:      { exp: 1.0, sat: 1.12, warm: 0.1, teal: 0.08, con: 1.1, vig: 0.5, mul: [1.02, 1.0, 0.96], rim: '#fff0d0', hemi: ['#bcd4f0', '#6a5c44', 1.0], key: ['#fff0d6', 2.4], fog: ['#b9c9d8', 80, 900], sky: [[0.72, 0.82, 0.92], [0.35, 0.55, 0.85]], stars: 0 },
-  dusk:     { exp: 1.05, sat: 1.1, warm: 0.2, teal: 0.2, con: 1.12, vig: 0.6, mul: [1.04, 0.98, 0.96], rim: '#ffc890', hemi: ['#8a7aa0', '#2a2024', 0.7], key: ['#ffb070', 1.2], fog: ['#4a3a4a', 80, 900], sky: [[0.95, 0.55, 0.32], [0.16, 0.14, 0.3]], stars: 0 },
+  night:    { exp: 1.40, sat: 1.17, warm: 0.05, teal: 0.19, con: 1.07, vig: 0.75, mul: [0.97, 1.0, 1.07], rim: '#9fb8ff', hemi: ['#5d74b8', '#1b1a22', 1.05], key: ['#a9bfff', 1.1], fog: ['#0b1326', 40, 320], sky: [[0.10, 0.13, 0.24], [0.015, 0.025, 0.07]], stars: 1 },
+  forest:   { exp: 1.90, sat: 1.12, warm: 0.04, teal: 0.19, con: 1.05, vig: 0.75, mul: [0.96, 1.0, 1.08], rim: '#a8c0ff', hemi: ['#7088c8', '#20242c', 1.95], key: ['#b8c8ff', 1.8], fog: ['#101a2c', 20, 160], sky: [[0.12, 0.15, 0.26], [0.02, 0.03, 0.08]], stars: 1 },
+  storm:    { exp: 1.45, sat: 1.02, warm: 0.0, teal: 0.23, con: 1.10, vig: 0.75, mul: [0.95, 1.0, 1.08], rim: '#a8c0ff', hemi: ['#4c5e86', '#141619', 1.12], key: ['#9fb2d8', 0.7], fog: ['#0d1420', 30, 420], sky: [[0.09, 0.11, 0.16], [0.03, 0.04, 0.07]], stars: 0 },
+  terminal: { exp: 1.40, sat: 1.20, warm: 0.14, teal: 0.06, con: 1.05, vig: 0.75, mul: [1.03, 1.0, 0.95], rim: '#ffe0b0', hemi: ['#e8dcc4', '#5a4a3a', 1.35], key: ['#ffe2b8', 1.3], fog: ['#a9b4bf', 60, 400], sky: [[0.62, 0.67, 0.72], [0.50, 0.56, 0.64]], stars: 0 },
+  cabin:    { exp: 1.40, sat: 1.17, warm: 0.12, teal: 0.09, con: 1.05, vig: 0.75, mul: [1.02, 1.0, 0.97], rim: '#ffe0b0', hemi: ['#d8d0c0', '#3a3028', 1.12], key: ['#ffe8c8', 0.5], fog: ['#7d8794', 60, 500], sky: [[0.55, 0.6, 0.66], [0.42, 0.48, 0.56]], stars: 0 },
+  nightcab: { exp: 1.40, sat: 1.14, warm: 0.12, teal: 0.12, con: 1.07, vig: 0.75, mul: [1.02, 1.0, 0.98], rim: '#ffd9a8', hemi: ['#b8ae9c', '#2a2420', 0.90], key: ['#ffe2c0', 0.35], fog: ['#0d1420', 60, 500], sky: [[0.06, 0.08, 0.14], [0.02, 0.03, 0.06]], stars: 0 },
+  office:   { exp: 1.35, sat: 1.12, warm: 0.12, teal: 0.10, con: 1.09, vig: 0.75, mul: [1.02, 1.0, 0.96], rim: '#ffd9a8', hemi: ['#b8b0a0', '#2a2420', 0.98], key: ['#ffe2c0', 0.6], fog: ['#20242c', 30, 200], sky: [[0.1, 0.12, 0.16], [0.04, 0.05, 0.08]], stars: 0 },
+  day:      { exp: 1.35, sat: 1.24, warm: 0.1, teal: 0.04, con: 1.05, vig: 0.75, mul: [1.02, 1.0, 0.96], rim: '#fff0d0', hemi: ['#bcd4f0', '#6a5c44', 1.50], key: ['#fff0d6', 2.4], fog: ['#b9c9d8', 80, 900], sky: [[0.72, 0.82, 0.92], [0.35, 0.55, 0.85]], stars: 0 },
+  dusk:     { exp: 1.40, sat: 1.22, warm: 0.2, teal: 0.10, con: 1.07, vig: 0.75, mul: [1.04, 0.98, 0.96], rim: '#ffc890', hemi: ['#8a7aa0', '#2a2024', 1.05], key: ['#ffb070', 1.2], fog: ['#4a3a4a', 80, 900], sky: [[0.95, 0.55, 0.32], [0.16, 0.14, 0.3]], stars: 0 },
 };
 let SKY_U = null, STARS = null, MOONM = null, MOONH = null;
 function setLook(n) { const l = LOOKS[n]; renderer.toneMappingExposure = l.exp; U.uSat.value = l.sat; U.uWarm.value = l.warm; U.uTeal.value = l.teal; U.uCon.value = l.con; U.uVig.value = l.vig; U.uMul.value.set(...l.mul); SR.RIM.col.value.set(l.rim);
@@ -125,21 +125,21 @@ for (const k in FACES) { FSETS.plain[k] = SR.faceTex(big(FACES[k]), false, true)
 function face(c, mood) { const T = FSETS[c.fset || 'plain']; c.faceMesh.material.map = T[mood] || T.calm; }
 
 // ---------- cast ----------
-const base = { headCol: '#ffffff', headR: 0.3, bodyW: 0.82, headInk: 0.004, headInkClean: true, inkPx: 4.5, headLift: 0.78, headFwd: 0.55, flatHead: true, bodyInk: 0.02, headShape: 'rround', roundBottom: true, limbK: 0.6, head: 'ball', face: () => {}, rick: true, shoe: '#111', sole: '#111', armCol: '#3a2418', legCol: '#2b2230', shoeCol: '#3a2b26', flatCloth: true, noodle: true, mitten: true };
-const cooper = SR.build({ ...base, jacket: '#2a2b31', jacket2: '#1e1f24', style: 'tunic', civil: true, details: ['collar', 'tie', 'buttons'], collarCol: '#f2efe6', tieCol: '#0d0d10', btn: '#15151a', armCol: '#26272d', legCol: '#24252b', shoeCol: '#141414' });
-const flo = SR.build({ ...base, bodyW: 0.74, jacket: '#2e6f8e', jacket2: '#245a74', style: 'tunic', civil: true, details: ['collar', 'buttons', 'belt'], collarCol: '#f4f0e6', btn: '#e4c36a', beltCol: '#1d3e52', legCol: '#d9c3a8', shoeCol: '#1d2a36', armCol: '#2e6f8e' });
-const agent = SR.build({ ...base, jacket: '#f0ede4', jacket2: '#d9d4c6', style: 'tunic', civil: true, details: ['tie', 'collar'], tieCol: '#a3271f', collarCol: '#ffffff', armCol: '#f0ede4', legCol: '#3b3a44' });
-const fbi = SR.build({ ...base, jacket: '#6c6a64', jacket2: '#55534e', style: 'tunic', civil: true, details: ['collar', 'tie', 'buttons'], collarCol: '#f2efe6', tieCol: '#2c3550', btn: '#2a2a2a', armCol: '#5e5c57', legCol: '#4a4844' });
-const pilot = SR.build({ ...base, jacket: '#f2f1ec', jacket2: '#dcdad2', style: 'tunic', civil: true, details: ['tie', 'collar'], tieCol: '#15182a', collarCol: '#ffffff', armCol: '#f2f1ec', legCol: '#1e2233' });
-const copilot = SR.build({ ...base, jacket: '#f2f1ec', jacket2: '#dcdad2', style: 'tunic', civil: true, details: ['tie', 'collar'], tieCol: '#15182a', collarCol: '#ffffff', armCol: '#f2f1ec', legCol: '#1e2233' });
-const boy = SR.build({ ...base, jacket: '#e3a33a', jacket2: '#c4862a', pattern: ['hstripes', '#a3271f'], style: 'tunic', civil: true, details: [], hat: 'cap', hatCol: '#2a5aa6', legCol: '#3c5a86', shoeCol: '#f0ede4', armCol: '#e3a33a' });
+const base = { headCol: '#ffffff', headR: 0.3, bodyW: 0.82, headInk: 0.004, headInkClean: true, inkPx: 4.5, headLift: 0.78, headFwd: 0.55, flatHead: true, bodyInk: 0.02, headShape: 'rround', roundBottom: true, limbK: 0.6, head: 'ball', face: () => {}, rick: true, shoe: '#111', sole: '#111', armCol: '#17151a', legCol: '#17151a', shoeCol: '#141216', flatCloth: true, noodle: true, mitten: false, limbK: 0.5 };
+const cooper = SR.build({ ...base, jacket: '#2a2b31', jacket2: '#1e1f24', style: 'tunic', civil: true, details: ['collar', 'tie', 'buttons'], collarCol: '#f2efe6', tieCol: '#0d0d10', btn: '#15151a', shoeCol: '#141414' });
+const flo = SR.build({ ...base, bodyW: 0.74, jacket: '#2e6f8e', jacket2: '#245a74', style: 'tunic', civil: true, details: ['collar', 'buttons', 'belt'], collarCol: '#f4f0e6', btn: '#e4c36a', beltCol: '#1d3e52', shoeCol: '#1d2a36' });
+const agent = SR.build({ ...base, jacket: '#f0ede4', jacket2: '#d9d4c6', style: 'tunic', civil: true, details: ['tie', 'collar'], tieCol: '#a3271f', collarCol: '#ffffff' });
+const fbi = SR.build({ ...base, jacket: '#6c6a64', jacket2: '#55534e', style: 'tunic', civil: true, details: ['collar', 'tie', 'buttons'], collarCol: '#f2efe6', tieCol: '#2c3550', btn: '#2a2a2a' });
+const pilot = SR.build({ ...base, jacket: '#f2f1ec', jacket2: '#dcdad2', style: 'tunic', civil: true, details: ['tie', 'collar'], tieCol: '#15182a', collarCol: '#ffffff' });
+const copilot = SR.build({ ...base, jacket: '#f2f1ec', jacket2: '#dcdad2', style: 'tunic', civil: true, details: ['tie', 'collar'], tieCol: '#15182a', collarCol: '#ffffff' });
+const boy = SR.build({ ...base, jacket: '#e3a33a', jacket2: '#c4862a', pattern: ['hstripes', '#a3271f'], style: 'tunic', civil: true, details: [], hat: 'cap', hatCol: '#2a5aa6', shoeCol: '#f0ede4' });
 const PAX = [['#7a4a2a', '#5e3820', '#3b3a44'], ['#3f6a4a', '#2e5038', '#2b2b30'], ['#8a3a5a', '#6c2c46', '#2b2230'], ['#c7b28a', '#a8946e', '#4a4038'], ['#40507a', '#2f3c5e', '#2b2b30'], ['#9a6a3a', '#7c522a', '#3a3a3a']]
-  .map(([j, j2, lg], i) => SR.build({ ...base, jacket: j, jacket2: j2, style: 'tunic', civil: true, details: i % 2 ? ['collar', 'buttons'] : ['collar'], collarCol: '#efe8d8', btn: '#2a2a2a', legCol: lg, armCol: j }));
+  .map(([j, j2, lg], i) => SR.build({ ...base, jacket: j, jacket2: j2, style: 'tunic', civil: true, details: i % 2 ? ['collar', 'buttons'] : ['collar'], collarCol: '#efe8d8', btn: '#2a2a2a' }));
 const ALL = [cooper, flo, agent, fbi, pilot, copilot, boy, ...PAX];
 cooper.root.scale.setScalar(0.8); flo.root.scale.setScalar(0.72); agent.root.scale.setScalar(0.78); fbi.root.scale.setScalar(0.8); pilot.root.scale.setScalar(0.78); copilot.root.scale.setScalar(0.76); boy.root.scale.setScalar(0.5);
 PAX.forEach((c, i) => c.root.scale.setScalar(0.72 + (i % 3) * 0.04));
 ALL.forEach((c, i) => { c.phase = i * 0.37; c.root.rotation.order = 'YXZ'; face(c, 'calm'); c.tint = c.hm.material.uniforms.base.value.clone(); });
-const inkHull = () => new THREE.MeshBasicMaterial({ color: '#2a1612', side: THREE.BackSide });
+const inkHull = () => new THREE.MeshBasicMaterial({ color: '#141216', side: THREE.BackSide });
 function addTo(c, mesh, ink = 1.06) { c.head.add(mesh); if (ink) { const h = new THREE.Mesh(mesh.geometry, inkHull()); h.scale.setScalar(ink); mesh.add(h); } return mesh; }
 function addHair(c, col, o = {}) { const r = 0.3, m = SR.toon(col, { rim: 0.35, kick: 0.15 });
   const cap = new THREE.Mesh(new THREE.SphereGeometry(r * 1.05, 40, 20, 0, Math.PI * 2, 0, o.theta || 1.35), m); cap.rotation.x = -(o.tilt ?? 0.55); cap.scale.set(1.04, 1.0, 1.0); addTo(c, cap, 1.03);
@@ -255,6 +255,8 @@ const TM_ = { counter: V(0, 0, -3.2) };
   const pt2 = canvasTex(256, 384, (g) => { g.fillStyle = '#2a4a7a'; g.fillRect(0, 0, 256, 384); g.fillStyle = '#e8f0ff'; g.beginPath(); g.moveTo(40, 300); g.lineTo(128, 120); g.lineTo(216, 300); g.fill(); g.fillStyle = '#fff'; g.font = '40px Anton'; g.textAlign = 'center'; g.fillText('SEE ALASKA', 128, 60); });
   const pst2 = plane(1.2, 1.8, texMat(pt2), G); pst2.position.set(-11.83, 2.6, 1); pst2.rotation.y = Math.PI / 2;
 }
+{ const cs = [['#7a3a22', -1.6, -2.9, 0.6], ['#2f5a7a', -2.2, -2.7, 0.5], ['#c9a46a', 2.2, -2.6, 0.45], ['#4a4a3a', -5.6, 1.6, 0.55], ['#8a2a3a', 6.5, -1.0, 0.5]];
+  for (const [c, x, z, h] of cs) { const b = box(0.45, h, 0.2, std(c, { r: 0.6 }), x, h / 2, z, TERM); b.rotation.y = x * 0.7; box(0.14, 0.04, 0.03, std('#1a1a1a'), x, h + 0.03, z, TERM).rotation.y = x * 0.7; } }
 // cash on the counter + the ticket (DAN COOPER)
 const CASH = new THREE.Group(); scene.add(CASH);
 const billTex = canvasTex(512, 220, (g) => { g.fillStyle = '#cfdcc0'; g.fillRect(0, 0, 512, 220); g.strokeStyle = '#2f5a3a'; g.lineWidth = 10; g.strokeRect(10, 10, 492, 200); g.fillStyle = '#2f5a3a'; g.font = '64px Anton'; g.fillText('20', 30, 84); g.fillText('20', 420, 196); g.beginPath(); g.ellipse(256, 110, 62, 78, 0, 0, 7); g.fillStyle = '#9fb894'; g.fill(); g.strokeStyle = '#2f5a3a'; g.lineWidth = 5; g.stroke(); g.fillStyle = '#2f5a3a'; g.font = '30px InterB'; g.textAlign = 'center'; g.fillText('TWENTY DOLLARS', 256, 205); g.fillStyle = '#2a6a3a'; g.font = '30px InterB'; g.fillText('L 03311625 B', 120, 50); });
@@ -339,7 +341,7 @@ const SEATZ = { A: -1.36, B: -0.92, C: -0.48, D: 0.48, E: 0.92, F: 1.36 };
   PP.seatPos = {}; const seat = (x, z, k) => { const g = new THREE.Group(); g.position.set(x, 0, z); P.add(g); const m = k % 3 === 1 ? fab2 : fab;
     box(0.5, 0.12, 0.44, m, 0, 0.42, 0, g); const bk = box(0.12, 0.72, 0.44, m, -0.25, 0.8, 0, g); bk.rotation.z = 0.1; box(0.13, 0.2, 0.36, cover, -0.27, 1.06, 0, g, { cast: false }).rotation.z = 0.1; box(0.05, 0.4, 0.05, frame, 0, 0.2, 0, g, { cast: false });
     for (const s of [-1, 1]) box(0.42, 0.04, 0.05, pl, 0.0, 0.62, s * 0.24, g, { cast: false }); return g; };
-  for (let n = 1; n <= 19; n++) for (const [L_, z] of Object.entries(SEATZ)) { seat(ROWX(n), z, n); PP.seatPos[n + L_] = V(ROWX(n), 0, z); }
+  PP.rowG = {}; for (let n = 1; n <= 19; n++) for (const [L_, z] of Object.entries(SEATZ)) { (PP.rowG[n] ||= []).push(seat(ROWX(n), z, n)); PP.seatPos[n + L_] = V(ROWX(n), 0, z); }
   // overhead bins with row numbers, ceiling light strip, reading lights
   const binM = std('#ece6d8', { r: 0.7, extra: { emissive: new THREE.Color('#3a342a') } });
   for (const sd of [-1, 1]) { const b = box(17.5, 0.36, 0.6, binM, -1.4, 2.0, sd * 1.12, P, { cast: false }); b.rotation.x = sd * 0.35; }
@@ -548,7 +550,7 @@ function onBone(obj, c, bone, off = V(0, 0, 0), rot = null) { c.root.updateMatri
 // ---------- camera, shots ----------
 let focus = V(0, 1, 0), shadowR = 12, dofOn = null;
 function look(p, tg, fov = 45, roll = 0) { camera.position.copy(p); camera.up.set(0, 1, 0); camera.lookAt(tg); if (roll) camera.rotateZ(roll); camera.fov = fov; camera.aspect = WW / HH; camera.updateProjectionMatrix(); focus = tg.clone(); }
-const dof = (dist, a = 0.01) => { dofOn = [dist, a]; };
+const dof = (dist, a = 0.01) => { dofOn = [dist, a]; }; const dofA = (a = 0.01) => dof(camera.position.distanceTo(focus), a);
 const hand = (t, a = 1) => V(Math.sin(t * 0.9) * 0.02 * a + Math.sin(t * 1.7 + 1) * 0.01 * a, Math.sin(t * 1.1 + 2) * 0.015 * a, 0);
 const shake = (t, a) => V(Math.sin(t * 37) * a + Math.sin(t * 23 + 1) * a * 0.6, Math.sin(t * 41 + 2) * a, Math.sin(t * 29 + 3) * a * 0.5);
 const SHOTS = []; const shot = (t0, fn, o = {}) => SHOTS.push({ t0, fn, look: 'night', ...o });
@@ -556,7 +558,7 @@ let OV = null;
 function resetScene() { ALL.forEach(c => { c.root.visible = false; c.root.rotation.set(0, 0, 0); c.hm.material.uniforms.base.value.copy(c.tint); });
   PROPLIST.forEach(o => (o.visible = false)); CHUTE.visible = false; PP.copy.visible = false; PP.flash.visible = false; PP.stamp.visible = false; BEAMS.forEach(b => (b.m.visible = b.sp.visible = false));
   PLANE.visible = true; planeAt(V(PARK.x, PP.groundY, 0)); PP.stair(0); planeNight(0); PP.doorOpen.visible = false; PP.land.forEach(l => (l.intensity = 0)); PP.belly.intensity = 0; PP.cabL.forEach(l => (l.intensity = 7)); PP.aftL.intensity = 2.5; PP.wallM.emissive.set('#9aa6b4'); PP.wsIn.material.color.set('#7b8794');
-  PP.flood.forEach(f => (f.intensity = 900)); PROP.openCase(0); BOAT.visible = true; BUNDLES.children.forEach(c => { c.visible = true; c.position.copy(c.userData.p0); });
+  PP.flood.forEach(f => (f.intensity = 900)); PROP.openCase(0); BOAT.visible = true; Object.values(PP.rowG).flat().forEach(g => (g.visible = true)); BUNDLES.children.forEach(c => { c.visible = true; c.position.copy(c.userData.p0); });
   dofOn = null; shadowR = 12; OV = null; U.uFade.value = 0; camera.up.set(0, 1, 0); KEYDIR = V(-0.35, 0.8, -0.5).normalize(); }
 function beacon(t) { const on = (t * 1.1) % 1 < 0.12; PP.beacon.visible = PP.beaconH.visible = on; PP.beacon2.visible = (t * 1.1 + 0.5) % 1 < 0.12; }
 // 2D overlays
@@ -574,6 +576,7 @@ function cabin(t, o = {}) { planeAt(V(-2000, 400, 0)); PP.wallM.emissive.set(o.w
   if (o.pax !== false) [['13A', 0], ['14E', 1], ['15B', 2], ['16F', 3], ['17D', 4], ['12C', 5]].forEach(([s, i]) => { const c = PAX[i]; const P = PP.seatPos[s]; place(c, PW(P.x + 0.05, 0, P.z), Math.PI / 2); sit(c, t, PW(0, 0.48, 0).y, PW(0, 0, 0).y); face(c, i % 2 ? 'calm' : 'listen'); headTurn(c, Math.sin(t * 0.3 + i) * 0.15, 0.1); }); }
 function seatCooper(t, mood = 'calm', o = {}) { const P = PP.seatPos['18C']; place(cooper, PW(P.x + 0.05, 0, P.z), Math.PI / 2); sit(cooper, t, PW(0, 0.48, 0).y, PW(0, 0, 0).y, { noArms: o.noArms, lean: o.lean }); face(cooper, mood); return cooper; }
 function floStand(t, P, ry, mood = 'calm') { place(flo, P, ry); idle(flo, t); face(flo, mood); }
+const AIS = (dx, h, dz = 0.08) => PW(ROWX(18) + dx, h, dz); const hideRow = n => PP.rowG[n].forEach(g => (g.visible = false));
 const AISLE18 = () => PW(ROWX(18) + 0.15, 0, -0.05);
 const COOPH = () => headC(cooper);
 
@@ -603,7 +606,7 @@ shot(L(1), (t) => { const u = eio(u01(t, L(1), L(2))); terminal(t, { s: Math.max
 // a quiet man in a dark suit and black tie: low tilt up as he walks toward us
 const T2B = wt(2, 'walked');
 shot(L(2), (t) => { const u = u01(t, L(2), T2B); const s = lerp(2.0, 5.6, u); terminal(t, { s }); const H = headC(cooper), B = SR.wp(cooper.bone('Hips'));
-  const P = cooper.root.position.clone().addScaledVector(FWD(cooper), 2.2).add(V(0.3, 0.35, 0)); look(P, vl(B.clone().add(V(0, -0.2, 0)), H, eio(u)), 40); dof(2.2, 0.01); }, { look: 'terminal' });
+  const P = cooper.root.position.clone().addScaledVector(FWD(cooper), 3.4).add(V(0.4, 0.6, 0)); look(P, vl(B.clone().add(V(0, -0.1, 0)), H.clone().add(V(0, -0.4, 0)), eio(u)), 42); dofA(0.008); }, { look: 'terminal' });
 // walked up to an airline counter in Portland, Oregon
 shot(T2B, (t) => { const u = u01(t, T2B, L(3)); terminal(t, { s: lerp(5.6, CLEN, eio(clamp(u * 1.3))) }); headLook(agent, headC(cooper), 0.7);
   look(V(lerp(-2.4, -2.0, u), 1.6, lerp(2.8, 2.3, u)), V(0.7, 1.2, -2.6), 42); dof(5, 0.004); OV = cardOV('PORTLAND, OREGON', T2B + 0.3, L(3) - 0.05, 0.14, 92, '#f4ead2'); }, { look: 'terminal' });
@@ -611,7 +614,7 @@ shot(T2B, (t) => { const u = u01(t, T2B, L(3)); terminal(t, { s: lerp(5.6, CLEN,
 shot(L(3), (t) => { const u = u01(t, L(3), L(4)); terminal(t, { aMood: 'listen' }); PROP.case.visible = false; const C = V(0.4, 1.115, -3.35);
   arm(cooper, 'Right', vl(Lw(cooper, -0.2, 0.9, 0.25), C.clone().add(V(0.05, 0.03, 0.05)), eio(clamp(u * 2.2)))); CASH.visible = true; CASH.position.copy(vl(handP(cooper).add(V(0, -0.02, 0)), C, clamp((u - 0.4) * 3))); CASH.position.y = Math.max(CASH.position.y, 1.113);
   arm(agent, 'Right', vl(Lw(agent, 0.2, 0.9, 0.25), C.clone().add(V(-0.12, 0.05, -0.1)), eio(u01(u, 0.55, 0.9)))); headLook(agent, C, 0.8); headLook(cooper, C, 0.6);
-  look(V(lerp(2.3, 2.0, u), 1.6, -1.5), V(0.4, 1.2, -3.3), 40); OV = cardOV('ONE WAY · CASH', L(3) + 0.6, L(4) - 0.05, 0.14, 84); }, { look: 'terminal' });
+  look(V(lerp(3.0, 2.7, u), 1.7, -0.6), V(0.4, 1.0, -3.3), 44); OV = cardOV('ONE WAY · CASH', L(3) + 0.6, L(4) - 0.05, 0.14, 84); }, { look: 'terminal' });
 // Northwest Orient, Flight 305: the departures board
 shot(L(4), (t) => { const u = eio(u01(t, L(4), L(5))); terminal(t); const B = V(-6.5, 3.6, -6.33); look(B.clone().add(V(lerp(0.9, 0.3, u), lerp(-0.6, -0.2, u), lerp(3.6, 2.4, u))), B.clone().add(V(0.0, lerp(0.1, 0.17, u), 0)), 34); dof(lerp(3.7, 2.5, u), 0.01);
   OV = cardOV('FLIGHT 305 · SEATTLE', L(4) + 0.4, L(5) - 0.05, 0.8, 76, '#ffcf3a'); }, { look: 'terminal' });
@@ -620,7 +623,7 @@ shot(L(5), (t) => { const u = u01(t, L(5), L(6)); terminal(t, { noCase: true });
   arm(agent, 'Right', TKT.position.clone().add(V(-0.08, 0.03, -0.03))); look(TKT.position.clone().add(V(0.02, lerp(0.6, 0.45, eio(u)), 0.2)), TKT.position, 34); dof(lerp(0.63, 0.49, eio(u)), 0.015); }, { look: 'terminal' });
 // ===== 2. seat 18C =====
 shot(L(6), (t) => { const u = u01(t, L(6), wt(6, 'at')); cabin(t); seatCooper(t, 'calm'); PROP.case.visible = true; PROP.case.position.copy(PW(ROWX(18) + 0.1, 0.02, -0.7)); PROP.case.rotation.set(Math.PI / 2, 0, Math.PI / 2); PROP.case.rotation.set(0, 0, 0);
-  const H = COOPH(); look(PW(ROWX(18) + lerp(1.6, 1.3, u), 1.75, 0.35), H.clone().add(V(-0.2, -0.05, 0)), 40); dof(1.6, 0.012); OV = cardOV('SEAT 18C', L(6) + 0.4, wt(6, 'at'), 0.14, 104, '#ffcf3a'); }, { look: 'cabin' });
+  const H = COOPH(); hideRow(17); look(AIS(lerp(2.9, 2.5, u), 1.5), H.clone().add(V(0, -0.45, 0)), 44); dofA(0.008); OV = cardOV('SEAT 18C', L(6) + 0.4, wt(6, 'at'), 0.14, 104, '#ffcf3a'); }, { look: 'cabin' });
 // at the back of the plane: long lens down the aisle from the front
 shot(wt(6, 'at'), (t) => { const u = u01(t, wt(6, 'at'), L(7)); cabin(t); seatCooper(t); look(PW(lerp(6.4, 5.6, u), 1.55, 0.05), PW(-9, 1.1, -0.35), 28); dof(14, 0.003); }, { look: 'cabin' });
 // ordered a bourbon and soda: Florence hands it over
@@ -628,13 +631,13 @@ const FLO18 = () => PW(ROWX(18) + 0.1, 0, 0.12);
 shot(L(7), (t) => { const u = u01(t, L(7), wt(7, 'lit')); cabin(t); seatCooper(t, 'calm'); floStand(t, FLO18(), Math.PI - 0.3, 'soft'); const G = PW(ROWX(18) + 0.3, 1.05, -0.3);
   arm(flo, 'Left', vl(Lw(flo, 0.25, 0.9, 0.2), G, eio(clamp(u * 2.2)))); arm(cooper, 'Right', vl(Lw(cooper, -0.2, 0.5, 0.25), G.clone().add(V(0.0, 0.0, -0.05)), eio(u01(u, 0.35, 0.7))));
   PROP.glass.visible = true; PROP.glass.position.copy(handP(u > 0.55 ? cooper : flo, u > 0.55 ? 'Right' : 'Left').add(V(0, 0.05, 0))); headLook(cooper, headC(flo), 0.6); headLook(flo, COOPH(), 0.6);
-  const M = COOPH().lerp(headC(flo), 0.5); look(M.clone().add(PDIR(2.4, 0.25, 0.25)), M.clone().add(V(0, -0.25, 0)), 44); dof(2.4, 0.01); OV = cardOV('BOURBON & SODA', L(7) + 0.3, wt(7, 'lit') - 0.1, 0.14, 84); }, { look: 'cabin' });
+  const M = COOPH().lerp(headC(flo), 0.5); hideRow(17); look(AIS(3.1, 1.55, 0.25), M.clone().add(V(0, -0.4, 0)), 46); dofA(0.008); OV = cardOV('BOURBON & SODA', L(7) + 0.3, wt(7, 'lit') - 0.1, 0.14, 84); }, { look: 'cabin' });
 // and lit a cigarette: close, lighter flame, smoke
 shot(wt(7, 'lit'), (t) => { const u = u01(t, wt(7, 'lit'), L(8)); cabin(t, { pax: false }); seatCooper(t, 'calm'); const H = COOPH(); const mouth = H.clone().add(PDIR(0.27, -0.12, 0.02));
   arm(cooper, 'Right', mouth.clone().add(PDIR(0.1, -0.05, 0.08))); onBone(PROP.cig, cooper, 'RightHand', V(0, 0.06, 0.05), [0, Math.PI / 2, 0]); PROP.cig.position.copy(mouth.clone().add(PDIR(0.035, 0, 0))); PROP.cig.quaternion.copy(PLANE.quaternion);
   if (u < 0.45) { arm(cooper, 'Left', mouth.clone().add(PDIR(0.12, -0.06, -0.05))); PROP.flame.visible = true; PROP.flame.position.copy(mouth.clone().add(PDIR(0.075, -0.01, 0))); PROP.flame.scale.setScalar(0.06 + Math.sin(t * 40) * 0.01); }
   PROP.glass.visible = true; PROP.glass.position.copy(PW(ROWX(18) + 0.05, 0.69, -0.24)); smokeFrom(PROP.cig.position.clone().add(PDIR(0.04, 0, 0)), t, u01(u, 0.3, 0.6));
-  look(H.clone().add(PDIR(lerp(1.4, 1.2, eio(u)), 0.28, 0.55)), H.clone().add(V(0, -0.1, 0)), 36); dof(lerp(1.5, 1.3, eio(u)), 0.016); }, { look: 'cabin' });
+  hideRow(17); look(AIS(lerp(2.3, 2.0, eio(u)), 1.5, 0.15), H.clone().add(V(0, -0.3, 0)), 40); dofA(0.01); }, { look: 'cabin' });
 // nobody noticed him: over the passengers' heads, he's a small dark shape at the back
 shot(L(8), (t) => { const u = u01(t, L(8), L(9)); cabin(t); seatCooper(t, 'calm'); PROP.cig.visible = true; PROP.cig.position.copy(COOPH().add(PDIR(0.3, -0.12, 0.02))); PROP.cig.quaternion.copy(PLANE.quaternion); smokeFrom(PROP.cig.position, t, 0.7);
   look(PW(lerp(-2.5, -4.5, eio(u)), 1.75, 0.9), PW(-8.7, 1.1, -0.45), 34); dof(PW(-3.5, 1.75, 0.9).distanceTo(PW(-8.7, 1.1, -0.45)), 0.008); }, { look: 'cabin' });
@@ -647,25 +650,25 @@ shot(L(9), (t) => { const u = u01(t, L(9), T9); const x = PARK.x - 140 + u * 120
 shot(T9, (t) => { const u = u01(t, T9, L(10)); cabin(t); seatCooper(t, 'calm'); floStand(t, FLO18(), Math.PI - 0.3, 'calm'); const N = vl(Lw(cooper, -0.15, 0.55, 0.3), headC(flo).add(V(0, -0.42, 0)).lerp(COOPH(), 0.45), eio(clamp(u * 1.8)));
   arm(cooper, 'Right', N); PROP.note.visible = true; PROP.note.position.copy(handP(cooper).add(V(0, 0.04, 0))); PROP.note.lookAt(headC(flo)); if (u > 0.6) arm(flo, 'Left', N.clone().add(V(0.02, 0.02, 0.03)));
   headLook(flo, PROP.note.position, 0.5); headLook(cooper, headC(flo), 0.7);
-  look(PW(ROWX(18) + 1.9, 1.95, 0.3), vl(COOPH(), headC(flo), 0.5).add(V(0, -0.25, 0)), 40); dof(1.8, 0.01); OV = both(cardOV('FLORENCE SCHAFFNER', wt(9, 'florence') - 0.1, L(10), 0.8, 70, '#f4ead2'), cardOV('FLIGHT ATTENDANT', wt(9, 'florence'), L(10), 0.845, 44, '#ffcf3a', 'InterB')); }, { look: 'cabin' });
+  hideRow(17); look(AIS(3.2, 1.7, 0.3), vl(COOPH(), headC(flo), 0.5).add(V(0, -0.45, 0)), 46); dofA(0.008); OV = both(cardOV('FLORENCE SCHAFFNER', wt(9, 'florence') - 0.1, L(10), 0.8, 70, '#f4ead2'), cardOV('FLIGHT ATTENDANT', wt(9, 'florence'), L(10), 0.845, 44, '#ffcf3a', 'InterB')); }, { look: 'cabin' });
 // thinking it was just a passenger's phone number: she smiles
 const T10 = wt(10, 'she');
 shot(L(10), (t) => { const u = u01(t, L(10), T10); cabin(t); seatCooper(t, 'calm'); floStand(t, FLO18(), Math.PI - 0.3, u > 0.3 ? 'soft' : 'calm'); const H = headC(flo); arm(flo, 'Left', H.clone().add(V(0, -0.4, 0)).addScaledVector(FWD(flo), 0.3)); PROP.note.visible = true; PROP.note.position.copy(handP(flo, 'Left').add(V(0, 0.04, 0))); PROP.note.lookAt(H);
-  headTurn(flo, -0.2, 0.15); look(H.clone().add(PDIR(lerp(1.75, 1.5, eio(u)), 0.05, 0.0)), H.clone().add(V(0, -0.08, 0)), 34); dof(1.6, 0.014);
+  headTurn(flo, -0.2, 0.15); hideRow(17); look(H.clone().add(PDIR(lerp(2.8, 2.4, eio(u)), 0.0, 0.0)), H.clone().add(V(0, -0.45, 0)), 42); dofA(0.01);
   OV = cardOV('"PROBABLY HIS PHONE NUMBER."', L(10) + 0.4, T10, 0.15, 58, '#f4ead2', 'InterB'); }, { look: 'cabin' });
 // she put it in her pocket without reading it
 shot(T10, (t) => { const u = u01(t, T10, L(11)); cabin(t); seatCooper(t, 'calm'); floStand(t, FLO18(), Math.PI - 0.3, 'soft'); const pk = Lw(flo, 0.18, 0.62, 0.18); arm(flo, 'Left', vl(Lw(flo, 0.15, 0.95, 0.35), pk, eio(clamp(u * 1.6)))); PROP.note.visible = u < 0.62; PROP.note.position.copy(handP(flo, 'Left').add(V(0, 0.03, 0))); PROP.note.lookAt(pk.clone().add(V(0, 1, 0)));
-  const P = Lw(flo, 0.1, 0.75, 0); look(P.clone().add(PDIR(2.1, 0.45, 0.05)), P.clone().add(V(0, 0.2, 0)), 40); dof(2.1, 0.012); }, { look: 'cabin' });
+  const P = Lw(flo, 0.1, 0.75, 0); hideRow(17); look(P.clone().add(PDIR(2.8, 0.4, 0.05)), P.clone().add(V(0, 0.1, 0)), 42); dofA(0.008); }, { look: 'cabin' });
 // he leaned closer and said quietly
 shot(L(11), (t) => { const u = u01(t, L(11), L(12)); cabin(t); seatCooper(t, 'serious', { lean: -0.06 - 0.2 * eio(u) }); floStand(t, FLO18(), Math.PI - 0.3, 'calm'); headLook(cooper, headC(flo), 0.8); headLook(flo, COOPH(), 0.5);
-  const M = vl(COOPH(), headC(flo), 0.5), P = M.clone().add(PDIR(lerp(1.7, 1.4, eio(u)), 0.15, 0.3)); look(P, M.clone().add(V(0, -0.1, 0)), 36); dof(P.distanceTo(M), 0.012); }, { look: 'cabin' });
+  const M = vl(COOPH(), headC(flo), 0.5), P = M.clone().add(PDIR(lerp(1.7, 1.4, eio(u)), 0.15, 0.3)); hideRow(17); look(AIS(lerp(3.0, 2.6, eio(u)), 1.55, 0.25), M.clone().add(V(0, -0.4, 0)), 44); dofA(0.008); }, { look: 'cabin' });
 // "Miss, you'd better look at that note." ECU Cooper, glasses
 const T12 = wt(12, 'i');
 shot(L(12), (t) => { const u = u01(t, L(12), T12); cabin(t, { pax: false }); seatCooper(t, talking(12, t) ? 'serioust' : 'serious', { lean: -0.26 }); floStand(t, FLO18(), Math.PI - 0.3, 'calm'); headLook(cooper, headC(flo), 0.8);
-  const H = COOPH(); look(H.clone().add(PDIR(lerp(1.15, 1.0, u), 0.03, 0.62)), H.clone().add(V(0, -0.05, 0)), 34); dof(1.25, 0.018); }, { look: 'cabin' });
+  const H = COOPH(); hideRow(17); look(AIS(lerp(2.2, 1.9, u), 1.45, 0.2), H.clone().add(V(0, -0.3, 0)), 40); dofA(0.01); }, { look: 'cabin' });
 // "I have a bomb." Florence: snap zoom + dutch
 shot(T12, (t) => { const u = u01(t, T12, L(13)); cabin(t, { pax: false }); seatCooper(t, 'serious', { lean: -0.26 }); floStand(t, FLO18(), Math.PI - 0.3, u > 0.35 ? 'shock' : 'wide'); headLook(flo, COOPH(), 0.5); const H = headC(flo);
-  const z = eio(clamp(u * 5)); look(H.clone().add(PDIR(lerp(2.2, 1.45, z), 0.03, -0.05)), H.clone().add(V(0, -0.05, 0)), lerp(38, 32, z), lerp(0, -0.12, z)); dof(lerp(2.2, 1.47, z), 0.016); OV = cardOV('"I HAVE A BOMB."', T12 + 0.1, L(13) - 0.05, 0.16, 92, '#ff4a3a'); }, { look: 'cabin' });
+  const z = eio(clamp(u * 5)); hideRow(17); look(H.clone().add(PDIR(lerp(3.2, 2.1, z), -0.05, -0.05)), H.clone().add(V(0, lerp(-0.5, -0.3, z), 0)), lerp(44, 38, z), lerp(0, -0.1, z)); dofA(0.01); OV = cardOV('"I HAVE A BOMB."', T12 + 0.1, L(13) - 0.05, 0.16, 92, '#ff4a3a'); }, { look: 'cabin' });
 // he opened his briefcase: top-down on his lap
 const LAP = () => Lw(cooper, 0, 0.52, 0.3);
 function caseOnLap(k) { PROP.case.visible = true; const P = LAP(); PROP.case.position.copy(P); PROP.case.quaternion.copy(cooper.root.quaternion); PROP.case.rotateY(Math.PI); PROP.openCase(k);
@@ -677,7 +680,7 @@ shot(L(14), (t) => { const u = u01(t, L(14), L(15)); cabin(t, { pax: false }); s
   look(C.localToWorld(V(lerp(-0.02, 0.16, eio(u)), 0.38, -0.12)), at, 34); dof(0.4, 0.03); OV = both(cardOV('RED CYLINDERS', wt(14, 'red'), L(15), 0.13, 74, '#ff4a3a'), cardOV('WIRES · A BATTERY', wt(14, 'wires'), L(15), 0.185, 60, '#f4ead2', 'InterB')); }, { look: 'cabin' });
 // his demands were simple: Cooper calm, close; the demands stack up as cards
 shot(L(15), (t) => { const u = u01(t, L(15), L(17)); cabin(t, { pax: false }); seatCooper(t, 'calm'); caseOnLap(1); floStand(t, FLO18(), Math.PI - 0.3, 'pale'); headLook(cooper, headC(flo), 0.6);
-  const H = COOPH(), dz = lerp(1.6, 1.3, eio(u)); look(H.clone().add(PDIR(dz * 0.8, 0.08, Math.min(0.65, dz * 0.45))), H.clone().add(V(0, -0.12, 0)), 36); dof(dz, 0.016);
+  const H = COOPH(), dz = lerp(1.6, 1.3, eio(u)); hideRow(17); look(AIS(dz * 1.6, 1.5, 0.2), H.clone().add(V(0, -0.35, 0)), 42); dofA(0.01);
   OV = both(cardOV('$200,000 CASH', wt(16, 'two'), L(17), 0.11, 96, '#7dff7a'), cardOV('4 PARACHUTES', wt(16, 'four'), L(17), 0.18, 84, '#f4ead2'), cardOV('A FUEL TRUCK', wt(16, 'fuel'), L(17), 0.245, 84, '#ffcf3a')); }, { look: 'cabin' });
 // ===== 4. Seattle: the money, the passengers =====
 function seattle(t) { planeAt(V(PARK.x, PP.groundY, 0)); planeNight(1); beacon(t); }
@@ -734,8 +737,8 @@ shot(L(26), (t) => { const u = u01(t, L(26), L(27)); cabin(t, { pax: false, win:
   const P = PROP.tie.position; look(P.clone().add(PDIR(lerp(0.5, 0.3, eio(u)), lerp(1.0, 0.6, eio(u)), 0.7)), P, 36); dof(lerp(1.3, 0.95, eio(u)), 0.016); OV = cardOV('HIS TIE WAS ALL HE LEFT', wt(26, 'along'), L(27), 0.15, 60, '#f4ead2', 'InterB'); }, { look: 'nightcab' });
 // ===== 8. the manhunt =====
 // the FBI launched one of the biggest manhunts in its history: the sketch on the wall
-shot(L(27), (t) => { const u = u01(t, L(27), L(28)); const S = V(OFF.x - 1.85, 1.9, -3.37); place(fbi, V(OFF.x - 1.5, 0, -2.6), Math.PI + 0.3); idle(fbi, t); face(fbi, 'serious'); headLook(fbi, S, 0.8);
-  look(S.clone().add(V(lerp(0.9, 0.25, eio(u)), lerp(-0.25, -0.05, u), lerp(2.6, 1.3, eio(u)))), S.clone().add(V(0, 0.0, 0)), 34); dof(lerp(2.7, 1.33, eio(u)), 0.014); OV = cardOV('THE MANHUNT', L(27) + 0.2, L(28), 0.13, 104); }, { look: 'office' });
+shot(L(27), (t) => { const u = u01(t, L(27), L(28)); const S = V(OFF.x - 1.85, 1.9, -3.37); place(fbi, V(OFF.x - 2.7, 0, -2.4), Math.PI - 0.6); idle(fbi, t); face(fbi, 'serious'); headLook(fbi, S, 0.8);
+  look(S.clone().add(V(lerp(1.2, 0.5, eio(u)), lerp(-0.5, -0.3, u), lerp(3.6, 2.4, eio(u)))), S.clone().add(V(0, -0.4, 0)), 40); dofA(0.01); OV = cardOV('THE MANHUNT', L(27) + 0.2, L(28), 0.13, 104); }, { look: 'office' });
 // more than 800 suspects: pan across the corkboard
 shot(L(28), (t) => { const u = u01(t, L(28), L(29)); const C = V(OFF.x + 0.6, 1.85, -3.38); look(C.clone().add(V(lerp(-1.1, 1.0, eio(u)), 0.15, 1.55)), C.clone().add(V(lerp(-0.9, 0.9, eio(u)), 0.05, 0)), 40); dof(1.55, 0.014); OV = cardOV('800+ SUSPECTS', L(28) + 0.3, L(29), 0.14, 110, '#ffcf3a'); }, { look: 'office' });
 // forests were searched: flashlights through the firs
@@ -755,7 +758,7 @@ const T30 = wt(30, 'digging');
 shot(L(30), (t) => { day(); const u = u01(t, L(30), T30); const s = lerp(0, 3.0, u); walkAlong(boy, [V(BANK.x - 4, 0, -1.5), BOYP()], s); face(boy, 'calm'); BUNDLES.visible = true;
   const bp = boy.root.position; look(bp.clone().add(V(-1.2, 1.0, -3.2)), bp.clone().add(V(0.3, 0.4, 0.6)), 40); OV = both(cardOV('1980', L(30) + 0.1, T30 + 0.4, 0.13, 150, '#f4ead2'), cardOV('8-YEAR-OLD BOY', wt(30, 'an'), T30 + 0.4, 0.21, 64, '#ffcf3a', 'InterB')); shadowR = 8; }, { look: 'day' });
 shot(T30, (t) => { day(); const u = u01(t, T30, L(31)); boyDig(t); face(boy, 'calm'); BUNDLES.visible = true;
-  const H = headC(boy); look(H.clone().addScaledVector(FWD(boy), 2.3).add(V(lerp(-1.3, -1.0, u), 0.5, 0)), H.clone().add(V(0.1, -0.35, 0.1)), 40); dof(2.5, 0.005); OV = cardOV('COLUMBIA RIVER', T30 + 0.2, L(31), 0.13, 84, '#f4ead2'); shadowR = 6; }, { look: 'day' });
+  const H = headC(boy); look(H.clone().addScaledVector(FWD(boy), 2.8).add(V(lerp(-1.3, -1.0, u), 0.6, 0)), H.clone().add(V(0.1, -0.4, 0.1)), 42); dofA(0.006); OV = cardOV('COLUMBIA RIVER', T30 + 0.2, L(31), 0.13, 84, '#f4ead2'); shadowR = 6; }, { look: 'day' });
 // found three bundles of rotting twenty-dollar bills
 const T31 = wt(31, 'five');
 shot(L(31), (t) => { day(); const u = u01(t, L(31), T31); boyDig(t, 0.3); face(boy, 'wide'); BUNDLES.visible = true; const B = BUNDLES.position.clone();
@@ -763,7 +766,7 @@ shot(L(31), (t) => { day(); const u = u01(t, L(31), T31); boyDig(t, 0.3); face(b
 // $5,800 in all: he holds one up, wide-eyed
 shot(T31, (t) => { day(); const u = u01(t, T31, L(32)); const c = boy; place(c, BOYP(), 0.7); sit(c, t, 0.16, 0.0, { noArms: true, lean: 0.1 }); face(c, 'wide'); const H = headC(c); const hp = H.clone().add(V(0.12, -0.08, 0)).addScaledVector(FWD(c), 0.3);
   arm(c, 'Right', vl(BUNDLES.position, hp, eio(clamp(u * 2)))); arm(c, 'Left', vl(BUNDLES.position, hp.clone().add(V(-0.1, 0, 0)), eio(clamp(u * 2)))); BUNDLES.visible = true; const b0 = BUNDLES.children[0]; b0.position.copy(BUNDLES.worldToLocal(handP(c).add(V(-0.03, 0.03, 0)))); BUNDLES.children[1].position.copy(b0.position);
-  look(cuOf(H, hp.clone().add(FWD(c)), 1.25, 0.25, -0.05), H.clone().add(V(0, -0.1, 0)), 36); dof(1.25, 0.014); OV = cardOV('$5,800', T31 + 0.1, L(32), 0.14, 150, '#7dff7a'); shadowR = 4; }, { look: 'day' });
+  look(cuOf(H, hp.clone().add(FWD(c)), 2.1, 0.25, 0.05), H.clone().add(V(0, -0.25, 0)), 40); dofA(0.008); OV = cardOV('$5,800', T31 + 0.1, L(32), 0.14, 150, '#7dff7a'); shadowR = 4; }, { look: 'day' });
 // the serial numbers matched Cooper's ransom
 shot(L(32), (t) => { const u = u01(t, L(32), L(33)); const Lp = PP.list.position.clone(); CASH.visible = true; CASH.position.copy(Lp.clone().add(V(-0.25, 0.003, 0.02))); CASH.rotation.set(0, 0.1, 0);
   look(Lp.clone().add(V(lerp(-0.12, -0.05, eio(u)), lerp(0.62, 0.42, eio(u)), 0.22)), Lp.clone().add(V(-0.08, 0, 0.01)), 34); dof(lerp(0.66, 0.47, eio(u)), 0.03); OV = cardOV('MATCH', wt(32, 'matched'), L(33), 0.16, 150, '#ff4a3a'); }, { look: 'office' });
@@ -772,7 +775,7 @@ shot(L(33), (t) => { const u = eio(u01(t, L(33), L(34))); const P = GP(CLR.x, CL
 const T34a = wt(34, 'no', 1), T34b = wt(34, 'no', 2);
 shot(L(34), (t) => { const u = u01(t, L(34), T34a); const P = GP(CLR.x + 3, CLR.z + 1); look(P.clone().add(V(-1.6 + u * 0.4, 0.55, -1.2)), P.clone().add(V(1.5, 0.1, 1.2)), 44); OV = both(rainOV(0.4, 6), cardOV('NO BODY.', L(34), T34a, 0.5, 110)); shadowR = 10; }, { look: 'forest' });
 shot(T34a, (t) => { const u = u01(t, T34a, T34b); const P = GP(CLR.x + 9, CLR.z + 8); look(P.clone().add(V(-5, 1.6, -5)), P.clone().add(V(0, 12 + u * 3, 0)), 50); OV = both(rainOV(0.6, 6), cardOV('NO PARACHUTE.', T34a, T34b, 0.5, 110)); shadowR = 20; }, { look: 'forest' });
-shot(T34b, (t) => { const u = u01(t, T34b, L(35)); const S = V(OFF.x - 1.85, 1.9, -3.37); look(S.clone().add(V(0, -0.02, lerp(0.75, 0.6, u))), S.clone().add(V(0, -0.02, 0)), 40); dof(0.7, 0.02); OV = both(cardOV('NO NAME.', T34b, L(35), 0.17, 110), cardOV('?', T34b + 0.2, L(35), 0.47, 260, '#ff4a3a')); }, { look: 'office' });
+shot(T34b, (t) => { const u = u01(t, T34b, L(35)); const S = V(OFF.x - 1.85, 1.9, -3.37); look(S.clone().add(V(0, -0.02, lerp(1.3, 1.15, u))), S.clone().add(V(0, -0.02, 0)), 42); dofA(0.015); OV = both(cardOV('NO NAME.', T34b, L(35), 0.17, 110), cardOV('?', T34b + 0.2, L(35), 0.47, 260, '#ff4a3a')); }, { look: 'office' });
 // 2016: the case folder, the INACTIVE stamp comes down
 const T35 = wt(35, 'stopped');
 shot(L(35), (t) => { const u = u01(t, L(35), L(36)); const F = PP.folder.position.clone(); PP.stamp.visible = t > T35 + 0.08; const k = t > T35 ? Math.exp(-(t - T35) * 6) : 0;
@@ -815,5 +818,5 @@ function renderShot(S, t) { resetScene(); setLook(S.look); S.fn(t); ALL.forEach(
   U.uTime.value = t; post.render(); }
 function frame(t) { let i = 0; for (let k = 0; k < SHOTS.length; k++) if (t >= SHOTS[k].t0) i = k; const S = SHOTS[i];
   og.clearRect(0, 0, WW, HH); renderShot(S, t); og.drawImage(canvas, 0, 0); if (OV) OV(og, t);
-  return out2.toDataURL('image/jpeg', 0.92); }
+  return out2.toDataURL('image/jpeg', 0.95); }
 window.SHOTT = SHOTS.map(s => s.t0); window.DUR = Math.min(DUR, +(Q.get('dur') || 1e9)); window.frame = frame; window.FL = FL; window.ready = true;

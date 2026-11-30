@@ -98,14 +98,15 @@ function headMat(o = {}) { return new THREE.ShaderMaterial({ uniforms: { rimDir:
       gl_FragColor = vec4(c, 1.0); }` }); }
 
 // ---------- face decals (canvas, 1024², the patch spans ±0.75 rad of the head front) ----------
+let FACE_RES = 1024;   // setFaceRes(2048): sharper face decals (2026-11-30 quality pass)
 function wobble(c) { const g = c.getContext('2d'), W = c.width, src = g.getImageData(0, 0, W, W), out = g.createImageData(W, W), d = src.data, o = out.data;
-  const n = (x, y, a, b, p) => Math.sin(x * a + p) * Math.cos(y * b - p * 0.7);
-  for (let y = 0; y < W; y++) for (let x = 0; x < W; x++) { const dx = 5.5 * n(x, y, 0.021, 0.017, 1.3) + 2.5 * n(y, x, 0.053, 0.047, 4.1), dy = 5.5 * n(y, x, 0.019, 0.023, 2.7) + 2.5 * n(x, y, 0.049, 0.057, 0.4);
+  const K = W / 1024, n = (x, y, a, b, p) => Math.sin(x / K * a + p) * Math.cos(y / K * b - p * 0.7);
+  for (let y = 0; y < W; y++) for (let x = 0; x < W; x++) { const dx = K * (5.5 * n(x, y, 0.021, 0.017, 1.3) + 2.5 * n(y, x, 0.053, 0.047, 4.1)), dy = K * (5.5 * n(y, x, 0.019, 0.023, 2.7) + 2.5 * n(x, y, 0.049, 0.057, 0.4));
     const sx = Math.min(W - 1, Math.max(0, Math.round(x + dx))), sy = Math.min(W - 1, Math.max(0, Math.round(y + dy))), i = (y * W + x) * 4, j = (sy * W + sx) * 4;
     o[i] = d[j]; o[i + 1] = d[j + 1]; o[i + 2] = d[j + 2]; o[i + 3] = d[j + 3]; }
   g.putImageData(out, 0, 0); }
-function faceTex(draw, light = false, hand = false) { const c = document.createElement('canvas'); c.width = c.height = 1024; const g = c.getContext('2d'); g.clearRect(0, 0, 1024, 1024); g.save(); g.translate(512, 520); g.lineCap = 'round'; g.lineJoin = 'round'; draw(g); g.restore();
-  if (light) { const im = g.getImageData(0, 0, 1024, 1024), d = im.data; for (let i = 0; i < d.length; i += 4) if (d[i + 3]) { d[i] = 255 - d[i] + 6; d[i + 1] = 255 - d[i + 1] + 4; d[i + 2] = 255 - d[i + 2]; } g.putImageData(im, 0, 0); }
+function faceTex(draw, light = false, hand = false) { const FR = FACE_RES, c = document.createElement('canvas'); c.width = c.height = FR; const g = c.getContext('2d'); g.clearRect(0, 0, FR, FR); g.save(); g.translate(FR / 2, 520 * FR / 1024); g.scale(FR / 1024, FR / 1024); g.lineCap = 'round'; g.lineJoin = 'round'; draw(g); g.restore();
+  if (light) { const im = g.getImageData(0, 0, FR, FR), d = im.data; for (let i = 0; i < d.length; i += 4) if (d[i + 3]) { d[i] = 255 - d[i] + 6; d[i + 1] = 255 - d[i + 1] + 4; d[i + 2] = 255 - d[i + 2]; } g.putImageData(im, 0, 0); }
   if (hand) wobble(c);
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t; }
 const WH = '#fbf7ef';
@@ -401,6 +402,6 @@ function clipAt(c, clip, t) { if (!c._tr) c._tr = {}; if (!c._tr[clip]) { const 
   const T = c._tr[clip], tt = ((t % T.dur) + T.dur) % T.dur;
   for (const [b, prop, ip] of T.tr) { const v = ip.evaluate(tt); if (prop === 'quaternion') b.quaternion.set(v[0], v[1], v[2], v[3]); else if (prop === 'position') b.position.set(v[0], v[1], v[2]); else if (prop === 'scale') b.scale.set(v[0], v[1], v[2]); }
   c.root.updateMatrixWorld(true); }
-return { setInkRes: (w, h) => INK_RES.set(w, h), setInk: (c) => { INK = c; },   // setInk: outline colour for characters built after the call
+return { setInkRes: (w, h) => INK_RES.set(w, h), setInk: (c) => { INK = c; }, setFaceRes: (r) => { FACE_RES = r; },
    build, pose, reset, updateLimbs, clipAt, limb, rotWorld, aim, wp, bone, ARMY, CLIPS, RIM, toon, eyes, smile, smirk, camoTex, faceTex, INK, WH };
 }

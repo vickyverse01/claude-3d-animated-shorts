@@ -41,6 +41,13 @@ mkdir -p ~/.config/elevenlabs && echo sk_... > ~/.config/elevenlabs/key
 ```
 To use another voice, set `VOICE` to `ninhdon` (the original Vietnamese narrator) or to any ElevenLabs voice id, and `LANG_CODE` to match (for example `VOICE=ninhdon LANG_CODE=vi`).
 
+**Free, no API:** without a key, `tools/tts.mjs` switches to `tools/tts_local.py`, which runs [Piper](https://github.com/rhasspy/piper) offline with the deep US male "ryan-high" voice. It is not Adam, but it is the closest free match. Set it up once:
+```bash
+bash scripts/fetch-voice.sh          # pip install piper-tts + the voice (~120 MB) into ~/.local/share/piper
+python3 tools/tts_local.py           # or just: node tools/tts.mjs with no key set
+PITCH=0.93 python3 tools/tts_local.py    # a little deeper; LENGTH_SCALE=0.9 speaks faster
+```
+
 ## Try it
 ```bash
 cd engine

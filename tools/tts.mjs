@@ -4,9 +4,15 @@
 //      SPEED (0.7–1.2, default 1.2), MODEL (default eleven_v3)
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { spawnSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
 const KEY_FILE = join(process.env.HOME || '', '.config/elevenlabs/key');
 const KEY = process.env.ELEVENLABS_API_KEY || (existsSync(KEY_FILE) ? readFileSync(KEY_FILE, 'utf8').trim() : '');   // env first
-if (!KEY) { console.error('No ElevenLabs key: set ELEVENLABS_API_KEY or put it in ~/.config/elevenlabs/key'); process.exit(1); }
+if (!KEY) {   // no key: fall back to the free offline Piper voice (same output files)
+  console.error('No ElevenLabs key (ELEVENLABS_API_KEY or ~/.config/elevenlabs/key): using the free offline voice, tools/tts_local.py');
+  const { status } = spawnSync('python3', [fileURLToPath(new URL('./tts_local.py', import.meta.url))], { stdio: 'inherit' });
+  process.exit(status ?? 1);
+}
 const VOICES = { adam: 'pNInz6obpgDQGcFmaJgB', ninhdon: 'aN7cv9yXNrfIR87bDmyD' };   // VOICE takes a name from this list or any ElevenLabs voice id
 const VOICE = VOICES[(process.env.VOICE || 'adam').toLowerCase()] || process.env.VOICE;
 const S = JSON.parse(readFileSync('script.json', 'utf8')).lines;

@@ -32,6 +32,15 @@ cd engine && npm install
 ```
 You need Node 18+, Python 3 with Pillow, ffmpeg, and Chrome or Chromium. If render.cjs can't find the browser, set `CHROME=/path/to/chrome`.
 
+### Voiceover
+`tools/tts.mjs` uses the ElevenLabs **Adam** voice in English by default. Give it your key in one of two ways (never commit it):
+```bash
+export ELEVENLABS_API_KEY=sk_...                                    # this shell only
+# or
+mkdir -p ~/.config/elevenlabs && echo sk_... > ~/.config/elevenlabs/key
+```
+To use another voice, set `VOICE` to `ninhdon` (the original Vietnamese narrator) or to any ElevenLabs voice id, and `LANG_CODE` to match (for example `VOICE=ninhdon LANG_CODE=vi`).
+
 ## Try it
 ```bash
 cd engine

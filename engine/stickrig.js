@@ -60,7 +60,7 @@ function cloth(color, o = {}) { const m = new THREE.MeshStandardMaterial({ color
          outgoingLight *= mix(1.0, ${Math.max(0.68, o.ao ?? 0.45).toFixed(2)}, smoothstep(0.35, 0.97, fr)); outgoingLight *= mix(0.78, 1.0, smoothstep(-0.75, 0.25, nn.y)); outgoingLight += diffuseColor.rgb * 0.12;
          outgoingLight += rimCol * smoothstep(0.62, 0.7, fr) * smoothstep(0.1, 0.5, dot(nn, rimDir)) * 0.35; }\n#include <opaque_fragment>`); };
   m.customProgramCacheKey = () => 'cloth' + (o.ao ?? 0.6) + (o.map === null ? 'n' : o.map ? 'm' : 'g'); return m; }
-const INK = '#2a1612';   // dark plum line sampled from "Nghe tàu tới" (2026-11-10)   // dark warm brown-plum like the RicksClips line (sampled 2026-11-10; was near-black #0d0b10)
+let INK = '#2a1612';   // dark plum line sampled from "Nghe tàu tới" (2026-11-10)   // dark warm brown-plum like the RicksClips line (sampled 2026-11-10; was near-black #0d0b10)
 const INK_RES = new THREE.Vector2(1080, 1920);
 const inkPx = (px) => new THREE.ShaderMaterial({ side: THREE.BackSide, uniforms: { res: { value: INK_RES }, px: { value: px }, col: { value: new THREE.Color(INK) } },
   vertexShader: `uniform vec2 res; uniform float px; void main(){ vec4 c = projectionMatrix * modelViewMatrix * vec4(position, 1.0); vec3 vn = normalize(normalMatrix * normal);
@@ -401,5 +401,6 @@ function clipAt(c, clip, t) { if (!c._tr) c._tr = {}; if (!c._tr[clip]) { const 
   const T = c._tr[clip], tt = ((t % T.dur) + T.dur) % T.dur;
   for (const [b, prop, ip] of T.tr) { const v = ip.evaluate(tt); if (prop === 'quaternion') b.quaternion.set(v[0], v[1], v[2], v[3]); else if (prop === 'position') b.position.set(v[0], v[1], v[2]); else if (prop === 'scale') b.scale.set(v[0], v[1], v[2]); }
   c.root.updateMatrixWorld(true); }
-return { setInkRes: (w, h) => INK_RES.set(w, h), build, pose, reset, updateLimbs, clipAt, limb, rotWorld, aim, wp, bone, ARMY, CLIPS, RIM, toon, eyes, smile, smirk, camoTex, faceTex, INK, WH };
+return { setInkRes: (w, h) => INK_RES.set(w, h), setInk: (c) => { INK = c; },   // setInk: outline colour for characters built after the call
+   build, pose, reset, updateLimbs, clipAt, limb, rotWorld, aim, wp, bone, ARMY, CLIPS, RIM, toon, eyes, smile, smirk, camoTex, faceTex, INK, WH };
 }

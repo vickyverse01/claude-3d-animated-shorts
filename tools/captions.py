@@ -1,5 +1,6 @@
 # Word-by-word captions + cards as one transparent overlay (this ffmpeg has no drawtext). Run in the work dir with
 #   ~/.local/share/unmark-venv/bin/python captions.py
+# env: CAP_Y (0-1), CAP_SIZE (px, default 122), CAP_STROKE (px), CAP_SHADOW=1 (soft drop shadow)
 # cards.json: [{"text","from":"<line id>"|seconds,"plus":0,"to":"<line id>"|"end"|seconds,"toPlus":0,"y":0.16,"size":104,"color":"#ffd400"}]
 # The last line (the follow line) gets no word captions when cards.json has a card starting on it.
 import json, os, subprocess
@@ -14,7 +15,7 @@ words = [w for l in L for w in l['words']]
 items = []
 for i, w in enumerate(words):
     t0 = w['t']; t1 = min(words[i + 1]['t'] if i + 1 < len(words) else t0 + 0.8, t0 + 1.2)
-    items.append((t0, t1, w['w'].strip('"“”'), float(os.environ.get('CAP_Y', 0.56)), 122, (255, 255, 255)))
+    items.append((t0, t1, w['w'].strip('"“”'), float(os.environ.get('CAP_Y', 0.56)), int(os.environ.get('CAP_SIZE', 122)), (255, 255, 255)))
 for c in cards:
     items.append((tm(c['from'], c.get('plus')), tm(c.get('to', 'end'), c.get('toPlus')), c['text'], c.get('y', 0.16), c.get('size', 104), rgb(c.get('color', '#ffd400'))))
 cuts = sorted({0.0, DUR, *[round(x, 3) for it in items for x in it[:2] if x < DUR]})
@@ -26,7 +27,9 @@ for a, b in zip(cuts, cuts[1:]):
         for _, _, txt, y, size, fill in act:
             f = ImageFont.truetype(FONT, size)
             while d.textlength(txt, font=f) > W - 120: size -= 4; f = ImageFont.truetype(FONT, size)
-            d.text((W / 2, H * y), txt, font=f, fill=fill, anchor='mm', stroke_width=max(6, size // 10), stroke_fill=(0, 0, 0))
+            sw = int(os.environ.get('CAP_STROKE', 0)) or max(6, size // 10)
+            if os.environ.get('CAP_SHADOW'): d.text((W / 2 + 4, H * y + 5), txt, font=f, fill=(0, 0, 0, 150), anchor='mm', stroke_width=sw, stroke_fill=(0, 0, 0, 150))
+            d.text((W / 2, H * y), txt, font=f, fill=fill, anchor='mm', stroke_width=sw, stroke_fill=(0, 0, 0))
         p = f'cap/s{len(cache):03d}.png'; im.save(p); cache[act] = p
     lines += [f"file '{os.path.basename(cache[act])}'", f'duration {b - a:.3f}']
 lines.append(f"file '{os.path.basename(cache[act])}'")

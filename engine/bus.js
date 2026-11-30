@@ -31,19 +31,19 @@ const renderer = new THREE.WebGLRenderer({ canvas, antialias: false, preserveDra
 renderer.setSize(WW, HH, false); renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 const scene = new THREE.Scene(); const camera = new THREE.PerspectiveCamera(45, WW / HH, 0.03, 3000);
 scene.fog = new THREE.Fog('#0b1326', 40, 260);
-const hemi = new THREE.HemisphereLight('#5d74b8', '#1b1a22', 0.7); scene.add(hemi);
-const moon = new THREE.DirectionalLight('#a9bfff', 1.1); moon.castShadow = true; moon.shadow.mapSize.set(2048, 2048); moon.shadow.bias = -0.0006; moon.shadow.normalBias = 0.03; scene.add(moon, moon.target);
+const hemi = new THREE.HemisphereLight('#7f95d6', '#3a3640', 1.25); scene.add(hemi);
+const moon = new THREE.DirectionalLight('#b8caff', 1.6); moon.castShadow = true; moon.shadow.mapSize.set(2048, 2048); moon.shadow.bias = -0.0006; moon.shadow.normalBias = 0.03; scene.add(moon, moon.target);
 const MOONDIR = V(-0.35, 0.8, -0.5).normalize();
-const SR = await makeStickRig(scene, './assets/rigs/Xbot.glb'); SR.setInkRes(WW, HH);
+const SR = await makeStickRig(scene, './assets/rigs/Xbot.glb'); SR.setInkRes(WW, HH); SR.setInk('#141216');   // near-black outlines like the 2026-11-30 reference videos
 const post = makePost({ renderer, scene, camera, W: WW, H: HH });
 const U = post.grade.uniforms;
 post.bloomPass.threshold = 0.95; post.bloomPass.strength = 0.45; post.bloomPass.radius = 0.7;
 const LOOKS = {
-  night: { exp: 1.05, sat: 1.08, warm: 0.06, teal: 0.35, con: 1.12, vig: 0.58, mul: [0.98, 1.0, 1.06], rim: '#9fb8ff' },
-  depot: { exp: 1.0, sat: 1.05, warm: 0.1, teal: 0.28, con: 1.14, vig: 0.55, mul: [1.0, 0.99, 1.02], rim: '#ffcf9a' },
-  cctv: { exp: 1.25, sat: 0.0, warm: 0.0, teal: 0.0, con: 1.35, vig: 0.45, mul: [0.82, 1.04, 0.86], rim: '#ffffff' },
-  sepia: { exp: 1.45, sat: 0.0, warm: 0.0, teal: 0.0, con: 1.2, vig: 0.42, mul: [1.08, 0.94, 0.74], rim: '#ffe2b0' },
-  warm: { exp: 1.08, sat: 1.05, warm: 0.16, teal: 0.12, con: 1.08, vig: 0.6, mul: [1.04, 1.0, 0.96], rim: '#ffd9a8' },
+  night: { exp: 1.45, sat: 1.22, warm: 0.06, teal: 0.2, con: 1.08, vig: 0.75, mul: [0.98, 1.0, 1.06], rim: '#9fb8ff' },
+  depot: { exp: 1.4, sat: 1.2, warm: 0.1, teal: 0.15, con: 1.08, vig: 0.75, mul: [1.0, 0.99, 1.02], rim: '#ffcf9a' },
+  cctv: { exp: 1.55, sat: 0.0, warm: 0.0, teal: 0.0, con: 1.35, vig: 0.45, mul: [0.82, 1.04, 0.86], rim: '#ffffff' },
+  sepia: { exp: 1.7, sat: 0.0, warm: 0.0, teal: 0.0, con: 1.2, vig: 0.42, mul: [1.08, 0.94, 0.74], rim: '#ffe2b0' },
+  warm: { exp: 1.4, sat: 1.18, warm: 0.14, teal: 0.08, con: 1.06, vig: 0.78, mul: [1.04, 1.0, 0.96], rim: '#ffd9a8' },
 };
 function setLook(n) { const l = LOOKS[n]; renderer.toneMappingExposure = l.exp; U.uSat.value = l.sat; U.uWarm.value = l.warm; U.uTeal.value = l.teal; U.uCon.value = l.con; U.uVig.value = l.vig; U.uMul.value.set(...l.mul); SR.RIM.col.value.set(l.rim); }
 
@@ -113,15 +113,15 @@ for (const k in FACES) { FSETS.plain[k] = SR.faceTex(big(FACES[k]), false, true)
 function face(c, mood) { const T = FSETS[c.fset || 'plain']; c.faceMesh.material.map = T[mood] || T.calm; }
 
 // ---------- cast ----------
-const base = { headCol: '#ffffff', headR: 0.3, bodyW: 0.82, headInk: 0.004, headInkClean: true, inkPx: 4.5, headLift: 0.78, headFwd: 0.55, flatHead: true, bodyInk: 0.02, headShape: 'rround', roundBottom: true, limbK: 0.6, head: 'ball', face: () => {}, rick: true, shoe: '#111', sole: '#111', armCol: '#3a2418', legCol: '#2b2230', shoeCol: '#3a2b26', flatCloth: true, noodle: true, mitten: true };
-const ramesh = SR.build({ ...base, jacket: '#9c8a5e', jacket2: '#7a6a44', style: 'tunic', civil: true, details: ['buttons', 'collar', 'belt'], btn: '#4a3b22', collarCol: '#c8ad74', beltCol: '#2a1e14', legCol: '#5e5240' });
-const kamala = SR.build({ ...base, bodyW: 0.72, jacket: '#e2ded6', jacket2: '#c9c2b4', style: 'tunic', civil: true, details: ['sash'], sashCol: '#d6b25c', legCol: '#bdb6a8', shoeCol: '#6b4a32' });
-const shankar = SR.build({ ...base, jacket: '#33415f', jacket2: '#232d45', style: 'tunic', civil: true, details: ['buttons', 'belt', 'collar'], btn: '#d8c06a', collarCol: '#3d4c6e', beltCol: '#1a140e', hat: 'beret', hatCol: '#1e2538', glasses: true, legCol: '#262d40' });
+const base = { headCol: '#ffffff', headR: 0.3, bodyW: 0.82, headInk: 0.004, headInkClean: true, inkPx: 4.5, headLift: 0.78, headFwd: 0.55, flatHead: true, bodyInk: 0.02, headShape: 'rround', roundBottom: true, limbK: 0.6, head: 'ball', face: () => {}, rick: true, shoe: '#111', sole: '#111', armCol: '#17151a', legCol: '#17151a', shoeCol: '#141216', flatCloth: true, noodle: true, mitten: false, limbK: 0.5 };
+const ramesh = SR.build({ ...base, jacket: '#9c8a5e', jacket2: '#7a6a44', style: 'tunic', civil: true, details: ['buttons', 'collar', 'belt'], btn: '#4a3b22', collarCol: '#c8ad74', beltCol: '#2a1e14' });
+const kamala = SR.build({ ...base, bodyW: 0.72, jacket: '#e2ded6', jacket2: '#c9c2b4', style: 'tunic', civil: true, details: ['sash'], sashCol: '#d6b25c', shoeCol: '#4a3020' });
+const shankar = SR.build({ ...base, jacket: '#33415f', jacket2: '#232d45', style: 'tunic', civil: true, details: ['buttons', 'belt', 'collar'], btn: '#d8c06a', collarCol: '#3d4c6e', beltCol: '#1a140e', hat: 'beret', hatCol: '#1e2538', glasses: true });
 ramesh.fset = 'moust'; shankar.fset = 'moust'; kamala.fset = 'bindi';
 const ALL = [ramesh, kamala, shankar];
 ramesh.root.scale.setScalar(0.8); shankar.root.scale.setScalar(0.78); kamala.root.scale.setScalar(0.7);
 ALL.forEach((c, i) => { c.phase = i * 0.37; c.root.rotation.order = 'YXZ'; face(c, 'calm'); c.tint = c.hm.material.uniforms.base.value.clone(); });
-const inkHull = (k = 0.03) => new THREE.MeshBasicMaterial({ color: '#2a1612', side: THREE.BackSide });
+const inkHull = (k = 0.03) => new THREE.MeshBasicMaterial({ color: '#141216', side: THREE.BackSide });
 function addTo(c, mesh, ink = 1.06) { c.head.add(mesh); if (ink) { const h = new THREE.Mesh(mesh.geometry, inkHull()); h.scale.setScalar(ink); mesh.add(h); } return mesh; }
 // hair: a shell over the top/back of the head (+ a bun for Kamala)
 function addHair(c, col, o = {}) { const r = 0.3, m = SR.toon(col, { rim: 0.35, kick: 0.15 });
@@ -133,7 +133,7 @@ addHair(ramesh, '#231c1c', { theta: 1.35, tilt: 0.45 }); addHair(kamala, '#77726
 { const c = kamala, sp = c.bone('Spine2'); c.root.updateMatrixWorld(true); const P = SR.wp(sp);
   const m = new THREE.MeshStandardMaterial({ color: '#b3202a', roughness: 0.85, side: THREE.DoubleSide });
   const g = new THREE.CylinderGeometry(0.15, 0.22, 0.2, 32, 1, true); const sh = new THREE.Mesh(g, m); sh.scale.z = 0.78; sh.position.copy(P).add(V(0, 0.16, 0.0)); sh.castShadow = true;
-  const ink = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ color: '#2a1612', side: THREE.BackSide })); ink.scale.set(1.04, 1.02, 1.04); sh.add(ink);
+  const ink = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ color: '#141216', side: THREE.BackSide })); ink.scale.set(1.04, 1.02, 1.04); sh.add(ink);
   const tail = new THREE.Mesh(new THREE.BoxGeometry(0.09, 0.32, 0.015), m); tail.position.set(0.1, -0.2, 0.2); tail.rotation.set(0.1, 0, -0.15); sh.add(tail);
   sp.attach(sh); c.shawl = sh; }
 // Ramesh's silver watch on the left wrist (ForeArm bone), a face we can read in close-up
@@ -388,6 +388,44 @@ let OV = null;   // per-shot 2D overlay painter (cctv, title, rain)
 function resetScene() { ALL.forEach(c => { c.root.visible = false; c.root.rotation.set(0, 0, 0); c.hm.material.uniforms.base.value.copy(c.tint); });
   dofOn = null; shadowR = 12; OV = null; busAt(0); busParts.door(0); busLights(1, 1); steer(0); crt.rotation.y = 0; crt.userData.scr.uniforms.on.value = 1; crt.userData.light.intensity = 0; U.uFade.value = 0; BUS.rotation.set(0, 0, 0); BRIDGE.rail.forEach(p => (p.visible = true)); BRIDGE.top.visible = true; window.__bulb.intensity = 10; busParts.led.material.color.setRGB(3, 0.2, 0.2); if (typeof TKT !== "undefined") TKT.visible = false; camera.up.set(0, 1, 0); }
 
+// ---------- extra set dressing (2026-11-30 restyle after the reference videos: denser, brighter sets) ----------
+{ const { GLTFLoader } = await import('three/addons/loaders/GLTFLoader.js'); const GL = new GLTFLoader(), C = {};
+  const put = async (kit, name, x, y, z, ry, h, parent = scene) => { const src = kit === 'kenney' ? `./assets/props/kenney/${name}.glb` : `./assets/props/kaykit/${name}.gltf`; const g = await (C[src] ||= GL.loadAsync(src));
+    const o = g.scene.clone(true); o.traverse(m => { if (m.isMesh) { const s0 = m.material; m.material = new THREE.MeshStandardMaterial({ color: s0.color ? s0.color.clone() : new THREE.Color('#fff'), map: s0.map || null, roughness: 0.7, metalness: 0.05 }); m.castShadow = m.receiveShadow = true; } });
+    const bb = new THREE.Box3().setFromObject(o), k = h / Math.max(1e-3, bb.max.y - bb.min.y); o.scale.setScalar(k); o.rotation.y = ry; o.updateMatrixWorld(true); const b2 = new THREE.Box3().setFromObject(o), c = b2.getCenter(V(0, 0, 0));
+    o.position.set(x - c.x, y - b2.min.y, z - c.z); parent.add(o); return o; };
+  const G = depotGroup;
+  // depot: boxes, cabinet, coat stand, radio, plant, bench, bin, drums, tyres, notice board, calendar
+  for (const [x, z, h, r] of [[409.2, -5.6, 0.45, 0.2], [409.7, -5.4, 0.45, -0.3], [409.45, -5.5, 0.4, 0.5]]) await put('kenney', 'cardboardBoxClosed', x, 0, z, r, h, G);
+  await put('kenney', 'cardboardBoxOpen', 410.4, 0, -5.9, 0.4, 0.42, G);
+  await put('kaykit', 'cabinet_medium_decorated', 403.2, 0, -6.1, 0, 1.25, G); await put('kenney', 'coatRackStanding', 404.3, 0, -5.7, 0.4, 1.6, G);
+  await put('kenney', 'radio', 404.95, 0.685, -3.15, 0.3, 0.16, G); await put('kenney', 'pottedPlant', 407.2, 0, -5.9, 0, 0.9, G); await put('kenney', 'trashcan', 406.9, 0, -4.4, 0, 0.45, G);
+  await put('kenney', 'bench', 395.5, 0, -6.0, 0, 0.45, G); await put('kenney', 'lampWall', 406.2, 2.6, -6.25, Math.PI, 0.3, G);
+  const drumM = std('#2f6d8a', { r: 0.5, m: 0.4 }), drumM2 = std('#b0442a', { r: 0.5, m: 0.4 }); for (const [x, z, m] of [[411.8, -5.8, drumM], [412.5, -5.5, drumM2], [412.2, -6.2, drumM]]) cyl(0.3, 0.3, 0.9, m, x, 0.45, z, G, 20);
+  const tyreM = std('#1b1b1d', { r: 0.9 }); for (let i = 0; i < 4; i++) { const ty = new THREE.Mesh(new THREE.TorusGeometry(0.42, 0.16, 10, 24), tyreM); ty.rotation.x = Math.PI / 2; ty.position.set(392.8, 0.16 + i * 0.3, -5.6); ty.castShadow = true; G.add(ty); }
+  const nb = canvasTex(512, 384, (g) => { g.fillStyle = '#b88a55'; g.fillRect(0, 0, 512, 384); g.fillStyle = '#5a3a1e'; g.fillRect(0, 0, 512, 14); g.fillRect(0, 370, 512, 14);
+    const notes = [['#fff6d8', 30, 40, 'DUTY ROSTER', 'R-47 NIGHT  02:00'], ['#ffe0e0', 270, 30, 'NOTICE', 'NO SMOKING IN DEPOT'], ['#e2f0ff', 40, 210, 'LOST & FOUND', 'RED SHAWL - SEAT 13?'], ['#e8ffe0', 280, 200, 'ROUTE 47', 'LAST BUS 01:45']];
+    for (const [c, x, y, a, b] of notes) { g.save(); g.translate(x + 95, y + 70); g.rotate((x % 7 - 3) * 0.02); g.fillStyle = c; g.fillRect(-95, -70, 190, 140); g.fillStyle = '#c4161c'; g.beginPath(); g.arc(0, -60, 7, 0, 7); g.fill(); g.fillStyle = '#222'; g.font = 'bold 22px InterB'; g.textAlign = 'center'; g.fillText(a, 0, -20); g.font = '17px InterB'; g.fillText(b, 0, 16); g.restore(); } });
+  const nbm = new THREE.Mesh(new THREE.PlaneGeometry(1.6, 1.2), new THREE.MeshStandardMaterial({ map: nb, roughness: 0.8 })); nbm.position.set(402.2, 1.9, -6.62); nbm.rotation.y = Math.PI; G.add(nbm); box(1.7, 1.3, 0.05, std('#4a3020'), 402.2, 1.9, -6.58, G);
+  const cal = canvasTex(256, 360, (g) => { g.fillStyle = '#fffaf0'; g.fillRect(0, 0, 256, 360); g.fillStyle = '#c4161c'; g.fillRect(0, 0, 256, 70); g.fillStyle = '#fff'; g.font = '40px Anton'; g.textAlign = 'center'; g.fillText('DECEMBER', 128, 52); g.fillStyle = '#333'; g.font = '18px InterB'; for (let d = 1; d <= 31; d++) g.fillText(d, 30 + ((d - 1) % 7) * 33, 110 + Math.floor((d - 1) / 7) * 48); });
+  const calm = new THREE.Mesh(new THREE.PlaneGeometry(0.42, 0.6), new THREE.MeshStandardMaterial({ map: cal, roughness: 0.8 })); calm.position.set(406.2, 1.8, -6.72); calm.rotation.y = Math.PI; G.add(calm);
+  // bus interior: ad posters over the windows, a "LADIES" sign, garland on the windscreen, a sticker by the driver
+  const ad = (txt, sub, bg, fg) => canvasTex(512, 160, (g) => { g.fillStyle = bg; g.fillRect(0, 0, 512, 160); g.fillStyle = fg; g.font = '64px Anton'; g.textAlign = 'center'; g.fillText(txt, 256, 82); g.font = '26px InterB'; g.fillText(sub, 256, 130); g.strokeStyle = fg; g.lineWidth = 6; g.strokeRect(6, 6, 500, 148); });
+  const ads = [['SAFE JOURNEY', 'ROUTE 47 · NIGHT SERVICE', '#1c5aa6', '#ffffff'], ['LADIES SEATS', 'PLEASE GIVE YOUR SEAT', '#c4161c', '#fff6d0'], ['CHAI 5 RS', 'BANYAN TREE STALL', '#f2c53a', '#3a1a0a'], ['NO SMOKING', 'FINE RS 200', '#ffffff', '#c4161c'], ['KEEP CALM', 'DRIVER IS ALWAYS ON TIME', '#2f9e74', '#ffffff']];
+  BUS.updateMatrixWorld(true); let ai = 0;
+  for (const sd of [-1, 1]) for (const x of [-2.6, -0.8, 1.0, 2.6]) { const [a, b, bg, fg] = ads[ai++ % ads.length]; const m = new THREE.Mesh(new THREE.PlaneGeometry(0.9, 0.28), new THREE.MeshStandardMaterial({ map: ad(a, b, bg, fg), roughness: 0.7 })); m.position.set(x, WTOP + 0.24, sd * (BW / 2 - 0.08)); m.rotation.y = sd < 0 ? 0 : Math.PI; m.rotation.x = 0; BUS.add(m); }
+  const gm = std('#ff8a1c', { r: 0.6 }), gy = std('#ffd23a', { r: 0.6 }); for (let i = 0; i < 26; i++) { const u = i / 25, z = lerp(-1.05, 1.05, u), y = WTOP + 0.05 - Math.sin(u * Math.PI) * 0.35; const b = new THREE.Mesh(new THREE.SphereGeometry(0.035, 8, 6), i % 3 ? gm : gy); b.position.set(BL / 2 - 0.12, y, z); BUS.add(b); }
+  const st = canvasTex(256, 256, (g) => { g.fillStyle = '#f2c53a'; g.beginPath(); g.arc(128, 128, 120, 0, 7); g.fill(); g.fillStyle = '#c4161c'; g.font = '110px Anton'; g.textAlign = 'center'; g.fillText('ॐ', 128, 170); });
+  const stm = new THREE.Mesh(new THREE.CircleGeometry(0.09, 24), new THREE.MeshStandardMaterial({ map: st, roughness: 0.6 })); stm.position.set(4.6, FLOOR + 1.6, 1.13); stm.rotation.y = Math.PI; BUS.add(stm);
+  // the banyan stop: a closed tea stall and a medical shop with lit signs, a bench, a dog-eared poster wall
+  const shop = (x, w, name, col, lit) => { box(w, 3.2, 3, std('#c9b89a', { r: 0.9 }), x, 1.6, -9.2); box(w + 0.2, 0.2, 3.3, std('#7a3a20'), x, 3.25, -9.1); const sh = canvasTex(256, 256, (g) => { g.fillStyle = '#8d9096'; g.fillRect(0, 0, 256, 256); for (let y = 0; y < 256; y += 12) { g.fillStyle = 'rgba(0,0,0,0.25)'; g.fillRect(0, y, 256, 3); } });
+    const s = new THREE.Mesh(new THREE.PlaneGeometry(w - 0.6, 2.2), new THREE.MeshStandardMaterial({ map: sh, roughness: 0.6, metalness: 0.3 })); s.position.set(x, 1.1, -7.68); scene.add(s);
+    const sg = canvasTex(512, 128, (g) => { g.fillStyle = col; g.fillRect(0, 0, 512, 128); g.fillStyle = '#fff'; g.font = '84px Anton'; g.textAlign = 'center'; g.fillText(name, 256, 102); });
+    const sm = new THREE.Mesh(new THREE.PlaneGeometry(w - 0.4, 0.6), new THREE.MeshBasicMaterial({ map: sg, color: new THREE.Color(lit, lit, lit), fog: false })); sm.position.set(x, 2.75, -7.66); scene.add(sm); };
+  shop(-9, 4.2, 'RAJU TEA STALL', '#c4161c', 1.3); shop(-14.5, 4.6, 'NIGHT MEDICALS', '#1c7a4a', 1.6); shop(-4.0, 3.6, 'XEROX · STD', '#1c5aa6', 0.9);
+  await put('kenney', 'bench', -6.3, 0.15, -5.6, 0, 0.45); await put('kenney', 'trashcan', -2.6, 0.15, -5.4, 0, 0.5);
+}
+
 // ---------- story helpers ----------
 const WALKD = SR.CLIPS.walk.duration, STRIDE = c => 1.5 * c.root.scale.x;
 function polyAt(P, s) { let acc = 0; for (let i = 0; i < P.length - 1; i++) { const d = P[i].distanceTo(P[i + 1]); if (s <= acc + d || i === P.length - 2) { const k = clamp((s - acc) / Math.max(d, 1e-4)); const dir = P[i + 1].clone().sub(P[i]).setY(0); return { p: vl(P[i], P[i + 1], k), dir: dir.lengthSq() > 1e-6 ? dir.normalize() : V(0, 0, 1) }; } acc += d; } }
@@ -572,7 +610,7 @@ const T38 = wt(26, 'his');
 shot(L(26), (t) => { const u = u01(t, L(26), T38); busAt(-702, -11); BUS.position.y = -6.6 - u * 0.5; BUS.rotation.set(-1.0, 0.3, -0.2); BUS.updateMatrixWorld(true); BRIDGE.rail.forEach(p => (p.visible = Math.abs(p.position.x - RAILX) >= 4)); BRIDGE.top.visible = false; nearLamps(V(-700, 0, 0)); busLights(lerp(0.8, 0.1, u), lerp(0.6, 0, u));
   look(V(-694, -3.2, -24), V(-702, -5.6, -11), lerp(40, 32, u)); OV = sepiaOV; }, { look: 'sepia' });
 // 39 "His name was Ramesh." back in the depot: dolly-zoom on his face
-shot(T38, (t) => { const u = eio(u01(t, T38, L(27))); renderRT(() => footage(60, { door: 0, ks: 99 }), 1); depot(t, { rMood: 'pale', shMood: 'pale' }); crt.rotation.y = CRT_TURN; const H = RAM_HEAD(), dz = lerp(0.9, 2.4, u), fov = 2 * Math.atan(0.2 / dz) * 180 / Math.PI;
+shot(T38, (t) => { const u = eio(u01(t, T38, L(27))); renderRT(() => footage(60, { door: 0, ks: 99 }), 1); depot(t, { rMood: 'pale', shMood: 'pale' }); crt.rotation.y = CRT_TURN; const H = RAM_HEAD(), dz = lerp(1.3, 2.7, u), fov = 2 * Math.atan(0.2 / dz) * 180 / Math.PI;
   look(H.clone().add(V(0.05, -0.04, -dz)), H.clone().add(V(0, -0.04, 0)), fov, -0.07 * u); dof(dz, 0.015); }, { look: 'depot' });
 // 40 he looks down at his hands
 const lookHands = (c, t, k = 1) => { const F = FWD(c), R = LEFT(c), sh = SR.wp(c.bone('Spine2')); for (const [sd, x] of [['Left', 0.09], ['Right', -0.09]]) arm(c, sd, vl(sh.clone().addScaledVector(F, 0.15).add(V(0, -0.35, 0)).addScaledVector(R, x * 2), sh.clone().addScaledVector(F, 0.34).add(V(0, -0.12, 0)).addScaledVector(R, x), k).add(hand(t * 2, 0.3)), R.clone().multiplyScalar(sd === 'Left' ? 1 : -1).add(V(0, -1, 0))); headTurn(c, 0, 0.55 * k); };

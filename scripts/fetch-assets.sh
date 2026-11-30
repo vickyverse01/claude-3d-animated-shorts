@@ -5,11 +5,12 @@
 #  - Anton + Inter Black fonts (SIL OFL) -> captions and cards
 set -euo pipefail
 cd "$(dirname "$0")/../engine"
+mkdir -p assets/rigs assets/horse film
 TJ=https://raw.githubusercontent.com/mrdoob/three.js/r170/examples/models/gltf
 curl -fsSL -o assets/rigs/Xbot.glb   "$TJ/Xbot.glb"
 curl -fsSL -o assets/horse/Horse.glb "$TJ/Horse.glb"
-curl -fsSL -o film/Anton.ttf "https://github.com/google/fonts/raw/main/ofl/anton/Anton-Regular.ttf"
-curl -fsSL -o film/Inter-Black.otf "https://github.com/rsms/inter/raw/v3.19/docs/font-files/Inter-Black.otf"
+curl -fsSL -o film/Anton.ttf "https://raw.githubusercontent.com/google/fonts/main/ofl/anton/Anton-Regular.ttf"
+curl -fsSL -o film/Inter-Black.otf "https://raw.githubusercontent.com/rsms/inter/v3.19/docs/font-files/Inter-Black.otf"
 echo "assets ok"
 
 # Poly Haven CC0 office props (1k glTF) used by the office set

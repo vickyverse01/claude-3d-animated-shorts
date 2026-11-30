@@ -18,10 +18,11 @@ const GL_ARGS = process.platform === 'darwin' ? ['--use-angle=metal', '--enable-
   if (stills.length) {
     for (const s of stills) { const d = await page.evaluate(t => window.frame(t), +s); fs.writeFileSync(path.join(ROOT, path.dirname(OUT), `still-${s}.jpg`), Buffer.from(d.split(',')[1], 'base64')); }
   } else {
-    const dur = await page.evaluate(() => window.DUR), n = Math.round(dur * +fps), t0 = Date.now();
+    const dur = await page.evaluate(() => window.DUR), N = Math.round(dur * +fps), t0 = Date.now();
+    const f0 = +(process.env.F0 || 0), f1 = Math.min(N, +(process.env.F1 || N)), n = f1 - f0;   // F0/F1: render a frame range (chunks can run in parallel, then concat)
     const ff = spawn('ffmpeg', ['-v', 'error', '-y', '-f', 'image2pipe', '-framerate', fps, '-c:v', 'mjpeg', '-i', '-', '-c:v', 'libx264', '-crf', '20', '-preset', 'veryfast', '-pix_fmt', 'yuv420p', path.join(ROOT, OUT)]);
     const done = new Promise(r => ff.on('close', r));
-    for (let f = 0; f < n; f++) { const d = await page.evaluate(t => window.frame(t), f / +fps); if (!ff.stdin.write(Buffer.from(d.split(',')[1], 'base64'))) await new Promise(r => ff.stdin.once('drain', r)); if (f % 24 === 0) process.stdout.write(`\r${f}/${n}`); }
+    for (let f = 0; f < n; f++) { const d = await page.evaluate(t => window.frame(t), (f0 + f) / +fps); if (!ff.stdin.write(Buffer.from(d.split(',')[1], 'base64'))) await new Promise(r => ff.stdin.once('drain', r)); if (f % 24 === 0) process.stdout.write(`\r${f}/${n}`); }
     ff.stdin.end(); await done; console.log(`\n${n} frames in ${((Date.now() - t0) / 1000).toFixed(0)}s -> ${OUT}`);
   }
   await browser.close(); srv.close();

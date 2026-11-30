@@ -70,3 +70,13 @@ If this skill saved you some time, you can [buy me a coffee](https://buymeacoffe
 
 ## License
 MIT for the code and docs (see `LICENSE`). Third-party assets keep their own licenses.
+
+## Example film: "The Last Passenger on the Night Bus" (`engine/bus.html`)
+A ~1:53 vertical ghost story built on the same rig, faces and post chain, with its own night sets made from primitives: the Route 47 bus (seats, numbered plates, folding door, steering wheel, CCTV domes), a lamp-lit road, the banyan-tree stop, a depot with a CRT that shows the bus camera live (render target), and a sepia river-bridge flashback.
+```bash
+cd work/night-bus && cp ../../engine/films/night-bus/script.json . && python3 ../../tools/tts_local.py   # voice + timing (Piper, offline)
+cp timing_raw.json ../../engine/films/night-bus/timing.json
+cd ../../engine && PAGE=bus.html node render.cjs out/bus/still.mp4 540 960 30 8.5 36.7 71.5      # stills first
+PAGE=bus.html F0=0 F1=850 node render.cjs out/bus/chunk0.mp4 1080 1920 30                          # F0/F1 render a frame range; run chunks in parallel, then concat
+```
+`script.json` can carry `pause` per line and a `say` map (pronunciations, e.g. `"Ramesh": "Rah-maysh"`); captions keep the written words. `films/night-bus/captions_prep.py` turns spoken numbers back into digits for the captions.

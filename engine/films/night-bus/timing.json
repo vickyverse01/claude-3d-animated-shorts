@@ -1,0 +1,1601 @@
+{
+ "duration": 111.947,
+ "lines": [
+  {
+   "id": "l01",
+   "text": "Every night at exactly two A.M., the same old woman got on Ramesh's bus.",
+   "start": 0.3,
+   "end": 4.607,
+   "words": [
+    {
+     "w": "Every",
+     "t": 0.3
+    },
+    {
+     "w": "night",
+     "t": 0.591
+    },
+    {
+     "w": "at",
+     "t": 0.882
+    },
+    {
+     "w": "exactly",
+     "t": 0.998
+    },
+    {
+     "w": "two",
+     "t": 1.522
+    },
+    {
+     "w": "A.M.,",
+     "t": 1.755
+    },
+    {
+     "w": "the",
+     "t": 2.163
+    },
+    {
+     "w": "same",
+     "t": 2.279
+    },
+    {
+     "w": "old",
+     "t": 2.57
+    },
+    {
+     "w": "woman",
+     "t": 2.861
+    },
+    {
+     "w": "got",
+     "t": 3.21
+    },
+    {
+     "w": "on",
+     "t": 3.501
+    },
+    {
+     "w": "Ramesh's",
+     "t": 3.676
+    },
+    {
+     "w": "bus.",
+     "t": 4.316
+    }
+   ]
+  },
+  {
+   "id": "l02",
+   "text": "And every night, she never got off.",
+   "start": 4.857,
+   "end": 6.61,
+   "words": [
+    {
+     "w": "And",
+     "t": 4.857
+    },
+    {
+     "w": "every",
+     "t": 5.022
+    },
+    {
+     "w": "night,",
+     "t": 5.296
+    },
+    {
+     "w": "she",
+     "t": 5.679
+    },
+    {
+     "w": "never",
+     "t": 5.843
+    },
+    {
+     "w": "got",
+     "t": 6.117
+    },
+    {
+     "w": "off.",
+     "t": 6.391
+    }
+   ]
+  },
+  {
+   "id": "l03",
+   "text": "Ramesh drove the last night bus on Route forty-seven.",
+   "start": 7.41,
+   "end": 10.278,
+   "words": [
+    {
+     "w": "Ramesh",
+     "t": 7.41
+    },
+    {
+     "w": "drove",
+     "t": 7.897
+    },
+    {
+     "w": "the",
+     "t": 8.222
+    },
+    {
+     "w": "last",
+     "t": 8.33
+    },
+    {
+     "w": "night",
+     "t": 8.601
+    },
+    {
+     "w": "bus",
+     "t": 8.871
+    },
+    {
+     "w": "on",
+     "t": 9.088
+    },
+    {
+     "w": "Route",
+     "t": 9.25
+    },
+    {
+     "w": "forty-seven.",
+     "t": 9.521
+    }
+   ]
+  },
+  {
+   "id": "l04",
+   "text": "Same road. Same stops. Same empty seats.",
+   "start": 10.528,
+   "end": 13.407,
+   "words": [
+    {
+     "w": "Same",
+     "t": 10.528
+    },
+    {
+     "w": "road.",
+     "t": 10.871
+    },
+    {
+     "w": "Same",
+     "t": 11.282
+    },
+    {
+     "w": "stops.",
+     "t": 11.625
+    },
+    {
+     "w": "Same",
+     "t": 12.173
+    },
+    {
+     "w": "empty",
+     "t": 12.516
+    },
+    {
+     "w": "seats.",
+     "t": 12.927
+    }
+   ]
+  },
+  {
+   "id": "l05",
+   "text": "At the old banyan tree stop, she was always waiting.",
+   "start": 13.907,
+   "end": 16.705,
+   "words": [
+    {
+     "w": "At",
+     "t": 13.907
+    },
+    {
+     "w": "the",
+     "t": 14.017
+    },
+    {
+     "w": "old",
+     "t": 14.127
+    },
+    {
+     "w": "banyan",
+     "t": 14.401
+    },
+    {
+     "w": "tree",
+     "t": 14.785
+    },
+    {
+     "w": "stop,",
+     "t": 15.059
+    },
+    {
+     "w": "she",
+     "t": 15.498
+    },
+    {
+     "w": "was",
+     "t": 15.663
+    },
+    {
+     "w": "always",
+     "t": 15.828
+    },
+    {
+     "w": "waiting.",
+     "t": 16.266
+    }
+   ]
+  },
+  {
+   "id": "l06",
+   "text": "A small, thin woman in a white saree, a red shawl around her shoulders.",
+   "start": 16.955,
+   "end": 21.007,
+   "words": [
+    {
+     "w": "A",
+     "t": 16.955
+    },
+    {
+     "w": "small,",
+     "t": 17.124
+    },
+    {
+     "w": "thin",
+     "t": 17.574
+    },
+    {
+     "w": "woman",
+     "t": 17.799
+    },
+    {
+     "w": "in",
+     "t": 18.137
+    },
+    {
+     "w": "a",
+     "t": 18.306
+    },
+    {
+     "w": "white",
+     "t": 18.475
+    },
+    {
+     "w": "saree,",
+     "t": 18.756
+    },
+    {
+     "w": "a",
+     "t": 19.263
+    },
+    {
+     "w": "red",
+     "t": 19.432
+    },
+    {
+     "w": "shawl",
+     "t": 19.657
+    },
+    {
+     "w": "around",
+     "t": 19.938
+    },
+    {
+     "w": "her",
+     "t": 20.332
+    },
+    {
+     "w": "shoulders.",
+     "t": 20.501
+    }
+   ]
+  },
+  {
+   "id": "l07",
+   "text": "She never said a word.",
+   "start": 21.257,
+   "end": 22.43,
+   "words": [
+    {
+     "w": "She",
+     "t": 21.257
+    },
+    {
+     "w": "never",
+     "t": 21.425
+    },
+    {
+     "w": "said",
+     "t": 21.704
+    },
+    {
+     "w": "a",
+     "t": 21.927
+    },
+    {
+     "w": "word.",
+     "t": 22.095
+    }
+   ]
+  },
+  {
+   "id": "l08",
+   "text": "She just climbed in slowly, held out an old faded ticket, and smiled at him.",
+   "start": 22.68,
+   "end": 26.592,
+   "words": [
+    {
+     "w": "She",
+     "t": 22.68
+    },
+    {
+     "w": "just",
+     "t": 22.834
+    },
+    {
+     "w": "climbed",
+     "t": 23.143
+    },
+    {
+     "w": "in",
+     "t": 23.504
+    },
+    {
+     "w": "slowly,",
+     "t": 23.658
+    },
+    {
+     "w": "held",
+     "t": 24.121
+    },
+    {
+     "w": "out",
+     "t": 24.379
+    },
+    {
+     "w": "an",
+     "t": 24.585
+    },
+    {
+     "w": "old",
+     "t": 24.688
+    },
+    {
+     "w": "faded",
+     "t": 24.945
+    },
+    {
+     "w": "ticket,",
+     "t": 25.305
+    },
+    {
+     "w": "and",
+     "t": 25.717
+    },
+    {
+     "w": "smiled",
+     "t": 25.872
+    },
+    {
+     "w": "at",
+     "t": 26.232
+    },
+    {
+     "w": "him.",
+     "t": 26.335
+    }
+   ]
+  },
+  {
+   "id": "l09",
+   "text": "The ticket always said the same thing. Route forty-seven. Seat thirteen.",
+   "start": 26.842,
+   "end": 30.592,
+   "words": [
+    {
+     "w": "The",
+     "t": 26.842
+    },
+    {
+     "w": "ticket",
+     "t": 26.958
+    },
+    {
+     "w": "always",
+     "t": 27.304
+    },
+    {
+     "w": "said",
+     "t": 27.765
+    },
+    {
+     "w": "the",
+     "t": 27.996
+    },
+    {
+     "w": "same",
+     "t": 28.112
+    },
+    {
+     "w": "thing.",
+     "t": 28.4
+    },
+    {
+     "w": "Route",
+     "t": 28.689
+    },
+    {
+     "w": "forty-seven.",
+     "t": 28.977
+    },
+    {
+     "w": "Seat",
+     "t": 29.785
+    },
+    {
+     "w": "thirteen.",
+     "t": 30.073
+    }
+   ]
+  },
+  {
+   "id": "l10",
+   "text": "She sat in the last row, by the window.",
+   "start": 31.092,
+   "end": 33.124,
+   "words": [
+    {
+     "w": "She",
+     "t": 31.092
+    },
+    {
+     "w": "sat",
+     "t": 31.257
+    },
+    {
+     "w": "in",
+     "t": 31.477
+    },
+    {
+     "w": "the",
+     "t": 31.642
+    },
+    {
+     "w": "last",
+     "t": 31.751
+    },
+    {
+     "w": "row,",
+     "t": 32.026
+    },
+    {
+     "w": "by",
+     "t": 32.355
+    },
+    {
+     "w": "the",
+     "t": 32.575
+    },
+    {
+     "w": "window.",
+     "t": 32.685
+    }
+   ]
+  },
+  {
+   "id": "l11",
+   "text": "And for the whole ride, she didn't look outside.",
+   "start": 33.374,
+   "end": 35.789,
+   "words": [
+    {
+     "w": "And",
+     "t": 33.374
+    },
+    {
+     "w": "for",
+     "t": 33.543
+    },
+    {
+     "w": "the",
+     "t": 33.767
+    },
+    {
+     "w": "whole",
+     "t": 33.88
+    },
+    {
+     "w": "ride,",
+     "t": 34.16
+    },
+    {
+     "w": "she",
+     "t": 34.554
+    },
+    {
+     "w": "didn't",
+     "t": 34.722
+    },
+    {
+     "w": "look",
+     "t": 35.059
+    },
+    {
+     "w": "outside.",
+     "t": 35.284
+    }
+   ]
+  },
+  {
+   "id": "l12",
+   "text": "She only looked at him.",
+   "start": 36.039,
+   "end": 37.363,
+   "words": [
+    {
+     "w": "She",
+     "t": 36.039
+    },
+    {
+     "w": "only",
+     "t": 36.228
+    },
+    {
+     "w": "looked",
+     "t": 36.606
+    },
+    {
+     "w": "at",
+     "t": 36.921
+    },
+    {
+     "w": "him.",
+     "t": 37.047
+    }
+   ]
+  },
+  {
+   "id": "l13",
+   "text": "But when the bus reached the depot at three thirty, seat thirteen was always empty.",
+   "start": 37.963,
+   "end": 42.014,
+   "words": [
+    {
+     "w": "But",
+     "t": 37.963
+    },
+    {
+     "w": "when",
+     "t": 38.176
+    },
+    {
+     "w": "the",
+     "t": 38.389
+    },
+    {
+     "w": "bus",
+     "t": 38.496
+    },
+    {
+     "w": "reached",
+     "t": 38.709
+    },
+    {
+     "w": "the",
+     "t": 39.082
+    },
+    {
+     "w": "depot",
+     "t": 39.189
+    },
+    {
+     "w": "at",
+     "t": 39.562
+    },
+    {
+     "w": "three",
+     "t": 39.669
+    },
+    {
+     "w": "thirty,",
+     "t": 39.935
+    },
+    {
+     "w": "seat",
+     "t": 40.362
+    },
+    {
+     "w": "thirteen",
+     "t": 40.628
+    },
+    {
+     "w": "was",
+     "t": 41.055
+    },
+    {
+     "w": "always",
+     "t": 41.215
+    },
+    {
+     "w": "empty.",
+     "t": 41.641
+    }
+   ]
+  },
+  {
+   "id": "l14",
+   "text": "No stop. No open door. No footsteps.",
+   "start": 42.264,
+   "end": 44.958,
+   "words": [
+    {
+     "w": "No",
+     "t": 42.264
+    },
+    {
+     "w": "stop.",
+     "t": 42.527
+    },
+    {
+     "w": "No",
+     "t": 42.987
+    },
+    {
+     "w": "open",
+     "t": 43.25
+    },
+    {
+     "w": "door.",
+     "t": 43.644
+    },
+    {
+     "w": "No",
+     "t": 44.038
+    },
+    {
+     "w": "footsteps.",
+     "t": 44.301
+    }
+   ]
+  },
+  {
+   "id": "l15",
+   "text": "She was just gone.",
+   "start": 45.208,
+   "end": 46.183,
+   "words": [
+    {
+     "w": "She",
+     "t": 45.208
+    },
+    {
+     "w": "was",
+     "t": 45.38
+    },
+    {
+     "w": "just",
+     "t": 45.552
+    },
+    {
+     "w": "gone.",
+     "t": 45.896
+    }
+   ]
+  },
+  {
+   "id": "l16",
+   "text": "One night, Ramesh asked Shankar, the old depot guard, to check the bus camera.",
+   "start": 46.883,
+   "end": 51.539,
+   "words": [
+    {
+     "w": "One",
+     "t": 46.883
+    },
+    {
+     "w": "night,",
+     "t": 47.122
+    },
+    {
+     "w": "Ramesh",
+     "t": 47.54
+    },
+    {
+     "w": "asked",
+     "t": 48.077
+    },
+    {
+     "w": "Shankar,",
+     "t": 48.375
+    },
+    {
+     "w": "the",
+     "t": 48.972
+    },
+    {
+     "w": "old",
+     "t": 49.092
+    },
+    {
+     "w": "depot",
+     "t": 49.39
+    },
+    {
+     "w": "guard,",
+     "t": 49.808
+    },
+    {
+     "w": "to",
+     "t": 50.285
+    },
+    {
+     "w": "check",
+     "t": 50.464
+    },
+    {
+     "w": "the",
+     "t": 50.763
+    },
+    {
+     "w": "bus",
+     "t": 50.882
+    },
+    {
+     "w": "camera.",
+     "t": 51.121
+    }
+   ]
+  },
+  {
+   "id": "l17",
+   "text": "Shankar played the footage.",
+   "start": 51.789,
+   "end": 53.147,
+   "words": [
+    {
+     "w": "Shankar",
+     "t": 51.789
+    },
+    {
+     "w": "played",
+     "t": 52.242
+    },
+    {
+     "w": "the",
+     "t": 52.581
+    },
+    {
+     "w": "footage.",
+     "t": 52.694
+    }
+   ]
+  },
+  {
+   "id": "l18",
+   "text": "Two A.M. The doors opened at the banyan tree.",
+   "start": 53.397,
+   "end": 55.917,
+   "words": [
+    {
+     "w": "Two",
+     "t": 53.397
+    },
+    {
+     "w": "A.M.",
+     "t": 53.632
+    },
+    {
+     "w": "The",
+     "t": 54.042
+    },
+    {
+     "w": "doors",
+     "t": 54.159
+    },
+    {
+     "w": "opened",
+     "t": 54.51
+    },
+    {
+     "w": "at",
+     "t": 54.921
+    },
+    {
+     "w": "the",
+     "t": 55.038
+    },
+    {
+     "w": "banyan",
+     "t": 55.155
+    },
+    {
+     "w": "tree.",
+     "t": 55.565
+    }
+   ]
+  },
+  {
+   "id": "l19",
+   "text": "The old woman climbed in and sat in seat thirteen, exactly as Ramesh remembered.",
+   "start": 56.167,
+   "end": 60.892,
+   "words": [
+    {
+     "w": "The",
+     "t": 56.167
+    },
+    {
+     "w": "old",
+     "t": 56.288
+    },
+    {
+     "w": "woman",
+     "t": 56.591
+    },
+    {
+     "w": "climbed",
+     "t": 56.954
+    },
+    {
+     "w": "in",
+     "t": 57.378
+    },
+    {
+     "w": "and",
+     "t": 57.56
+    },
+    {
+     "w": "sat",
+     "t": 57.742
+    },
+    {
+     "w": "in",
+     "t": 57.984
+    },
+    {
+     "w": "seat",
+     "t": 58.166
+    },
+    {
+     "w": "thirteen,",
+     "t": 58.469
+    },
+    {
+     "w": "exactly",
+     "t": 59.074
+    },
+    {
+     "w": "as",
+     "t": 59.62
+    },
+    {
+     "w": "Ramesh",
+     "t": 59.741
+    },
+    {
+     "w": "remembered.",
+     "t": 60.286
+    }
+   ]
+  },
+  {
+   "id": "l20",
+   "text": "Then Shankar slowly turned the screen toward him.",
+   "start": 61.392,
+   "end": 63.9,
+   "words": [
+    {
+     "w": "Then",
+     "t": 61.392
+    },
+    {
+     "w": "Shankar",
+     "t": 61.605
+    },
+    {
+     "w": "slowly",
+     "t": 62.032
+    },
+    {
+     "w": "turned",
+     "t": 62.406
+    },
+    {
+     "w": "the",
+     "t": 62.726
+    },
+    {
+     "w": "screen",
+     "t": 62.832
+    },
+    {
+     "w": "toward",
+     "t": 63.206
+    },
+    {
+     "w": "him.",
+     "t": 63.633
+    }
+   ]
+  },
+  {
+   "id": "l21",
+   "text": "His hands were shaking.",
+   "start": 64.15,
+   "end": 65.276,
+   "words": [
+    {
+     "w": "His",
+     "t": 64.15
+    },
+    {
+     "w": "hands",
+     "t": 64.364
+    },
+    {
+     "w": "were",
+     "t": 64.686
+    },
+    {
+     "w": "shaking.",
+     "t": 64.847
+    }
+   ]
+  },
+  {
+   "id": "l22",
+   "text": "The driver's seat was empty.",
+   "start": 65.876,
+   "end": 67.304,
+   "words": [
+    {
+     "w": "The",
+     "t": 65.876
+    },
+    {
+     "w": "driver's",
+     "t": 65.99
+    },
+    {
+     "w": "seat",
+     "t": 66.447
+    },
+    {
+     "w": "was",
+     "t": 66.733
+    },
+    {
+     "w": "empty.",
+     "t": 66.904
+    }
+   ]
+  },
+  {
+   "id": "l23",
+   "text": "The steering wheel was turning on its own.",
+   "start": 67.804,
+   "end": 69.696,
+   "words": [
+    {
+     "w": "The",
+     "t": 67.804
+    },
+    {
+     "w": "steering",
+     "t": 67.912
+    },
+    {
+     "w": "wheel",
+     "t": 68.29
+    },
+    {
+     "w": "was",
+     "t": 68.561
+    },
+    {
+     "w": "turning",
+     "t": 68.723
+    },
+    {
+     "w": "on",
+     "t": 69.101
+    },
+    {
+     "w": "its",
+     "t": 69.264
+    },
+    {
+     "w": "own.",
+     "t": 69.426
+    }
+   ]
+  },
+  {
+   "id": "l24",
+   "text": "\"Sir,\" Shankar whispered. \"Who are you talking to?\"",
+   "start": 70.496,
+   "end": 73.039,
+   "words": [
+    {
+     "w": "\"Sir,\"",
+     "t": 70.496
+    },
+    {
+     "w": "Shankar",
+     "t": 70.851
+    },
+    {
+     "w": "whispered.",
+     "t": 71.324
+    },
+    {
+     "w": "\"Who",
+     "t": 71.797
+    },
+    {
+     "w": "are",
+     "t": 72.034
+    },
+    {
+     "w": "you",
+     "t": 72.211
+    },
+    {
+     "w": "talking",
+     "t": 72.388
+    },
+    {
+     "w": "to?\"",
+     "t": 72.802
+    }
+   ]
+  },
+  {
+   "id": "l25",
+   "text": "Nobody has driven Route forty-seven since the accident.",
+   "start": 73.289,
+   "end": 76.238,
+   "words": [
+    {
+     "w": "Nobody",
+     "t": 73.289
+    },
+    {
+     "w": "has",
+     "t": 73.771
+    },
+    {
+     "w": "driven",
+     "t": 73.986
+    },
+    {
+     "w": "Route",
+     "t": 74.361
+    },
+    {
+     "w": "forty-seven",
+     "t": 74.629
+    },
+    {
+     "w": "since",
+     "t": 75.326
+    },
+    {
+     "w": "the",
+     "t": 75.594
+    },
+    {
+     "w": "accident.",
+     "t": 75.702
+    }
+   ]
+  },
+  {
+   "id": "l26",
+   "text": "December, nineteen ninety-four. The bus went off the river bridge.",
+   "start": 76.488,
+   "end": 79.785,
+   "words": [
+    {
+     "w": "December,",
+     "t": 76.488
+    },
+    {
+     "w": "nineteen",
+     "t": 77.037
+    },
+    {
+     "w": "ninety-four.",
+     "t": 77.532
+    },
+    {
+     "w": "The",
+     "t": 78.246
+    },
+    {
+     "w": "bus",
+     "t": 78.356
+    },
+    {
+     "w": "went",
+     "t": 78.576
+    },
+    {
+     "w": "off",
+     "t": 78.851
+    },
+    {
+     "w": "the",
+     "t": 79.016
+    },
+    {
+     "w": "river",
+     "t": 79.125
+    },
+    {
+     "w": "bridge.",
+     "t": 79.4
+    }
+   ]
+  },
+  {
+   "id": "l27",
+   "text": "The driver died. His name was Ramesh.",
+   "start": 80.035,
+   "end": 82.229,
+   "words": [
+    {
+     "w": "The",
+     "t": 80.035
+    },
+    {
+     "w": "driver",
+     "t": 80.154
+    },
+    {
+     "w": "died.",
+     "t": 80.569
+    },
+    {
+     "w": "His",
+     "t": 80.925
+    },
+    {
+     "w": "name",
+     "t": 81.162
+    },
+    {
+     "w": "was",
+     "t": 81.458
+    },
+    {
+     "w": "Ramesh.",
+     "t": 81.636
+    }
+   ]
+  },
+  {
+   "id": "l28",
+   "text": "Ramesh looked down at his hands.",
+   "start": 83.129,
+   "end": 84.964,
+   "words": [
+    {
+     "w": "Ramesh",
+     "t": 83.129
+    },
+    {
+     "w": "looked",
+     "t": 83.645
+    },
+    {
+     "w": "down",
+     "t": 83.932
+    },
+    {
+     "w": "at",
+     "t": 84.218
+    },
+    {
+     "w": "his",
+     "t": 84.333
+    },
+    {
+     "w": "hands.",
+     "t": 84.562
+    }
+   ]
+  },
+  {
+   "id": "l29",
+   "text": "At his old silver watch. Stopped at two forty-seven.",
+   "start": 85.214,
+   "end": 88.104,
+   "words": [
+    {
+     "w": "At",
+     "t": 85.214
+    },
+    {
+     "w": "his",
+     "t": 85.327
+    },
+    {
+     "w": "old",
+     "t": 85.554
+    },
+    {
+     "w": "silver",
+     "t": 85.837
+    },
+    {
+     "w": "watch.",
+     "t": 86.177
+    },
+    {
+     "w": "Stopped",
+     "t": 86.574
+    },
+    {
+     "w": "at",
+     "t": 86.971
+    },
+    {
+     "w": "two",
+     "t": 87.084
+    },
+    {
+     "w": "forty-seven.",
+     "t": 87.311
+    }
+   ]
+  },
+  {
+   "id": "l30",
+   "text": "When he turned around, the old woman was standing behind him.",
+   "start": 88.804,
+   "end": 91.87,
+   "words": [
+    {
+     "w": "When",
+     "t": 88.804
+    },
+    {
+     "w": "he",
+     "t": 89.012
+    },
+    {
+     "w": "turned",
+     "t": 89.168
+    },
+    {
+     "w": "around,",
+     "t": 89.48
+    },
+    {
+     "w": "the",
+     "t": 89.947
+    },
+    {
+     "w": "old",
+     "t": 90.051
+    },
+    {
+     "w": "woman",
+     "t": 90.311
+    },
+    {
+     "w": "was",
+     "t": 90.623
+    },
+    {
+     "w": "standing",
+     "t": 90.779
+    },
+    {
+     "w": "behind",
+     "t": 91.194
+    },
+    {
+     "w": "him.",
+     "t": 91.61
+    }
+   ]
+  },
+  {
+   "id": "l31",
+   "text": "Her eyes were full of tears.",
+   "start": 92.12,
+   "end": 93.745,
+   "words": [
+    {
+     "w": "Her",
+     "t": 92.12
+    },
+    {
+     "w": "eyes",
+     "t": 92.341
+    },
+    {
+     "w": "were",
+     "t": 92.637
+    },
+    {
+     "w": "full",
+     "t": 92.858
+    },
+    {
+     "w": "of",
+     "t": 93.154
+    },
+    {
+     "w": "tears.",
+     "t": 93.302
+    }
+   ]
+  },
+  {
+   "id": "l32",
+   "text": "\"I'm Kamala,\" she said softly. \"Your wife.\"",
+   "start": 94.245,
+   "end": 96.416,
+   "words": [
+    {
+     "w": "\"I'm",
+     "t": 94.245
+    },
+    {
+     "w": "Kamala,\"",
+     "t": 94.421
+    },
+    {
+     "w": "she",
+     "t": 95.008
+    },
+    {
+     "w": "said",
+     "t": 95.184
+    },
+    {
+     "w": "softly.",
+     "t": 95.418
+    },
+    {
+     "w": "\"Your",
+     "t": 95.888
+    },
+    {
+     "w": "wife.\"",
+     "t": 96.064
+    }
+   ]
+  },
+  {
+   "id": "l33",
+   "text": "\"I've ridden this bus every night for thirty years, so you wouldn't have to drive alone.\"",
+   "start": 96.816,
+   "end": 100.845,
+   "words": [
+    {
+     "w": "\"I've",
+     "t": 96.816
+    },
+    {
+     "w": "ridden",
+     "t": 96.971
+    },
+    {
+     "w": "this",
+     "t": 97.281
+    },
+    {
+     "w": "bus",
+     "t": 97.487
+    },
+    {
+     "w": "every",
+     "t": 97.694
+    },
+    {
+     "w": "night",
+     "t": 97.952
+    },
+    {
+     "w": "for",
+     "t": 98.211
+    },
+    {
+     "w": "thirty",
+     "t": 98.417
+    },
+    {
+     "w": "years,",
+     "t": 98.727
+    },
+    {
+     "w": "so",
+     "t": 99.089
+    },
+    {
+     "w": "you",
+     "t": 99.295
+    },
+    {
+     "w": "wouldn't",
+     "t": 99.45
+    },
+    {
+     "w": "have",
+     "t": 99.812
+    },
+    {
+     "w": "to",
+     "t": 100.018
+    },
+    {
+     "w": "drive",
+     "t": 100.173
+    },
+    {
+     "w": "alone.\"",
+     "t": 100.483
+    }
+   ]
+  },
+  {
+   "id": "l34",
+   "text": "She took his hand.",
+   "start": 101.445,
+   "end": 102.501,
+   "words": [
+    {
+     "w": "She",
+     "t": 101.445
+    },
+    {
+     "w": "took",
+     "t": 101.631
+    },
+    {
+     "w": "his",
+     "t": 101.88
+    },
+    {
+     "w": "hand.",
+     "t": 102.128
+    }
+   ]
+  },
+  {
+   "id": "l35",
+   "text": "\"Ramesh... it's time to rest.\"",
+   "start": 103.001,
+   "end": 104.487,
+   "words": [
+    {
+     "w": "\"Ramesh...",
+     "t": 103.001
+    },
+    {
+     "w": "it's",
+     "t": 103.516
+    },
+    {
+     "w": "time",
+     "t": 103.687
+    },
+    {
+     "w": "to",
+     "t": 103.973
+    },
+    {
+     "w": "rest.\"",
+     "t": 104.144
+    }
+   ]
+  },
+  {
+   "id": "l36",
+   "text": "For the first time in thirty years, Ramesh got off the bus.",
+   "start": 105.487,
+   "end": 108.517,
+   "words": [
+    {
+     "w": "For",
+     "t": 105.487
+    },
+    {
+     "w": "the",
+     "t": 105.7
+    },
+    {
+     "w": "first",
+     "t": 105.806
+    },
+    {
+     "w": "time",
+     "t": 106.125
+    },
+    {
+     "w": "in",
+     "t": 106.391
+    },
+    {
+     "w": "thirty",
+     "t": 106.55
+    },
+    {
+     "w": "years,",
+     "t": 106.869
+    },
+    {
+     "w": "Ramesh",
+     "t": 107.242
+    },
+    {
+     "w": "got",
+     "t": 107.72
+    },
+    {
+     "w": "off",
+     "t": 107.986
+    },
+    {
+     "w": "the",
+     "t": 108.145
+    },
+    {
+     "w": "bus.",
+     "t": 108.252
+    }
+   ]
+  },
+  {
+   "id": "l37",
+   "text": "And the lights of Route forty-seven went dark forever.",
+   "start": 109.117,
+   "end": 111.347,
+   "words": [
+    {
+     "w": "And",
+     "t": 109.117
+    },
+    {
+     "w": "the",
+     "t": 109.251
+    },
+    {
+     "w": "lights",
+     "t": 109.34
+    },
+    {
+     "w": "of",
+     "t": 109.608
+    },
+    {
+     "w": "Route",
+     "t": 109.697
+    },
+    {
+     "w": "forty-seven",
+     "t": 109.92
+    },
+    {
+     "w": "went",
+     "t": 110.499
+    },
+    {
+     "w": "dark",
+     "t": 110.722
+    },
+    {
+     "w": "forever.",
+     "t": 110.99
+    }
+   ]
+  }
+ ]
+}

@@ -1,5 +1,5 @@
 # Free, offline voice + word timings with Piper (no API, no key). Run in the work dir: python3 tts_local.py
-# in: script.json {lines:[{id,vo}]}  out: voice_raw.mp3 + timing_raw.json (same shape as tts.mjs, so fit.py/captions.py just work)
+# in: script.json {lines:[{id,vo,pause?}], say?:{word: respelling}}  out: voice_raw.mp3 + timing_raw.json (same shape as tts.mjs, so fit.py/captions.py just work)
 # env: PIPER_MODEL (default ~/.local/share/piper/en-us-ryan-high.onnx, a deep US male narrator; get it with scripts/fetch-voice.sh)
 #      LENGTH_SCALE (speech pace, <1 = faster, default 0.95), PITCH (e.g. 0.94 = a little deeper, default 1.0), GAP (s between lines, default 0.25)
 # Word times are spread over each line by phoneme count, which is close enough for word-by-word captions.
@@ -30,17 +30,21 @@ def phonemes(w):
     n = sum(len(p) for p in voice.phonemize(w))
     return max(n, 1)
 
-S = json.load(open('script.json'))['lines']
+J = json.load(open('script.json')); S = J['lines']
+SAY = J.get('say', {})   # optional pronunciations, e.g. {"Ramesh": "Rah-maysh"}: spoken that way, captioned as written
+import re
+def say(text): return re.sub(r"[A-Za-z][\w'-]*", lambda m: SAY.get(m.group(0), m.group(0)), text)
 pcm, t, lines = bytearray(), 0.0, []
 for l in S:
-    a = trim(np.concatenate([c.audio_int16_array for c in voice.synthesize(l['vo'], syn_config=cfg)]))
+    a = trim(np.concatenate([c.audio_int16_array for c in voice.synthesize(say(l['vo']), syn_config=cfg)]))
     dur = len(a) / SR
-    ws = l['vo'].split(' '); w8 = [phonemes(w) for w in ws]; tot = sum(w8)
+    ws = l['vo'].split(' '); w8 = [phonemes(say(w)) for w in ws]; tot = sum(w8)
     words, acc = [], 0
     for w, k in zip(ws, w8):
         words.append({'w': w, 't': round(t + dur * acc / tot + LEAD, 3)}); acc += k
     lines.append({'id': l['id'], 'text': l['vo'], 'start': round(t + LEAD, 3), 'end': round(t + dur + LEAD, 3), 'words': words})
-    pcm += a.tobytes() + bytes(int(GAP * SR) * 2); t += dur + GAP
+    gap = float(l.get('pause', GAP))   # optional per-line pause after the line (dramatic beats)
+    pcm += a.tobytes() + bytes(int(gap * SR) * 2); t += dur + gap
 
 with tempfile.TemporaryDirectory() as d:
     wav = os.path.join(d, 'v.wav')
@@ -49,6 +53,6 @@ with tempfile.TemporaryDirectory() as d:
     af = ['-af', f'asetrate={SR * PITCH:.0f},aresample=44100,atempo={1 / PITCH:.4f}'] if PITCH != 1.0 else ['-ar', '44100']
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', wav, *af, '-b:a', '128k', 'voice_raw.mp3'], check=True)
 
-duration = round(t - GAP + LEAD + 0.6, 3)
+duration = round(t - gap + LEAD + 0.6, 3)
 json.dump({'duration': duration, 'lines': lines}, open('timing_raw.json', 'w'), indent=1)
 print('\n'.join(f"{l['id']}: {l['start']:.2f}-{l['end']:.2f} {l['text']}" for l in lines), '\nraw duration', duration)

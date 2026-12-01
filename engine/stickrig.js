@@ -324,7 +324,9 @@ function build(o, pos = new THREE.Vector3(), ry = 0) {
   B('Head').attach(head);
   const mixer = new THREE.AnimationMixer(root); const actions = Object.fromEntries(Object.keys(CLIPS).map(k => [k, mixer.clipAction(CLIPS[k])]));
   if (o.clip) { actions[o.clip].play(); mixer.setTime(o.at || 0); }
-  return { dyn, root, head, hm, faceMesh, mixer, actions, torso, body, sc, FZ, bone: n => bone(root, n), opts: o };
+  const C = { dyn, root, head, hm, faceMesh, mixer, actions, torso, body, sc, FZ, bone: n => bone(root, n), opts: o };
+  C._rest = []; root.traverse(b => { if (b.isBone) C._rest.push([b, b.position.clone(), b.quaternion.clone(), b.scale.clone()]); });   // bind pose, for rest()
+  return C;
 }
 
 // ---------- procedural work poses on top of the clips (for scenes Xbot has no clip for) ----------
@@ -383,6 +385,10 @@ function pose(c, name, t, o = {}) {
 }
 // reset(c): restore the idle snapshot (seek-safe base for custom poses)
 function reset(c, clip = 'idle', at = 0.4) { clipAt(c, clip, at); }
+// rest(c): every bone back to its bind pose. Call once per frame before posing (renderShot) so poses never carry over from the previous
+// frame: helpers that rotate bones relative to their current state (rotWorld, lean, headTurn, limb IK) otherwise feed back and the
+// character flickers between two poses every other frame (2026-12-01 western: "frames shaking like anything, especially the cowboy").
+function rest(c) { for (const [b, p, q, s] of c._rest || []) { b.position.copy(p); b.quaternion.copy(q); b.scale.copy(s); } c.root.updateMatrixWorld(true); }
 // updateLimbs(c): RicksClips mode — upper arms / thighs drawn from a point ON the torso to the elbow / knee (call after posing)
 const _a = new THREE.Vector3(), _b = new THREE.Vector3(), _y = new THREE.Vector3(0, 1, 0);
 const _n0 = new THREE.Vector3(), _n1 = new THREE.Vector3(), _n2 = new THREE.Vector3(), _nc = new THREE.Vector3();
@@ -399,9 +405,11 @@ function updateLimbs(c) { if (!c.dyn) return; c.root.updateMatrixWorld(true); co
     d.cap.scale.set(1, sc / Math.max(L, 1e-3), 1); d.cap.position.y = 1; } }
 // clipAt(c, clip, t): sample a Mixamo clip straight into the bones (no mixer cache, so it mixes safely with IK poses)
 function clipAt(c, clip, t) { if (!c._tr) c._tr = {}; if (!c._tr[clip]) { const cl = CLIPS[clip]; c._tr[clip] = { dur: cl.duration, tr: cl.tracks.map(tk => { const pn = THREE.PropertyBinding.parseTrackName(tk.name); const b = c.root.getObjectByName(pn.nodeName); return b ? [b, pn.propertyName, tk.createInterpolant(), tk.ValueTypeName] : null; }).filter(Boolean) }; }
-  const T = c._tr[clip], tt = ((t % T.dur) + T.dur) % T.dur;
+  // pose clips (sad_pose, sneak_pose) are 2 keys only 0.067 s long: wrapping t into them alternated the two keys every frame at 30 fps
+  // and the whole body flickered (2026-12-01 western). Hold a pose clip on its first key instead.
+  const T = c._tr[clip], tt = T.dur < 0.2 ? 0 : ((t % T.dur) + T.dur) % T.dur;
   for (const [b, prop, ip] of T.tr) { const v = ip.evaluate(tt); if (prop === 'quaternion') b.quaternion.set(v[0], v[1], v[2], v[3]); else if (prop === 'position') b.position.set(v[0], v[1], v[2]); else if (prop === 'scale') b.scale.set(v[0], v[1], v[2]); }
   c.root.updateMatrixWorld(true); }
 return { setInkRes: (w, h) => INK_RES.set(w, h), setInk: (c) => { INK = c; }, setFaceRes: (r) => { FACE_RES = r; },
-   build, pose, reset, updateLimbs, clipAt, limb, rotWorld, aim, wp, bone, ARMY, CLIPS, RIM, toon, eyes, smile, smirk, camoTex, faceTex, INK, WH };
+   build, pose, reset, rest, updateLimbs, clipAt, limb, rotWorld, aim, wp, bone, ARMY, CLIPS, RIM, toon, eyes, smile, smirk, camoTex, faceTex, INK, WH };
 }

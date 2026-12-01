@@ -12,13 +12,17 @@ export function makeHorse({ SR, col = '#2a2830', mane = '#121116', hoof = '#3b35
   const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), lerp = (a, b, k) => a + (b - a) * k;
   const tex = (w, h, draw) => { const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d'), w, h); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; t.wrapS = t.wrapT = THREE.RepeatWrapping; return t; };
   // coat: short hair strokes with a blue-grey sheen; optional rope burns (pink welts crossing the barrel and neck)
-  const coatTex = (withBurns) => tex(512, 256, (g, W, H) => { g.fillStyle = col; g.fillRect(0, 0, W, H); g.lineWidth = 1.5;
-    for (let i = 0; i < 1600; i++) { const x = rnd() * W, y = rnd() * H; g.strokeStyle = rnd() < 0.55 ? 'rgba(0,0,0,0.28)' : 'rgba(150,165,200,0.16)'; g.beginPath(); g.moveTo(x, y); g.lineTo(x + 2 + rnd() * 3, y + 6 + rnd() * 6); g.stroke(); }
-    if (withBurns) { g.lineCap = 'round'; for (let i = 0; i < 9; i++) { const y0 = 30 + rnd() * 190, x0 = rnd() * W; g.strokeStyle = 'rgba(120,60,60,0.75)'; g.lineWidth = 4 + rnd() * 3; g.beginPath(); g.moveTo(x0, y0);
-      g.bezierCurveTo(x0 + 40, y0 + rnd() * 40 - 20, x0 + 90, y0 + rnd() * 50 - 25, x0 + 140 + rnd() * 60, y0 + rnd() * 30 - 15); g.stroke(); g.strokeStyle = 'rgba(170,100,95,0.6)'; g.lineWidth = 1.5; g.stroke(); } } });
-  const hairTex = tex(256, 256, (g, W, H) => { g.fillStyle = mane; g.fillRect(0, 0, W, H); g.lineWidth = 2; for (let i = 0; i < 240; i++) { const x = rnd() * W; g.strokeStyle = rnd() < 0.5 ? 'rgba(0,0,0,0.4)' : 'rgba(140,150,190,0.22)'; g.beginPath(); g.moveTo(x, 0); g.bezierCurveTo(x + 10, H * 0.3, x - 10, H * 0.7, x + 6, H); g.stroke(); } });
+  const coatTex = (withBurns) => tex(1024, 512, (g, W, H) => { g.fillStyle = col; g.fillRect(0, 0, W, H);
+    // 2026-12-01 "add more details to the horse": topline sheen, darker belly, soft dapples and muscle highlights before the hair strokes
+    const sh = g.createLinearGradient(0, 0, 0, H); sh.addColorStop(0, 'rgba(160,175,215,0.20)'); sh.addColorStop(0.3, 'rgba(120,135,175,0.08)'); sh.addColorStop(0.62, 'rgba(0,0,0,0)'); sh.addColorStop(1, 'rgba(0,0,0,0.35)'); g.fillStyle = sh; g.fillRect(0, 0, W, H);
+    for (let i = 0; i < 70; i++) { const x = rnd() * W, y = H * (0.15 + rnd() * 0.4), r = 14 + rnd() * 26, gr = g.createRadialGradient(x, y, 0, x, y, r); gr.addColorStop(0, 'rgba(150,165,205,0.10)'); gr.addColorStop(1, 'rgba(150,165,205,0)'); g.fillStyle = gr; g.fillRect(x - r, y - r, r * 2, r * 2); }
+    for (let i = 0; i < 10; i++) { const x = rnd() * W, y = H * (0.25 + rnd() * 0.3); g.strokeStyle = 'rgba(170,185,225,0.10)'; g.lineWidth = 10 + rnd() * 10; g.lineCap = 'round'; g.beginPath(); g.moveTo(x, y); g.quadraticCurveTo(x + 40, y + 50, x + 10, y + 120); g.stroke(); }
+    g.lineWidth = 1.5; for (let i = 0; i < 5200; i++) { const x = rnd() * W, y = rnd() * H; g.strokeStyle = rnd() < 0.55 ? 'rgba(0,0,0,0.28)' : 'rgba(150,165,200,0.16)'; g.beginPath(); g.moveTo(x, y); g.lineTo(x + 2 + rnd() * 3, y + 6 + rnd() * 6); g.stroke(); }
+    if (withBurns) { g.lineCap = 'round'; for (let i = 0; i < 9; i++) { const y0 = 60 + rnd() * 380, x0 = rnd() * W; g.strokeStyle = 'rgba(105,58,58,0.55)'; g.lineWidth = 6 + rnd() * 4; g.beginPath(); g.moveTo(x0, y0);
+      g.bezierCurveTo(x0 + 80, y0 + rnd() * 80 - 40, x0 + 180, y0 + rnd() * 100 - 50, x0 + 280 + rnd() * 120, y0 + rnd() * 60 - 30); g.stroke(); g.strokeStyle = 'rgba(150,95,90,0.4)'; g.lineWidth = 2; g.stroke(); } } });
+  const hairTex = tex(512, 512, (g, W, H) => { g.fillStyle = mane; g.fillRect(0, 0, W, H); g.lineWidth = 2; for (let i = 0; i < 900; i++) { const x = rnd() * W; g.strokeStyle = rnd() < 0.5 ? 'rgba(0,0,0,0.4)' : 'rgba(140,150,190,0.22)'; g.beginPath(); g.moveTo(x, 0); g.bezierCurveTo(x + 10, H * 0.3, x - 10, H * 0.7, x + 6, H); g.stroke(); } });
   const T0 = coatTex(false), TB = coatTex(true);
-  const coatM = SR.toon('#ffffff', { rim: 0.28, kick: 0.0, map: burns ? TB : T0 }), maneM = SR.toon('#ffffff', { rim: 0.8, kick: 0.5, map: hairTex });
+  const coatM = SR.toon('#ffffff', { rim: 0.28, kick: 0.0, map: burns ? TB : T0 }), maneM = SR.toon('#ffffff', { rim: 0.4, kick: 0.0, map: hairTex });
   const hoofM = SR.toon(hoof, { rim: 0.5 }), inkM = new THREE.MeshBasicMaterial({ color: ink, side: THREE.BackSide });
   const darkM = new THREE.MeshBasicMaterial({ color: '#0a090c' });
   function part(geo, m, parent, x = 0, y = 0, z = 0, rx = 0, ry = 0, rz = 0, sx = 1, sy = 1, sz = 1, inkK = 1.035) {
@@ -87,6 +91,52 @@ export function makeHorse({ SR, col = '#2a2830', mane = '#121116', hoof = '#3b35
   { const st = SR.toon('#3a2414', { rim: 0.3 }); const nb = new THREE.Mesh(new THREE.TorusGeometry(0.118, 0.012, 6, 24), st); nb.position.set(0, -0.01, 0.38); BRIDLE.add(nb);
     for (const sd of [-1, 1]) { const ch = new THREE.Mesh(new THREE.BoxGeometry(0.012, 0.26, 0.025), st); ch.position.set(sd * 0.14, 0.02, 0.18); ch.rotation.x = -0.9; BRIDLE.add(ch); } const brow = new THREE.Mesh(new THREE.TorusGeometry(0.15, 0.011, 6, 20, Math.PI), st); brow.position.set(0, 0.1, 0.06); brow.rotation.set(-0.5, 0, 0); BRIDLE.add(brow); }
 
+  /* ---- detail pass (2026-12-01, owner: "add more details to the horse") ----
+     muscles: shoulder blades, chest pair, forearm and gaskin bulges, croup, jowls, brow, nostril flares; hair: fuller mane, forelock,
+     multi-strand tail, fetlock feathers; hooves get coronet bands; tack gets reins, breast collar, cinch, fenders, saddlebags and a lariat. */
+  for (const sd of [-1, 1]) {
+    part(sph(0.2, 24, 16), coatM, body, sd * 0.19, 0.06, 0.5, 0.35, 0, sd * 0.12, 0.42, 1.25, 0.8);
+    part(sph(0.13, 20, 14), coatM, body, sd * 0.1, -0.12, 0.74, 0, 0, 0, 0.75, 1.0, 0.7);
+    part(sph(0.2, 24, 16), coatM, body, sd * 0.2, 0.0, -0.66, 0, 0, 0, 0.45, 1.05, 1.0);
+    part(sph(0.16, 20, 14), coatM, head, sd * 0.085, -0.06, 0.0, 0, 0, 0, 0.55, 0.85, 0.95);
+    part(sph(0.04, 12, 8), coatM, head, sd * 0.07, 0.115, 0.07, 0, 0, 0, 1.2, 0.6, 1.2, 0);
+    part(sph(0.04, 12, 8), coatM, head, sd * 0.06, 0.03, 0.55, 0, 0, 0, 0.9, 0.9, 0.8, 0);
+  }
+  part(sph(0.26, 24, 16), coatM, body, 0, 0.27, -0.5, 0, 0, 0, 1.0, 0.45, 1.25);
+  for (const k in LEGS) { const L = LEGS[k];
+    if (L.front) part(sph(0.075, 16, 12), coatM, L.hip, 0, -0.2, 0.012, 0, 0, 0, 1.0, 1.9, 1.05);
+    else part(sph(0.09, 16, 12), coatM, L.hip, 0, -0.24, -0.02, 0, 0, 0, 0.85, 1.7, 1.0);
+    part(new THREE.TorusGeometry(0.066, 0.016, 8, 20), hoofM, L.foot, 0, -0.018, 0.006, Math.PI / 2, 0, 0, 1, 1, 1, 0);
+    for (let j = 0; j < 5; j++) { const a = j / 5 * Math.PI * 2; part(new THREE.ConeGeometry(0.03, 0.09, 6), maneM, L.foot, Math.sin(a) * 0.045, 0.0, Math.cos(a) * 0.045 - 0.02, Math.PI - Math.cos(a) * 0.4, 0, Math.sin(a) * 0.4, 1, 1, 1, 0); } }
+  for (let i = 0; i < 16; i++) { const u = i / 15, y = 0.04 + u * 0.8, r = lerp(0.24, 0.135, y / 0.84);
+    const lock = new THREE.Group(); lock.position.set(0.05, y, -r * 0.85); neck.add(lock);
+    part(new THREE.CapsuleGeometry(0.032, 0.16 + (1 - u) * 0.1, 4, 8), maneM, lock, 0.075, -0.1, 0.0, 0.25 + (i % 3) * 0.08, 0, 0.75 + (i % 2) * 0.12, 1, 1, 0.6, 1.05); MANE.push(lock); }
+  { const fl = new THREE.Group(); fl.position.set(0, 0.17, 0.0); head.add(fl); for (const [x, rz] of [[-0.035, 0.35], [0.035, -0.3], [0, 0.05]]) part(new THREE.CapsuleGeometry(0.026, 0.14, 4, 8), maneM, fl, x, 0.0, 0.09, 1.35, 0, rz, 1, 1, 0.6, 1.05); }
+  TAIL.forEach((g, i) => { if (!i) return; for (const [x, rz] of [[-0.04, 0.22], [0.04, -0.22], [0, 0.0]]) part(new THREE.CapsuleGeometry(0.03 + i * 0.008, 0.2 + i * 0.04, 4, 8), maneM, g, x, -0.14, -0.02, 0.1, 0, rz * (0.5 + i * 0.3), 1, 1, 0.7, 1.05); });
+  const leatherTex = tex(256, 256, (g, W, H) => { g.fillStyle = '#7a4622'; g.fillRect(0, 0, W, H); for (let i = 0; i < 900; i++) { g.fillStyle = rnd() < 0.5 ? 'rgba(0,0,0,0.10)' : 'rgba(255,220,170,0.06)'; g.fillRect(rnd() * W, rnd() * H, 2 + rnd() * 4, 1 + rnd() * 2); }
+    g.strokeStyle = 'rgba(240,210,160,0.55)'; g.setLineDash([6, 5]); g.lineWidth = 2; g.strokeRect(10, 10, W - 20, H - 20); g.strokeStyle = 'rgba(60,30,10,0.5)'; g.setLineDash([]); g.lineWidth = 3; g.strokeRect(4, 4, W - 8, H - 8);
+    g.strokeStyle = 'rgba(60,30,10,0.35)'; g.lineWidth = 2; for (let i = 0; i < 6; i++) { g.beginPath(); g.arc(W / 2, H / 2, 20 + i * 16, 0.3 + i, 2.4 + i); g.stroke(); } });
+  const leatherD = SR.toon('#ffffff', { rim: 0.4, map: leatherTex }), strap = SR.toon('#3e2412', { rim: 0.3 }), brass = SR.toon('#c9a25a', { rim: 0.6 });
+  for (const sd of [-1, 1]) {
+    part(new THREE.BoxGeometry(0.03, 0.36, 0.2), leatherD, TACK, sd * 0.4, 0.06, 0.1, 0, 0, sd * 0.18, 1, 1, 1, 1.04);
+    part(new THREE.BoxGeometry(0.1, 0.15, 0.16), leatherD, TACK, sd * 0.33, 0.24, -0.3, 0, 0, sd * 0.35, 1, 1, 1, 1.05);
+    part(sph(0.012, 8, 6), brass, TACK, sd * 0.39, 0.25, -0.22, 0, 0, 0, 1, 1, 1, 0);
+    part(new THREE.TorusGeometry(0.03, 0.008, 6, 12), brass, TACK, sd * 0.33, -0.22, 0.12, 0, Math.PI / 2, 0, 1, 1, 1, 0); }
+  part(new THREE.TorusGeometry(0.38, 0.03, 6, 32, Math.PI), strap, TACK, 0, -0.05, 0.12, 0, Math.PI / 2, Math.PI, 1.02, 0.95, 1, 0);
+  part(new THREE.TorusGeometry(0.36, 0.028, 6, 32, Math.PI * 1.1), strap, TACK, 0, -0.02, 0.62, Math.PI / 2 - 0.25, 0, 0, 1.0, 1.0, 1, 0).rotation.z = Math.PI * -0.05;
+  part(sph(0.03, 10, 8), brass, TACK, 0, -0.08, 0.95, 0, 0, 0, 1, 1, 0.6, 0);
+  part(new THREE.TorusGeometry(0.07, 0.016, 6, 18), SR.toon('#c8b48a', { rim: 0.5 }), TACK, -0.12, 0.5, 0.26, 0.2, Math.PI / 2, 0, 1, 1, 0.55, 0);
+  part(new THREE.TorusGeometry(0.06, 0.014, 6, 18), SR.toon('#c8b48a', { rim: 0.5 }), TACK, -0.13, 0.49, 0.26, 0.25, Math.PI / 2, 0, 1, 1, 0.55, 0);
+  part(new THREE.BoxGeometry(0.32, 0.05, 0.12), leatherD, TACK, 0, 0.43, -0.13, -0.35, 0, 0, 1, 1, 1, 1.05);
+  { for (const sd of [-1, 1]) { const ring = new THREE.Mesh(new THREE.TorusGeometry(0.03, 0.007, 6, 14), brass); ring.position.set(sd * 0.105, -0.06, 0.42); ring.rotation.y = Math.PI / 2; BRIDLE.add(ring);
+      const tl = new THREE.Mesh(new THREE.BoxGeometry(0.012, 0.22, 0.02), strap); tl.position.set(sd * 0.11, -0.05, -0.04); tl.rotation.set(0.5, 0, sd * 0.25); BRIDLE.add(tl);
+      const rs = new THREE.Mesh(sph(0.016, 8, 6), brass); rs.position.set(sd * 0.145, 0.09, 0.06); BRIDLE.add(rs); } }
+  const REINS = []; for (const sd of [-1, 1]) { const m = new THREE.Mesh(new THREE.CylinderGeometry(0.009, 0.009, 1, 6), SR.toon('#3e2412', { rim: 0.2 })); m.castShadow = true; root.add(m); REINS.push([m, sd]); }
+  const _ra = V(0, 0, 0), _rb = V(0, 0, 0), _up = V(0, 1, 0);
+  function reins(on) { for (const [m, sd] of REINS) { m.visible = on; if (!on) continue; root.updateMatrixWorld(true);
+      head.localToWorld(_ra.set(sd * 0.105, -0.06, 0.42)); body.localToWorld(_rb.set(sd * 0.1, 0.5, 0.36)); root.worldToLocal(_ra); root.worldToLocal(_rb);
+      const mid = _ra.clone().add(_rb).multiplyScalar(0.5); mid.y -= 0.06; m.position.copy(mid); const d = _rb.clone().sub(_ra); m.scale.set(1, d.length(), 1); m.quaternion.setFromUnitVectors(_up, d.normalize()); } }
+
   // ---- planar two-bone IK: target (y, z) in the BODY frame relative to the hip; sets hip/knee/foot rotations ----
   function ikBody(L, dy, dz, curl = 0, bodyPitch = 0) { const a = L.a, b = L.b; let d = Math.hypot(dy, dz); d = clamp(d, Math.abs(a - b) + 0.02, a + b - 0.001);
     const phi = Math.atan2(dz, -dy), s = L.front ? 1 : -1;
@@ -103,7 +153,7 @@ export function makeHorse({ SR, col = '#2a2830', mane = '#121116', hoof = '#3b35
   // ---- gaits: per-leg phase offsets, stance share, half-stroke, lift ----
   const GAITS = { walk: { off: { HL: 0, FL: 0.25, HR: 0.5, FR: 0.75 }, st: 0.62, s: 0.2, lift: 0.12, bob: 0.015, pitch: 0.01 },
     trot: { off: { FL: 0, HR: 0, FR: 0.5, HL: 0.5 }, st: 0.48, s: 0.28, lift: 0.17, bob: 0.03, pitch: 0.015 },
-    gallop: { off: { HL: 0, HR: 0.1, FL: 0.42, FR: 0.52 }, st: 0.36, s: 0.42, lift: 0.28, bob: 0.07, pitch: 0.07 } };
+    gallop: { off: { HL: 0, HR: 0.1, FL: 0.42, FR: 0.52 }, st: 0.36, s: 0.42, lift: 0.28, bob: 0.035, pitch: 0.045 } };
   function footCycle(G, p) { p = ((p % 1) + 1) % 1; if (p < G.st) { const u = p / G.st; return { dz: lerp(G.s, -G.s, u), lift: 0, curl: 0 }; }
     const u = (p - G.st) / (1 - G.st); return { dz: lerp(-G.s, G.s, (1 - Math.cos(u * Math.PI)) / 2), lift: Math.sin(u * Math.PI) * G.lift, curl: Math.sin(u * Math.PI) * 0.9 }; }
 
@@ -113,7 +163,7 @@ export function makeHorse({ SR, col = '#2a2830', mane = '#121116', hoof = '#3b35
     const G = GAITS[o.gait], ph = o.phase || 0, rear = o.rear || 0, buck = o.buck || 0, lie = o.lie || 0;
     body.position.set(0, BODY_Y, 0); body.rotation.set(0, 0, 0);
     const breathe = Math.sin(t * 1.6) * 0.006; body.position.y += breathe;
-    if (G) { body.position.y += Math.sin(ph * Math.PI * 4) * -G.bob; body.rotation.x = Math.sin(ph * Math.PI * 2 + (o.gait === 'gallop' ? 0.6 : 0)) * G.pitch; }
+    if (G) { body.position.y += Math.sin(ph * Math.PI * (o.gait === 'gallop' ? 2 : 4)) * -G.bob;   /* a gallop has one lift per stride; two read as a 7 Hz judder (2026-12-01) */ body.rotation.x = Math.sin(ph * Math.PI * 2 + (o.gait === 'gallop' ? 0.6 : 0)) * G.pitch; }
     // rear: pivot round the hind hips
     if (rear > 0) { const pb = -0.78 * rear, hl = LEGS.HL, c = Math.cos(pb), s = Math.sin(pb), y0 = BODY_Y + hl.y, z0 = hl.z;
       body.rotation.x = pb; body.position.y = y0 - (hl.y * c - hl.z * s); body.position.z = z0 - (hl.y * s + hl.z * c); }
@@ -129,16 +179,16 @@ export function makeHorse({ SR, col = '#2a2830', mane = '#121116', hoof = '#3b35
         else ikBody(L, lerp(-0.86, -0.12, lie), lerp(0.04, 0.45, lie), 0.6 * lie, body.rotation.x); continue; }
       ikRoot(L, ty, tz, curl); }
     // neck + head: base carriage, gait nod, extra pitch, turn
-    const nod = G ? Math.sin(ph * Math.PI * (o.gait === 'walk' ? 4 : 2)) * (o.gait === 'gallop' ? 0.12 : 0.05) : Math.sin(t * 0.7) * 0.02;
+    const nod = G ? Math.sin(ph * Math.PI * (o.gait === 'walk' ? 4 : 2)) * (o.gait === 'gallop' ? 0.07 : 0.04) : Math.sin(t * 0.7) * 0.02;
     neck.rotation.set(0.62 + (o.neck || 0) + nod + (rear ? -0.5 * rear : 0) + lie * -0.15, 0, 0); neck.rotation.order = 'YXZ'; neck.rotation.y = o.yaw || 0;
     head.rotation.set(0.35 + (o.head || 0) - nod * 0.5 + rear * -0.2, (o.yaw || 0) * 0.4, 0);
-    const ears = o.ears ?? 0; EARS.forEach((e, i) => { const sd = i ? 1 : -1; e.rotation.set(-0.9 - 0.25 + ears * -0.9 + (Math.sin(t * 0.9 + i * 2.1) > 0.93 ? 0.3 : 0), 0, sd * (0.18 + ears * 0.6)); });
+    const ears = o.ears ?? 0; EARS.forEach((e, i) => { const sd = i ? 1 : -1; e.rotation.set(-0.9 - 0.25 + ears * -0.9 + Math.max(0, Math.sin(t * 0.9 + i * 2.1) - 0.85) * 2, 0, sd * (0.18 + ears * 0.6)); });
     const em = EYE[o.eye || 'calm'] || EYE.calm; EYES.forEach(m => (m.material.map = em));
     // mane sways with motion, tail swishes (gallop: tail streams back)
     const sp = G ? (o.gait === 'gallop' ? 1 : 0.4) : 0.1; MANE.forEach((l, i) => { l.rotation.set(Math.sin(t * 3 + i * 0.6) * 0.08 * sp + sp * -0.25, 0, Math.sin(t * 2.2 + i) * 0.1 * sp); });
     const sw = o.tail ?? 0.3, tl = o.gait === 'gallop' ? 1.0 : o.gait === 'trot' ? 0.5 : rear ? 0.2 : 0;
     TAIL.forEach((g, i) => { g.rotation.set(i ? 0.08 + tl * 0.05 : 0.35 + tl * 0.9 - lie * 0.1, 0, Math.sin(t * 2.1 - i * 0.6) * 0.12 * sw * (i + 1) * 0.6); });
-    TACK.visible = !!o.saddle; BRIDLE.visible = !!o.saddle || !!o.bridle; tack = !!o.saddle;
+    TACK.visible = !!o.saddle; BRIDLE.visible = !!o.saddle || !!o.bridle; tack = !!o.saddle; reins(!!o.saddle && !o.noReins);
     root.updateMatrixWorld(true); }
   const W = (obj, x, y, z) => obj.localToWorld(V(x, y, z));
   return { root, body, neck, head, LEGS, TAIL, EYE, pose, setBurns: (b) => { coatM.map = b ? TB : T0; coatM.needsUpdate = true; },

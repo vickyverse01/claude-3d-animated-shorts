@@ -415,6 +415,9 @@ const SLINGS = [hand1, hand2].map(c => { const s = new THREE.Mesh(new THREE.Cone
 const smoke = makeHorse({ SR, col: '#26242c', scale: 0.86, burns: true }); scene.add(smoke.root);
 // rider IK: seat the person on the saddle, legs down the horse's sides, hands to the reins
 const ROTF = c => V(0, 0, 1).applyQuaternion(c.root.quaternion).normalize(), ROTL = c => V(1, 0, 0).applyQuaternion(c.root.quaternion).normalize();
+// armK: reach toward target by k (0..1) from wherever the pose put the hand, so a raised arm eases up instead of popping in one frame
+const armK = (c, s, target, k = 1) => { if (k <= 0) return; arm(c, s, k >= 1 ? target : SR.wp(c.bone(s + 'Hand')).lerp(target, ease(k))); };
+const win = (t, a, b, r = 0.3) => clamp(Math.min((t - a) / r, (b - t) / r));
 const arm = (c, s, target, hint) => SR.limb(c, s + 'Arm', s + 'ForeArm', s + 'Hand', target, hint || V(0, 0, 0).addScaledVector(ROTL(c), (s === 'Left' ? 1 : -1) * 0.7).add(V(0, -0.6, 0)).addScaledVector(ROTF(c), -0.3).normalize());
 const leg = (c, s, target, hint) => SR.limb(c, s + 'UpLeg', s + 'Leg', s + 'Foot', target, hint || ROTF(c).add(V(0, 0.25, 0)).normalize());
 const headC = c => c.head.getWorldPosition(new THREE.Vector3());
@@ -450,7 +453,7 @@ function hAlong(H, P, s, gait, t, o = {}) { const r = polyAt(P, s); const ahead 
   hPlace(H, r.p, Math.atan2(r.dir.x, r.dir.z), { pitch: o.flat ? 0 : pitch, y: o.y }); H.pose(t, { gait, phase: s / (CYC[gait] * H.root.scale.x), ...o.pose }); return r; }
 function onBone(obj, c, bone, off = V(0, 0, 0), rot = null) { c.root.updateMatrixWorld(true); const b = c.bone(bone); obj.visible = true; obj.position.copy(b.localToWorld(off.clone())); const q = b.getWorldQuaternion(new THREE.Quaternion()); obj.quaternion.copy(q); if (rot) obj.rotateX(rot[0]).rotateY(rot[1]).rotateZ(rot[2]); }
 const handP = (c, s = 'Right') => SR.wp(c.bone(s + 'Hand'));
-const shakeHands = (c, t, k = 1) => { for (const s of ['Left', 'Right']) SR.rotWorld(c.bone(s + 'Hand'), ROTF(c), Math.sin(t * 38 + (s === 'Left' ? 1 : 0)) * 0.18 * k); };
+const shakeHands = (c, t, k = 1) => { for (const s of ['Left', 'Right']) SR.rotWorld(c.bone(s + 'Hand'), ROTF(c), Math.sin(t * 13 + (s === 'Left' ? 1 : 0)) * 0.07 * k); };
 
 // ---------- camera, shots ----------
 let focus = V(0, 1, 0), shadowR = 14, dofOn = null;
@@ -464,7 +467,7 @@ const dof = (dist, a = 0.01) => { dofOn = [dist, a]; }; const dofA = (a = 0.008)
 const hand = (t, a = 1) => V(Math.sin(t * 0.9) * 0.03 * a + Math.sin(t * 1.7 + 1) * 0.015 * a, Math.sin(t * 1.1 + 2) * 0.02 * a, 0);
 const SHOTS = []; const shot = (t0, fn, o = {}) => SHOTS.push({ t0, fn, look: 'spring', ...o });
 let OV = null;
-function resetScene() { ALL.forEach(c => { c.root.visible = false; c.root.rotation.set(0, 0, 0); }); eliW.hatG.visible = true;
+function resetScene() { ALL.forEach(c => { c.root.visible = false; c.root.rotation.set(0, 0, 0); SR.rest(c); }); eliW.hatG.visible = true;
   Object.values(PROP).forEach(o => (o.visible = false)); ROPES.forEach(r => (r.visible = false)); SLINGS.flat().forEach(s => (s.visible = false));
   smoke.root.visible = false; smoke.root.rotation.set(0, 0, 0); smoke.setBurns(false); COFFIN.visible = false; SHOVEL.visible = false; MOUND.userData.m.scale.set(0.7, 0.45, 1.5);
   GATE.rotation.y = Math.atan2(CPTS[1].x - CPTS[0].x, CPTS[1].z - CPTS[0].z); LANTERN.light.intensity = 0; LANTERN.inside.intensity = 0; LANTERN.win.forEach(w => w.material.color.set('#ffcf8a').multiplyScalar(0.35)); LANTERN.lamp.material.color.set('#ffcf8a').multiplyScalar(0.8);
@@ -516,7 +519,7 @@ shot(L(3), (t) => { const u = u01(t, L(3), L(4)); place(eli, V(CABFRONT.x + 2.6,
   OV = cardOV('50 YEARS IN THE SADDLE', L(3) + 0.3, L(4), 0.13, 84, '#ffcf3a'); }, { look: 'morning' });
 // 4. hands shook, back ached: he lifts the bucket, hands shaking, a hand to his back
 shot(L(4), (t) => { const u = u01(t, L(4), L(5)); const P = V(CABFRONT.x + 3.4, 0, CABFRONT.z + 2.2); place(eli, P, -0.3); SR.reset(eli); idle(eli, t, 'sad_pose'); lean(eli, 0.22); face(eli, t > wt(4, 'back') ? 'pain' : 'sad');
-  const F = ROTF(eli), R = ROTL(eli); arm(eli, 'Right', P.clone().addScaledVector(F, 0.32).add(V(0, 0.72, 0)).addScaledVector(R, -0.15)); if (t > wt(4, 'back')) arm(eli, 'Left', SR.wp(eli.bone('Hips')).addScaledVector(F, -0.2).addScaledVector(R, 0.12).add(V(0, 0.08, 0))); else arm(eli, 'Left', P.clone().addScaledVector(F, 0.3).add(V(0, 0.7, 0)).addScaledVector(R, 0.15));
+  const F = ROTF(eli), R = ROTL(eli); arm(eli, 'Right', P.clone().addScaledVector(F, 0.32).add(V(0, 0.72, 0)).addScaledVector(R, -0.15)); arm(eli, 'Left', vl(P.clone().addScaledVector(F, 0.3).add(V(0, 0.7, 0)).addScaledVector(R, 0.15), SR.wp(eli.bone('Hips')).addScaledVector(F, -0.2).addScaledVector(R, 0.12).add(V(0, 0.08, 0)), ease((t - wt(4, 'back')) / 0.45)));
   shakeHands(eli, t, 1.3); const A = frm([eli], { size: 'full', dir: 0.5, height: 0.9, fov: 38 }), B = frm([eli], { size: 'full', dir: 0.35, height: 0.8, fov: 36 }); lookS(mv(t, L(4), L(5), A, B)); dofA(0.006); }, { look: 'morning' });
 // 5. the doctor: "his eyes were slowly going dark" (talks, Eli squints; the frame darkens at the edges)
 shot(L(5), (t) => { const u = u01(t, L(5), L(6)); const P = V(CABFRONT.x + 1.6, PORCHY, CABFRONT.z + 0.4); place(eli, P, yawTo(P, P.clone().add(V(0.95, 0, 0.75)))); idle(eli, t); lean(eli, 0.08); face(eli, u > 0.5 ? 'squint' : 'sad');
@@ -527,7 +530,7 @@ shot(L(6), (t) => { const u = u01(t, L(6), L(7)); const P = vl(CPTS[4], CPTS[5],
   look(V(lerp(CORRAL.x + 12, CORRAL.x + 10, u), lerp(9, 7.5, u), CORRAL.z + 13), CORRAL.clone().add(V(-1, 0.5, 0)), 40); shadowR = 20; }, { look: 'morning' });
 // 7. Eli wanted one last horse: he looks up, sets his hat, determined; slow low push
 shot(L(7), (t) => { const u = u01(t, L(7), L(8)); const P = vl(CPTS[4], CPTS[5], 0.5).add(V(0.3, 0, 0.6)); place(eli, P, yawTo(P, CORRAL) + 2.2 * ease(u01(t, L(7), L(7) + 0.6))); idle(eli, t); face(eli, u > 0.3 ? 'stern' : 'sad');
-  if (u > 0.25 && u < 0.7) arm(eli, 'Right', headC(eli).add(V(0, 0.32, 0)).addScaledVector(ROTF(eli), 0.15).addScaledVector(ROTL(eli), -0.15));
+  armK(eli, 'Right', headC(eli).add(V(0, 0.32, 0)).addScaledVector(ROTF(eli), 0.15).addScaledVector(ROTL(eli), -0.15), win(u, 0.25, 0.7, 0.07));
   const A = frm([eli], { size: 'full', dir: yawTo(P, CORRAL) + 2.2 + 0.2, height: 0.6, fov: 38 }), B = frm([eli], { size: 'medium', dir: yawTo(P, CORRAL) + 2.2 + 0.1, height: 0.7, fov: 36 }); lookS(mv(t, L(7), L(8), A, B)); dofA(0.008); }, { look: 'morning' });
 // 8. That spring, he rode into the Callahan ranch: under the arch sign, Eli on a borrowed mule? no: Eli walks in, the barn ahead
 const ARCH = V(RAN.x + 8, 0, RAN.z + 14);
@@ -592,7 +595,7 @@ shot(L(19), (t) => { const u = u01(t, L(19), L(20)); morning(t, talking(19, t) ?
 shot(L(20), (t) => { const u = u01(t, L(20), L(21)); morning(t, talking(20, t) ? 'softt' : 'soft', { sip: u > 0.25 && u < 0.5 }); const A = frm([eli], { size: 'full', dir: FENCE_SEAT.ry + 0.5, height: 1.0, fov: 38 }); lookS(mv(t, L(20), L(21), A, { ...A, fov: A.fov - 3 })); dofA(0.005); }, { look: 'morning' });
 // 21. about his late wife, the old days, the stars: dusk into night, thought bubbles over him
 shot(L(21), (t) => { const u = u01(t, L(21), L(22)); morning(t, talking(21, t) ? 'softt' : 'soft', { ears: 0.0, neck: 0.05, yaw: -0.2 }); PROP.mug.visible = PROP.steam.visible = false; const st = wt(21, 'stars');
-  if (t > st) arm(eli, 'Right', headC(eli).add(V(0, 0.5, 0)).addScaledVector(ROTF(eli), 0.4).addScaledVector(ROTL(eli), -0.25));
+  armK(eli, 'Right', headC(eli).add(V(0, 0.5, 0)).addScaledVector(ROTF(eli), 0.4).addScaledVector(ROTL(eli), -0.25), clamp((t - st) / 0.35));
   const A = frm([eli], { size: 'wide', dir: FENCE_SEAT.ry + 0.7, height: 0.5, fov: 42, offset: V(0, 0.6, 0) }); lookS(mv(t, L(21), L(22), A, { ...A, fov: A.fov - 3 })); nightLamps(1);
   OV = both(bubbleOV(wt(21, 'late') - 0.2, wt(21, 'old') - 0.1, 0.62, 0.24, drawWife), bubbleOV(wt(21, 'old') - 0.1, st - 0.1, 0.62, 0.24, drawOld), bubbleOV(st - 0.1, L(22), 0.62, 0.24, drawStars)); }, { look: 'night' });
 // 22. for months Smoke wouldn't come near: high wide, shadows sweep (time-lapse), seasons turn summer → autumn
@@ -728,4 +731,11 @@ function renderShot(S, t) { resetScene(); setLook(S.look); S.fn(t); ALL.forEach(
 function frame(t) { let i = 0; for (let k = 0; k < SHOTS.length; k++) if (t >= SHOTS[k].t0) i = k; const S = SHOTS[i];
   og.clearRect(0, 0, WW, HH); renderShot(S, t); og.drawImage(canvas, 0, 0); if (OV) OV(og, t);
   return out2.toDataURL('image/jpeg', 0.96); }
-window.__cam = camera; window.__eli = eli; window.__smoke = smoke; window.__T = THREE; window.__r = renderer; window.__scene = scene; window.SHOTT = SHOTS.map(s => s.t0); window.DUR = Math.min(DUR, +(Q.get('dur') || 1e9)); window.frame = frame; window.FL = FL; window.ready = true;
+window.__SR = SR; window.__cam = camera; window.__eli = eli; window.__smoke = smoke; window.__T = THREE; window.__r = renderer; window.__scene = scene; window.SHOTT = SHOTS.map(s => s.t0); window.DUR = Math.min(DUR, +(Q.get('dur') || 1e9)); window.frame = frame; window.FL = FL; window.ready = true;
+// jitter probe: camera + key screen points for time t without rendering (used by tools to find shaky frames)
+window.probe = (t) => { let i = 0; for (let k = 0; k < SHOTS.length; k++) if (t >= SHOTS[k].t0) i = k; const S = SHOTS[i]; resetScene(); setLook(S.look); S.fn(t); ALL.forEach(c => { if (c.root.visible) SR.updateLimbs(c); });
+  camera.updateMatrixWorld(true); const scr = (o) => { if (!o) return null; const p = o.isVector3 ? o.clone() : o.getWorldPosition(new THREE.Vector3()); p.project(camera); return p.z < 1 && Math.abs(p.x) < 1.2 && Math.abs(p.y) < 1.2 ? [+(p.x * WW / 2).toFixed(2), +(p.y * HH / 2).toFixed(2)] : null; };
+  const out = { s: i, cam: [camera.position.x, camera.position.y, camera.position.z].map(v => +v.toFixed(4)), bg: scr(camera.position.clone().add(new THREE.Vector3(0, 0, -1).applyQuaternion(camera.quaternion).multiplyScalar(500).add(new THREE.Vector3(30, 20, 0)))) };
+  for (const [n, c] of Object.entries({ eli, eliW, cal, doc })) if (c.root.visible) { out[n + 'H'] = scr(c.head); out[n + 'LH'] = scr(c.bone('LeftHand')); out[n + 'RH'] = scr(c.bone('RightHand')); out[n + 'LF'] = scr(c.bone('LeftFoot')); out[n + 'R'] = scr(c.root); }
+  if (smoke.root.visible) { out.hH = scr(smoke.head); out.hB = scr(smoke.body); }
+  return out; };

@@ -32,6 +32,22 @@ cd engine && npm install
 ```
 You need Node 18+, Python 3 with Pillow, ffmpeg, and Chrome or Chromium. If render.cjs can't find the browser, set `CHROME=/path/to/chrome`.
 
+### Voiceover
+`tools/tts.mjs` uses the ElevenLabs **Adam** voice in English by default. Give it your key in one of two ways (never commit it):
+```bash
+export ELEVENLABS_API_KEY=sk_...                                    # this shell only
+# or
+mkdir -p ~/.config/elevenlabs && echo sk_... > ~/.config/elevenlabs/key
+```
+To use another voice, set `VOICE` to `ninhdon` (the original Vietnamese narrator) or to any ElevenLabs voice id, and `LANG_CODE` to match (for example `VOICE=ninhdon LANG_CODE=vi`).
+
+**Free, no API:** without a key, `tools/tts.mjs` switches to `tools/tts_local.py`, which runs [Piper](https://github.com/rhasspy/piper) offline with the deep US male "ryan-high" voice. It is not Adam, but it is the closest free match. Set it up once:
+```bash
+bash scripts/fetch-voice.sh          # pip install piper-tts + the voice (~120 MB) into ~/.local/share/piper
+python3 tools/tts_local.py           # or just: node tools/tts.mjs with no key set
+PITCH=0.93 python3 tools/tts_local.py    # a little deeper; LENGTH_SCALE=0.9 speaks faster
+```
+
 ## Try it
 ```bash
 cd engine
@@ -54,3 +70,20 @@ If this skill saved you some time, you can [buy me a coffee](https://buymeacoffe
 
 ## License
 MIT for the code and docs (see `LICENSE`). Third-party assets keep their own licenses.
+
+## Example film: "The Last Passenger on the Night Bus" (`engine/bus.html`)
+A ~1:53 vertical ghost story built on the same rig, faces and post chain, with its own night sets made from primitives: the Route 47 bus (seats, numbered plates, folding door, steering wheel, CCTV domes), a lamp-lit road, the banyan-tree stop, a depot with a CRT that shows the bus camera live (render target), and a sepia river-bridge flashback.
+```bash
+cd work/night-bus && cp ../../engine/films/night-bus/script.json . && python3 ../../tools/tts_local.py   # voice + timing (Piper, offline)
+cp timing_raw.json ../../engine/films/night-bus/timing.json
+cd ../../engine && PAGE=bus.html node render.cjs out/bus/still.mp4 540 960 30 8.5 36.7 71.5      # stills first
+PAGE=bus.html F0=0 F1=850 node render.cjs out/bus/chunk0.mp4 1080 1920 30                          # F0/F1 render a frame range; run chunks in parallel, then concat
+```
+`script.json` can carry `pause` per line and a `say` map (pronunciations, e.g. `"Ramesh": "Rah-maysh"`); captions keep the written words. `films/night-bus/captions_prep.py` turns spoken numbers back into digits for the captions.
+
+## Detail kit, camera rules and YouTube master (2026-12-01)
+- `engine/detail.js`: procedural textures, a furnished room builder, ~40 props, street and city kit, dust and light shafts, character hair and clothing details, and `hq()` render defaults. No downloads.
+- `engine/camera.js`: `frame()` / `clear()` / `move()` keep the camera back from the cast, inside the set and out of the props.
+- `engine/post.js`: new contrast-adaptive sharpen pass (`post.sharpen.value`) and a grain uniform (`uGrain`). Both are off or unchanged until `hq()` turns them on, so older films render the same.
+- `tools/youtube.sh`: lanczos upscale to 1440x2560 (or 1080/2160), light unsharp, CRF 17 capped at 30 Mbps, `-tune animation`, AAC 320k.
+- Before/after reference: `engine/detail-test.html?detail=0|1&cam=wide|two|hero|street`.

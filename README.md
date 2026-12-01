@@ -20,7 +20,7 @@ The look and the story formula follow the **RicksClips** YouTube channel ([@Rick
 | `engine/main.js` | Scenes: the rail film, the office/home review page (`?viewer=1`), a 10 s office skit (`?viewer=1&skit=1`) and a Wild West chase test (`?chase=1&dur=10`) |
 | `engine/world.js`, `engine/post.js` | World and train builder; post chain with ACES grade, bloom, DOF, SMAA and n8ao ambient occlusion |
 | `engine/assets/props/` | Kenney Furniture Kit and KayKit Furniture Bits (both CC0), used for the office and home sets |
-| `tools/` | ElevenLabs voice with word timings, tempo fit, word-by-word captions, contact sheets |
+| `tools/` | Free bold Adam narrator (`tts_free.py`, Kokoro, offline) or ElevenLabs voice, with word timings, tempo fit, word-by-word captions, contact sheets |
 | `upstream-2d/` | The original 2D skill, audio and scripts from mromidev (MIT), for reference |
 
 ## Install
@@ -31,6 +31,14 @@ bash scripts/fetch-assets.sh          # Xbot rig, horse, fonts (not redistribute
 cd engine && npm install
 ```
 You need Node 18+, Python 3 with Pillow, ffmpeg, and Chrome or Chromium. If render.cjs can't find the browser, set `CHROME=/path/to/chrome`.
+
+### Narrator voice
+The default narrator is a bold, deep **Adam** voice made for free with Kokoro. No API key needed:
+```bash
+pip install kokoro-onnx soundfile            # once; the ~350 MB model downloads on first run
+python3 tools/tts_free.py                    # in the work dir: script.json -> voice_raw.mp3 + timing_raw.json
+```
+Other bold voices: `VOICE=am_onyx`, `am_fenrir`, `am_michael`, `bm_george`, `bm_lewis`. `PITCH=0.88` makes any of them deeper, `SPEED` sets the pace.
 
 ## Try it
 ```bash

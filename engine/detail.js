@@ -62,7 +62,7 @@ export function makeDetail({ scene, renderer, SR, seed = 11 }) {
 
   // ---------- batch: many small coloured primitives → one draw call (books, leaves, clutter) ----------
   function batch(mat = {}) { const parts = [];
-    const api = { add(geo, c, x, y, z, rx = 0, ry = 0, rz = 0, sx = 1, sy = 1, sz = 1) { const g = geo.index ? geo.toNonIndexed() : geo.clone();   // mixed indexed + polyhedron geometries merge only when all are non-indexed const m = new THREE.Matrix4().compose(new THREE.Vector3(x, y, z), new THREE.Quaternion().setFromEuler(new THREE.Euler(rx, ry, rz)), new THREE.Vector3(sx, sy, sz)); g.applyMatrix4(m);
+    const api = { add(geo, c, x, y, z, rx = 0, ry = 0, rz = 0, sx = 1, sy = 1, sz = 1) { const g = geo.index ? geo.toNonIndexed() : geo.clone();   /* mixed indexed + polyhedron geometries merge only when all are non-indexed */ const m = new THREE.Matrix4().compose(new THREE.Vector3(x, y, z), new THREE.Quaternion().setFromEuler(new THREE.Euler(rx, ry, rz)), new THREE.Vector3(sx, sy, sz)); g.applyMatrix4(m);
         const cc = col(c), n = g.attributes.position.count, ca = new Float32Array(n * 3); for (let i = 0; i < n; i++) { ca[i * 3] = cc.r; ca[i * 3 + 1] = cc.g; ca[i * 3 + 2] = cc.b; } g.setAttribute('color', new THREE.BufferAttribute(ca, 3)); parts.push(g); return api; },
       box(w, h, d, c, x, y, z, ry = 0, rz = 0, rx = 0) { return api.add(new THREE.BoxGeometry(w, h, d), c, x, y, z, rx, ry, rz); },
       mesh() { const g = mergeGeometries(parts, false); const m = new THREE.Mesh(g, new THREE.MeshStandardMaterial({ vertexColors: true, roughness: mat.r ?? 0.75, metalness: mat.m ?? 0 })); m.castShadow = m.receiveShadow = true; return m; } };

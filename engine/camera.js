@@ -45,7 +45,7 @@ export function frame(cam, subjects, o = {}) {
 
 // keep the lens clean: ray from each subject point to the camera; anything in between (except o.ignore objects and the subjects) blocks.
 export function clear(scene, shot, subjects = [], o = {}) {
-  const ray = new THREE.Raycaster(), skip = new Set(); const mark = x => x && x.traverse && x.traverse(m => skip.add(m));
+  const ray = new THREE.Raycaster(), skip = new Set(); ray.camera = o.camera || new THREE.PerspectiveCamera();   /* sprites need a camera to raycast */ const mark = x => x && x.traverse && x.traverse(m => skip.add(m));
   subjects.forEach(s => mark(s.root || s)); (o.ignore || []).forEach(mark);
   const aims = subjects.length ? subjects.flatMap(pointsOf).filter((_, i) => i % 6 < 2) : [shot.target];
   const blocked = (pos) => { for (const a of aims) { const d = pos.clone().sub(a), L = d.length(); ray.set(a, d.normalize()); ray.far = L - 0.05; ray.near = 0.05;

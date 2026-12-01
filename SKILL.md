@@ -41,6 +41,8 @@ Review the cast on `viewer.html` before any render. You can orbit, zoom, change 
   - Use `&light=bright` for the old bright look.
 - **Outdoor rail world** (`world.js`): track, telegraph poles, a day or dusk sky, a train. `?chase=1` adds a desert recolour, mesas, saguaros, a steam train and galloping horses (test only).
 - **Avoid:** fast physical action such as riding, fighting, precise hand grips, or animals as leads. Keep it to 2–4 people in one place, around one object or phenomenon.
+- **Horses** (`engine/horse.js`, 2026-12-01): a cartoon horse rig in the house style (toon + rim + ink hulls), so a horse can be a lead. `makeHorse({ SR, col, burns })` → `H.pose(t, { gait: 'walk'|'trot'|'gallop', phase, rear, buck, lie, neck, head, yaw, eye: 'calm'|'fear'|'soft'|'closed', ears, tail, saddle })`; `H.seat()` for a rider (see `ride()` in `western.js`), `H.chin()/forehead()` for ropes and nuzzles. Planar leg IK keeps hooves on the ground. `western.js` (The Cowboy and the Wild Horse) is the reference film: ranch, cabin, corral, plains, blizzard, cemetery.
+- **Vertical frames are narrow:** at 9:16 a 40° vertical fov is only ~23° across. Hand-placed `look()` shots miss people standing a few metres apart; use `CAMK.frame` or the `two()` helper in `western.js`.
 
 ## 3b. Detail pass (every film, every frame) — `engine/detail.js`
 Bare sets and plain characters read as cheap on a phone. Build every set and cast member with the detail kit (no downloads, all primitives + canvas textures):

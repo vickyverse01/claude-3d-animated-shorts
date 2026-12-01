@@ -1,0 +1,1837 @@
+{
+ "duration": 124.576,
+ "lines": [
+  {
+   "id": "l00",
+   "text": "The cowboy and the wild horse.",
+   "start": 0.3,
+   "end": 2.018,
+   "words": [
+    {
+     "w": "The",
+     "t": 0.3
+    },
+    {
+     "w": "cowboy",
+     "t": 0.427
+    },
+    {
+     "w": "and",
+     "t": 0.873
+    },
+    {
+     "w": "the",
+     "t": 1.064
+    },
+    {
+     "w": "wild",
+     "t": 1.191
+    },
+    {
+     "w": "horse.",
+     "t": 1.573
+    }
+   ]
+  },
+  {
+   "id": "l01",
+   "text": "Wyoming, eighteen eighty-four.",
+   "start": 2.618,
+   "end": 4.418,
+   "words": [
+    {
+     "w": "Wyoming,",
+     "t": 2.618
+    },
+    {
+     "w": "eighteen",
+     "t": 3.301
+    },
+    {
+     "w": "eighty-four.",
+     "t": 3.735
+    }
+   ]
+  },
+  {
+   "id": "l02",
+   "text": "Eli Turner was sixty-four years old.",
+   "start": 4.918,
+   "end": 7.077,
+   "words": [
+    {
+     "w": "Eli",
+     "t": 4.918
+    },
+    {
+     "w": "Turner",
+     "t": 5.103
+    },
+    {
+     "w": "was",
+     "t": 5.473
+    },
+    {
+     "w": "sixty-four",
+     "t": 5.658
+    },
+    {
+     "w": "years",
+     "t": 6.399
+    },
+    {
+     "w": "old.",
+     "t": 6.707
+    }
+   ]
+  },
+  {
+   "id": "l03",
+   "text": "He'd spent fifty of those years on horseback.",
+   "start": 7.327,
+   "end": 9.464,
+   "words": [
+    {
+     "w": "He'd",
+     "t": 7.327
+    },
+    {
+     "w": "spent",
+     "t": 7.536
+    },
+    {
+     "w": "fifty",
+     "t": 7.848
+    },
+    {
+     "w": "of",
+     "t": 8.161
+    },
+    {
+     "w": "those",
+     "t": 8.265
+    },
+    {
+     "w": "years",
+     "t": 8.526
+    },
+    {
+     "w": "on",
+     "t": 8.786
+    },
+    {
+     "w": "horseback.",
+     "t": 8.942
+    }
+   ]
+  },
+  {
+   "id": "l04",
+   "text": "But now his hands shook, his back ached,",
+   "start": 9.864,
+   "end": 12.011,
+   "words": [
+    {
+     "w": "But",
+     "t": 9.864
+    },
+    {
+     "w": "now",
+     "t": 10.084
+    },
+    {
+     "w": "his",
+     "t": 10.304
+    },
+    {
+     "w": "hands",
+     "t": 10.524
+    },
+    {
+     "w": "shook,",
+     "t": 10.855
+    },
+    {
+     "w": "his",
+     "t": 11.185
+    },
+    {
+     "w": "back",
+     "t": 11.406
+    },
+    {
+     "w": "ached,",
+     "t": 11.626
+    }
+   ]
+  },
+  {
+   "id": "l05",
+   "text": "and the doctor said his eyes were slowly going dark.",
+   "start": 12.261,
+   "end": 14.665,
+   "words": [
+    {
+     "w": "and",
+     "t": 12.261
+    },
+    {
+     "w": "the",
+     "t": 12.415
+    },
+    {
+     "w": "doctor",
+     "t": 12.517
+    },
+    {
+     "w": "said",
+     "t": 12.875
+    },
+    {
+     "w": "his",
+     "t": 13.079
+    },
+    {
+     "w": "eyes",
+     "t": 13.284
+    },
+    {
+     "w": "were",
+     "t": 13.489
+    },
+    {
+     "w": "slowly",
+     "t": 13.642
+    },
+    {
+     "w": "going",
+     "t": 14.0
+    },
+    {
+     "w": "dark.",
+     "t": 14.307
+    }
+   ]
+  },
+  {
+   "id": "l06",
+   "text": "Most men his age had stopped riding long ago.",
+   "start": 15.165,
+   "end": 17.603,
+   "words": [
+    {
+     "w": "Most",
+     "t": 15.165
+    },
+    {
+     "w": "men",
+     "t": 15.476
+    },
+    {
+     "w": "his",
+     "t": 15.683
+    },
+    {
+     "w": "age",
+     "t": 15.891
+    },
+    {
+     "w": "had",
+     "t": 16.15
+    },
+    {
+     "w": "stopped",
+     "t": 16.358
+    },
+    {
+     "w": "riding",
+     "t": 16.721
+    },
+    {
+     "w": "long",
+     "t": 17.084
+    },
+    {
+     "w": "ago.",
+     "t": 17.291
+    }
+   ]
+  },
+  {
+   "id": "l07",
+   "text": "Eli wanted one last horse.",
+   "start": 17.853,
+   "end": 19.478,
+   "words": [
+    {
+     "w": "Eli",
+     "t": 17.853
+    },
+    {
+     "w": "wanted",
+     "t": 18.04
+    },
+    {
+     "w": "one",
+     "t": 18.478
+    },
+    {
+     "w": "last",
+     "t": 18.728
+    },
+    {
+     "w": "horse.",
+     "t": 19.041
+    }
+   ]
+  },
+  {
+   "id": "l08",
+   "text": "That spring, he rode into the Callahan ranch and saw him:",
+   "start": 20.078,
+   "end": 22.981,
+   "words": [
+    {
+     "w": "That",
+     "t": 20.078
+    },
+    {
+     "w": "spring,",
+     "t": 20.289
+    },
+    {
+     "w": "he",
+     "t": 20.711
+    },
+    {
+     "w": "rode",
+     "t": 20.87
+    },
+    {
+     "w": "into",
+     "t": 21.134
+    },
+    {
+     "w": "the",
+     "t": 21.397
+    },
+    {
+     "w": "Callahan",
+     "t": 21.503
+    },
+    {
+     "w": "ranch",
+     "t": 21.978
+    },
+    {
+     "w": "and",
+     "t": 22.295
+    },
+    {
+     "w": "saw",
+     "t": 22.453
+    },
+    {
+     "w": "him:",
+     "t": 22.664
+    }
+   ]
+  },
+  {
+   "id": "l09",
+   "text": "a wild black stallion, tied to a post, covered in rope burns.",
+   "start": 23.231,
+   "end": 27.143,
+   "words": [
+    {
+     "w": "a",
+     "t": 23.231
+    },
+    {
+     "w": "wild",
+     "t": 23.414
+    },
+    {
+     "w": "black",
+     "t": 23.781
+    },
+    {
+     "w": "stallion,",
+     "t": 24.086
+    },
+    {
+     "w": "tied",
+     "t": 24.698
+    },
+    {
+     "w": "to",
+     "t": 25.003
+    },
+    {
+     "w": "a",
+     "t": 25.187
+    },
+    {
+     "w": "post,",
+     "t": 25.37
+    },
+    {
+     "w": "covered",
+     "t": 25.859
+    },
+    {
+     "w": "in",
+     "t": 26.226
+    },
+    {
+     "w": "rope",
+     "t": 26.41
+    },
+    {
+     "w": "burns.",
+     "t": 26.715
+    }
+   ]
+  },
+  {
+   "id": "l10",
+   "text": "Nobody had ever stayed on his back for more than three seconds.",
+   "start": 27.443,
+   "end": 30.508,
+   "words": [
+    {
+     "w": "Nobody",
+     "t": 27.443
+    },
+    {
+     "w": "had",
+     "t": 27.903
+    },
+    {
+     "w": "ever",
+     "t": 28.107
+    },
+    {
+     "w": "stayed",
+     "t": 28.312
+    },
+    {
+     "w": "on",
+     "t": 28.618
+    },
+    {
+     "w": "his",
+     "t": 28.771
+    },
+    {
+     "w": "back",
+     "t": 28.976
+    },
+    {
+     "w": "for",
+     "t": 29.18
+    },
+    {
+     "w": "more",
+     "t": 29.384
+    },
+    {
+     "w": "than",
+     "t": 29.64
+    },
+    {
+     "w": "three",
+     "t": 29.793
+    },
+    {
+     "w": "seconds.",
+     "t": 30.048
+    }
+   ]
+  },
+  {
+   "id": "l11",
+   "text": "He'd already broken two men's arms.",
+   "start": 30.758,
+   "end": 32.802,
+   "words": [
+    {
+     "w": "He'd",
+     "t": 30.758
+    },
+    {
+     "w": "already",
+     "t": 30.985
+    },
+    {
+     "w": "broken",
+     "t": 31.439
+    },
+    {
+     "w": "two",
+     "t": 31.893
+    },
+    {
+     "w": "men's",
+     "t": 32.12
+    },
+    {
+     "w": "arms.",
+     "t": 32.404
+    }
+   ]
+  },
+  {
+   "id": "l12",
+   "text": "\"Taking him out back to shoot him tomorrow,\" Callahan said.",
+   "start": 33.302,
+   "end": 36.343,
+   "words": [
+    {
+     "w": "\"Taking",
+     "t": 33.302
+    },
+    {
+     "w": "him",
+     "t": 33.682
+    },
+    {
+     "w": "out",
+     "t": 33.899
+    },
+    {
+     "w": "back",
+     "t": 34.116
+    },
+    {
+     "w": "to",
+     "t": 34.334
+    },
+    {
+     "w": "shoot",
+     "t": 34.497
+    },
+    {
+     "w": "him",
+     "t": 34.768
+    },
+    {
+     "w": "tomorrow,\"",
+     "t": 34.985
+    },
+    {
+     "w": "Callahan",
+     "t": 35.583
+    },
+    {
+     "w": "said.",
+     "t": 36.072
+    }
+   ]
+  },
+  {
+   "id": "l13",
+   "text": "\"He can't be tamed.\"",
+   "start": 36.593,
+   "end": 37.58,
+   "words": [
+    {
+     "w": "\"He",
+     "t": 36.593
+    },
+    {
+     "w": "can't",
+     "t": 36.749
+    },
+    {
+     "w": "be",
+     "t": 37.009
+    },
+    {
+     "w": "tamed.\"",
+     "t": 37.217
+    }
+   ]
+  },
+  {
+   "id": "l14",
+   "text": "Eli looked into the horse's eyes.",
+   "start": 38.18,
+   "end": 39.794,
+   "words": [
+    {
+     "w": "Eli",
+     "t": 38.18
+    },
+    {
+     "w": "looked",
+     "t": 38.353
+    },
+    {
+     "w": "into",
+     "t": 38.641
+    },
+    {
+     "w": "the",
+     "t": 38.929
+    },
+    {
+     "w": "horse's",
+     "t": 39.045
+    },
+    {
+     "w": "eyes.",
+     "t": 39.506
+    }
+   ]
+  },
+  {
+   "id": "l15",
+   "text": "He didn't see anger. He saw fear.",
+   "start": 40.044,
+   "end": 42.029,
+   "words": [
+    {
+     "w": "He",
+     "t": 40.044
+    },
+    {
+     "w": "didn't",
+     "t": 40.236
+    },
+    {
+     "w": "see",
+     "t": 40.62
+    },
+    {
+     "w": "anger.",
+     "t": 40.877
+    },
+    {
+     "w": "He",
+     "t": 41.261
+    },
+    {
+     "w": "saw",
+     "t": 41.453
+    },
+    {
+     "w": "fear.",
+     "t": 41.709
+    }
+   ]
+  },
+  {
+   "id": "l16",
+   "text": "He paid Callahan the last twelve dollars he had",
+   "start": 42.629,
+   "end": 45.079,
+   "words": [
+    {
+     "w": "He",
+     "t": 42.629
+    },
+    {
+     "w": "paid",
+     "t": 42.796
+    },
+    {
+     "w": "Callahan",
+     "t": 43.075
+    },
+    {
+     "w": "the",
+     "t": 43.576
+    },
+    {
+     "w": "last",
+     "t": 43.687
+    },
+    {
+     "w": "twelve",
+     "t": 43.966
+    },
+    {
+     "w": "dollars",
+     "t": 44.3
+    },
+    {
+     "w": "he",
+     "t": 44.689
+    },
+    {
+     "w": "had",
+     "t": 44.856
+    }
+   ]
+  },
+  {
+   "id": "l17",
+   "text": "and named the horse Smoke.",
+   "start": 45.329,
+   "end": 46.56,
+   "words": [
+    {
+     "w": "and",
+     "t": 45.329
+    },
+    {
+     "w": "named",
+     "t": 45.483
+    },
+    {
+     "w": "the",
+     "t": 45.791
+    },
+    {
+     "w": "horse",
+     "t": 45.893
+    },
+    {
+     "w": "Smoke.",
+     "t": 46.201
+    }
+   ]
+  },
+  {
+   "id": "l18",
+   "text": "Eli never used a whip. He never shouted.",
+   "start": 47.16,
+   "end": 49.226,
+   "words": [
+    {
+     "w": "Eli",
+     "t": 47.16
+    },
+    {
+     "w": "never",
+     "t": 47.323
+    },
+    {
+     "w": "used",
+     "t": 47.595
+    },
+    {
+     "w": "a",
+     "t": 47.921
+    },
+    {
+     "w": "whip.",
+     "t": 48.084
+    },
+    {
+     "w": "He",
+     "t": 48.356
+    },
+    {
+     "w": "never",
+     "t": 48.519
+    },
+    {
+     "w": "shouted.",
+     "t": 48.791
+    }
+   ]
+  },
+  {
+   "id": "l19",
+   "text": "Every morning, he just sat on a fence near Smoke's corral,",
+   "start": 49.476,
+   "end": 52.251,
+   "words": [
+    {
+     "w": "Every",
+     "t": 49.476
+    },
+    {
+     "w": "morning,",
+     "t": 49.715
+    },
+    {
+     "w": "he",
+     "t": 50.194
+    },
+    {
+     "w": "just",
+     "t": 50.337
+    },
+    {
+     "w": "sat",
+     "t": 50.624
+    },
+    {
+     "w": "on",
+     "t": 50.816
+    },
+    {
+     "w": "a",
+     "t": 50.959
+    },
+    {
+     "w": "fence",
+     "t": 51.103
+    },
+    {
+     "w": "near",
+     "t": 51.342
+    },
+    {
+     "w": "Smoke's",
+     "t": 51.533
+    },
+    {
+     "w": "corral,",
+     "t": 51.868
+    }
+   ]
+  },
+  {
+   "id": "l20",
+   "text": "drinking coffee and talking softly to him.",
+   "start": 52.501,
+   "end": 54.869,
+   "words": [
+    {
+     "w": "drinking",
+     "t": 52.501
+    },
+    {
+     "w": "coffee",
+     "t": 53.0
+    },
+    {
+     "w": "and",
+     "t": 53.311
+    },
+    {
+     "w": "talking",
+     "t": 53.498
+    },
+    {
+     "w": "softly",
+     "t": 53.935
+    },
+    {
+     "w": "to",
+     "t": 54.371
+    },
+    {
+     "w": "him.",
+     "t": 54.558
+    }
+   ]
+  },
+  {
+   "id": "l21",
+   "text": "About his late wife. About the old days. About the stars.",
+   "start": 55.119,
+   "end": 58.138,
+   "words": [
+    {
+     "w": "About",
+     "t": 55.119
+    },
+    {
+     "w": "his",
+     "t": 55.443
+    },
+    {
+     "w": "late",
+     "t": 55.659
+    },
+    {
+     "w": "wife.",
+     "t": 55.928
+    },
+    {
+     "w": "About",
+     "t": 56.251
+    },
+    {
+     "w": "the",
+     "t": 56.575
+    },
+    {
+     "w": "old",
+     "t": 56.683
+    },
+    {
+     "w": "days.",
+     "t": 56.952
+    },
+    {
+     "w": "About",
+     "t": 57.276
+    },
+    {
+     "w": "the",
+     "t": 57.599
+    },
+    {
+     "w": "stars.",
+     "t": 57.707
+    }
+   ]
+  },
+  {
+   "id": "l22",
+   "text": "For months, Smoke wouldn't come near him.",
+   "start": 58.638,
+   "end": 60.635,
+   "words": [
+    {
+     "w": "For",
+     "t": 58.638
+    },
+    {
+     "w": "months,",
+     "t": 58.848
+    },
+    {
+     "w": "Smoke",
+     "t": 59.269
+    },
+    {
+     "w": "wouldn't",
+     "t": 59.584
+    },
+    {
+     "w": "come",
+     "t": 59.952
+    },
+    {
+     "w": "near",
+     "t": 60.162
+    },
+    {
+     "w": "him.",
+     "t": 60.372
+    }
+   ]
+  },
+  {
+   "id": "l23",
+   "text": "Then one evening in autumn, Smoke walked slowly across the corral,",
+   "start": 61.235,
+   "end": 64.428,
+   "words": [
+    {
+     "w": "Then",
+     "t": 61.235
+    },
+    {
+     "w": "one",
+     "t": 61.441
+    },
+    {
+     "w": "evening",
+     "t": 61.647
+    },
+    {
+     "w": "in",
+     "t": 62.007
+    },
+    {
+     "w": "autumn,",
+     "t": 62.162
+    },
+    {
+     "w": "Smoke",
+     "t": 62.574
+    },
+    {
+     "w": "walked",
+     "t": 62.883
+    },
+    {
+     "w": "slowly",
+     "t": 63.192
+    },
+    {
+     "w": "across",
+     "t": 63.552
+    },
+    {
+     "w": "the",
+     "t": 63.913
+    },
+    {
+     "w": "corral,",
+     "t": 64.016
+    }
+   ]
+  },
+  {
+   "id": "l24",
+   "text": "and pushed his head against Eli's chest.",
+   "start": 64.928,
+   "end": 66.855,
+   "words": [
+    {
+     "w": "and",
+     "t": 64.928
+    },
+    {
+     "w": "pushed",
+     "t": 65.098
+    },
+    {
+     "w": "his",
+     "t": 65.381
+    },
+    {
+     "w": "head",
+     "t": 65.608
+    },
+    {
+     "w": "against",
+     "t": 65.835
+    },
+    {
+     "w": "Eli's",
+     "t": 66.231
+    },
+    {
+     "w": "chest.",
+     "t": 66.458
+    }
+   ]
+  },
+  {
+   "id": "l25",
+   "text": "By the next spring, Eli was riding him across the open plains.",
+   "start": 67.655,
+   "end": 71.045,
+   "words": [
+    {
+     "w": "By",
+     "t": 67.655
+    },
+    {
+     "w": "the",
+     "t": 67.881
+    },
+    {
+     "w": "next",
+     "t": 67.994
+    },
+    {
+     "w": "spring,",
+     "t": 68.333
+    },
+    {
+     "w": "Eli",
+     "t": 68.785
+    },
+    {
+     "w": "was",
+     "t": 68.955
+    },
+    {
+     "w": "riding",
+     "t": 69.124
+    },
+    {
+     "w": "him",
+     "t": 69.52
+    },
+    {
+     "w": "across",
+     "t": 69.746
+    },
+    {
+     "w": "the",
+     "t": 70.141
+    },
+    {
+     "w": "open",
+     "t": 70.254
+    },
+    {
+     "w": "plains.",
+     "t": 70.593
+    }
+   ]
+  },
+  {
+   "id": "l26",
+   "text": "The old cowboy and the horse nobody could tame.",
+   "start": 71.295,
+   "end": 73.814,
+   "words": [
+    {
+     "w": "The",
+     "t": 71.295
+    },
+    {
+     "w": "old",
+     "t": 71.41
+    },
+    {
+     "w": "cowboy",
+     "t": 71.696
+    },
+    {
+     "w": "and",
+     "t": 72.097
+    },
+    {
+     "w": "the",
+     "t": 72.268
+    },
+    {
+     "w": "horse",
+     "t": 72.383
+    },
+    {
+     "w": "nobody",
+     "t": 72.727
+    },
+    {
+     "w": "could",
+     "t": 73.242
+    },
+    {
+     "w": "tame.",
+     "t": 73.471
+    }
+   ]
+  },
+  {
+   "id": "l27",
+   "text": "That winter, a blizzard hit.",
+   "start": 74.514,
+   "end": 76.001,
+   "words": [
+    {
+     "w": "That",
+     "t": 74.514
+    },
+    {
+     "w": "winter,",
+     "t": 74.735
+    },
+    {
+     "w": "a",
+     "t": 75.175
+    },
+    {
+     "w": "blizzard",
+     "t": 75.34
+    },
+    {
+     "w": "hit.",
+     "t": 75.725
+    }
+   ]
+  },
+  {
+   "id": "l28",
+   "text": "Eli was out checking fences when the snow turned the world completely white.",
+   "start": 76.251,
+   "end": 79.977,
+   "words": [
+    {
+     "w": "Eli",
+     "t": 76.251
+    },
+    {
+     "w": "was",
+     "t": 76.42
+    },
+    {
+     "w": "out",
+     "t": 76.589
+    },
+    {
+     "w": "checking",
+     "t": 76.815
+    },
+    {
+     "w": "fences",
+     "t": 77.21
+    },
+    {
+     "w": "when",
+     "t": 77.606
+    },
+    {
+     "w": "the",
+     "t": 77.832
+    },
+    {
+     "w": "snow",
+     "t": 77.945
+    },
+    {
+     "w": "turned",
+     "t": 78.227
+    },
+    {
+     "w": "the",
+     "t": 78.566
+    },
+    {
+     "w": "world",
+     "t": 78.679
+    },
+    {
+     "w": "completely",
+     "t": 79.017
+    },
+    {
+     "w": "white.",
+     "t": 79.639
+    }
+   ]
+  },
+  {
+   "id": "l29",
+   "text": "His failing eyes couldn't see anything.",
+   "start": 80.227,
+   "end": 82.073,
+   "words": [
+    {
+     "w": "His",
+     "t": 80.227
+    },
+    {
+     "w": "failing",
+     "t": 80.438
+    },
+    {
+     "w": "eyes",
+     "t": 80.808
+    },
+    {
+     "w": "couldn't",
+     "t": 81.018
+    },
+    {
+     "w": "see",
+     "t": 81.388
+    },
+    {
+     "w": "anything.",
+     "t": 81.599
+    }
+   ]
+  },
+  {
+   "id": "l30",
+   "text": "He slipped, fell, and couldn't get up.",
+   "start": 82.323,
+   "end": 84.32,
+   "words": [
+    {
+     "w": "He",
+     "t": 82.323
+    },
+    {
+     "w": "slipped,",
+     "t": 82.494
+    },
+    {
+     "w": "fell,",
+     "t": 82.951
+    },
+    {
+     "w": "and",
+     "t": 83.293
+    },
+    {
+     "w": "couldn't",
+     "t": 83.464
+    },
+    {
+     "w": "get",
+     "t": 83.864
+    },
+    {
+     "w": "up.",
+     "t": 84.092
+    }
+   ]
+  },
+  {
+   "id": "l31",
+   "text": "Smoke lay down beside him in the snow",
+   "start": 85.02,
+   "end": 86.982,
+   "words": [
+    {
+     "w": "Smoke",
+     "t": 85.02
+    },
+    {
+     "w": "lay",
+     "t": 85.347
+    },
+    {
+     "w": "down",
+     "t": 85.565
+    },
+    {
+     "w": "beside",
+     "t": 85.838
+    },
+    {
+     "w": "him",
+     "t": 86.219
+    },
+    {
+     "w": "in",
+     "t": 86.437
+    },
+    {
+     "w": "the",
+     "t": 86.601
+    },
+    {
+     "w": "snow",
+     "t": 86.71
+    }
+   ]
+  },
+  {
+   "id": "l32",
+   "text": "and stayed there all night, keeping him warm with his own body.",
+   "start": 87.232,
+   "end": 90.297,
+   "words": [
+    {
+     "w": "and",
+     "t": 87.232
+    },
+    {
+     "w": "stayed",
+     "t": 87.388
+    },
+    {
+     "w": "there",
+     "t": 87.7
+    },
+    {
+     "w": "all",
+     "t": 87.908
+    },
+    {
+     "w": "night,",
+     "t": 88.115
+    },
+    {
+     "w": "keeping",
+     "t": 88.479
+    },
+    {
+     "w": "him",
+     "t": 88.843
+    },
+    {
+     "w": "warm",
+     "t": 89.051
+    },
+    {
+     "w": "with",
+     "t": 89.362
+    },
+    {
+     "w": "his",
+     "t": 89.518
+    },
+    {
+     "w": "own",
+     "t": 89.726
+    },
+    {
+     "w": "body.",
+     "t": 89.934
+    }
+   ]
+  },
+  {
+   "id": "l33",
+   "text": "At dawn, Smoke carried him home.",
+   "start": 90.897,
+   "end": 92.883,
+   "words": [
+    {
+     "w": "At",
+     "t": 90.897
+    },
+    {
+     "w": "dawn,",
+     "t": 91.025
+    },
+    {
+     "w": "Smoke",
+     "t": 91.474
+    },
+    {
+     "w": "carried",
+     "t": 91.858
+    },
+    {
+     "w": "him",
+     "t": 92.242
+    },
+    {
+     "w": "home.",
+     "t": 92.498
+    }
+   ]
+  },
+  {
+   "id": "l34",
+   "text": "The doctor said Eli could never ride again.",
+   "start": 93.583,
+   "end": 95.638,
+   "words": [
+    {
+     "w": "The",
+     "t": 93.583
+    },
+    {
+     "w": "doctor",
+     "t": 93.697
+    },
+    {
+     "w": "said",
+     "t": 94.096
+    },
+    {
+     "w": "Eli",
+     "t": 94.325
+    },
+    {
+     "w": "could",
+     "t": 94.496
+    },
+    {
+     "w": "never",
+     "t": 94.724
+    },
+    {
+     "w": "ride",
+     "t": 95.01
+    },
+    {
+     "w": "again.",
+     "t": 95.295
+    }
+   ]
+  },
+  {
+   "id": "l35",
+   "text": "So the next morning, Eli limped out to the corral, opened the gate,",
+   "start": 96.138,
+   "end": 99.191,
+   "words": [
+    {
+     "w": "So",
+     "t": 96.138
+    },
+    {
+     "w": "the",
+     "t": 96.328
+    },
+    {
+     "w": "next",
+     "t": 96.424
+    },
+    {
+     "w": "morning,",
+     "t": 96.71
+    },
+    {
+     "w": "Eli",
+     "t": 97.187
+    },
+    {
+     "w": "limped",
+     "t": 97.33
+    },
+    {
+     "w": "out",
+     "t": 97.617
+    },
+    {
+     "w": "to",
+     "t": 97.807
+    },
+    {
+     "w": "the",
+     "t": 97.951
+    },
+    {
+     "w": "corral,",
+     "t": 98.046
+    },
+    {
+     "w": "opened",
+     "t": 98.428
+    },
+    {
+     "w": "the",
+     "t": 98.762
+    },
+    {
+     "w": "gate,",
+     "t": 98.857
+    }
+   ]
+  },
+  {
+   "id": "l36",
+   "text": "and whispered, \"You were never really mine, boy. Go on.\"",
+   "start": 99.441,
+   "end": 102.576,
+   "words": [
+    {
+     "w": "and",
+     "t": 99.441
+    },
+    {
+     "w": "whispered,",
+     "t": 99.633
+    },
+    {
+     "w": "\"You",
+     "t": 100.209
+    },
+    {
+     "w": "were",
+     "t": 100.401
+    },
+    {
+     "w": "never",
+     "t": 100.593
+    },
+    {
+     "w": "really",
+     "t": 100.912
+    },
+    {
+     "w": "mine,",
+     "t": 101.296
+    },
+    {
+     "w": "boy.",
+     "t": 101.744
+    },
+    {
+     "w": "Go",
+     "t": 102.064
+    },
+    {
+     "w": "on.\"",
+     "t": 102.32
+    }
+   ]
+  },
+  {
+   "id": "l37",
+   "text": "Smoke ran into the hills and disappeared.",
+   "start": 103.176,
+   "end": 105.416,
+   "words": [
+    {
+     "w": "Smoke",
+     "t": 103.176
+    },
+    {
+     "w": "ran",
+     "t": 103.549
+    },
+    {
+     "w": "into",
+     "t": 103.798
+    },
+    {
+     "w": "the",
+     "t": 104.109
+    },
+    {
+     "w": "hills",
+     "t": 104.234
+    },
+    {
+     "w": "and",
+     "t": 104.545
+    },
+    {
+     "w": "disappeared.",
+     "t": 104.732
+    }
+   ]
+  },
+  {
+   "id": "l38",
+   "text": "A year later, Eli Turner passed away peacefully in his sleep.",
+   "start": 106.316,
+   "end": 109.556,
+   "words": [
+    {
+     "w": "A",
+     "t": 106.316
+    },
+    {
+     "w": "year",
+     "t": 106.487
+    },
+    {
+     "w": "later,",
+     "t": 106.714
+    },
+    {
+     "w": "Eli",
+     "t": 107.169
+    },
+    {
+     "w": "Turner",
+     "t": 107.339
+    },
+    {
+     "w": "passed",
+     "t": 107.68
+    },
+    {
+     "w": "away",
+     "t": 107.964
+    },
+    {
+     "w": "peacefully",
+     "t": 108.249
+    },
+    {
+     "w": "in",
+     "t": 108.76
+    },
+    {
+     "w": "his",
+     "t": 108.931
+    },
+    {
+     "w": "sleep.",
+     "t": 109.158
+    }
+   ]
+  },
+  {
+   "id": "l39",
+   "text": "On the morning of his funeral, as they lowered his coffin,",
+   "start": 110.256,
+   "end": 112.984,
+   "words": [
+    {
+     "w": "On",
+     "t": 110.256
+    },
+    {
+     "w": "the",
+     "t": 110.407
+    },
+    {
+     "w": "morning",
+     "t": 110.508
+    },
+    {
+     "w": "of",
+     "t": 110.912
+    },
+    {
+     "w": "his",
+     "t": 111.014
+    },
+    {
+     "w": "funeral,",
+     "t": 111.216
+    },
+    {
+     "w": "as",
+     "t": 111.822
+    },
+    {
+     "w": "they",
+     "t": 111.923
+    },
+    {
+     "w": "lowered",
+     "t": 112.075
+    },
+    {
+     "w": "his",
+     "t": 112.378
+    },
+    {
+     "w": "coffin,",
+     "t": 112.58
+    }
+   ]
+  },
+  {
+   "id": "l40",
+   "text": "the mourners went quiet.",
+   "start": 113.234,
+   "end": 114.5,
+   "words": [
+    {
+     "w": "the",
+     "t": 113.234
+    },
+    {
+     "w": "mourners",
+     "t": 113.344
+    },
+    {
+     "w": "went",
+     "t": 113.784
+    },
+    {
+     "w": "quiet.",
+     "t": 114.059
+    }
+   ]
+  },
+  {
+   "id": "l41",
+   "text": "Standing on the hill above the cemetery was a black stallion.",
+   "start": 115.1,
+   "end": 118.165,
+   "words": [
+    {
+     "w": "Standing",
+     "t": 115.1
+    },
+    {
+     "w": "on",
+     "t": 115.554
+    },
+    {
+     "w": "the",
+     "t": 115.724
+    },
+    {
+     "w": "hill",
+     "t": 115.837
+    },
+    {
+     "w": "above",
+     "t": 116.064
+    },
+    {
+     "w": "the",
+     "t": 116.348
+    },
+    {
+     "w": "cemetery",
+     "t": 116.462
+    },
+    {
+     "w": "was",
+     "t": 117.029
+    },
+    {
+     "w": "a",
+     "t": 117.2
+    },
+    {
+     "w": "black",
+     "t": 117.37
+    },
+    {
+     "w": "stallion.",
+     "t": 117.654
+    }
+   ]
+  },
+  {
+   "id": "l42",
+   "text": "He stayed until the very last shovel of dirt.",
+   "start": 118.765,
+   "end": 121.017,
+   "words": [
+    {
+     "w": "He",
+     "t": 118.765
+    },
+    {
+     "w": "stayed",
+     "t": 118.929
+    },
+    {
+     "w": "until",
+     "t": 119.259
+    },
+    {
+     "w": "the",
+     "t": 119.589
+    },
+    {
+     "w": "very",
+     "t": 119.698
+    },
+    {
+     "w": "last",
+     "t": 119.973
+    },
+    {
+     "w": "shovel",
+     "t": 120.248
+    },
+    {
+     "w": "of",
+     "t": 120.577
+    },
+    {
+     "w": "dirt.",
+     "t": 120.687
+    }
+   ]
+  },
+  {
+   "id": "l43",
+   "text": "Then he turned, and ran back into the wild.",
+   "start": 121.817,
+   "end": 123.976,
+   "words": [
+    {
+     "w": "Then",
+     "t": 121.817
+    },
+    {
+     "w": "he",
+     "t": 122.033
+    },
+    {
+     "w": "turned,",
+     "t": 122.195
+    },
+    {
+     "w": "and",
+     "t": 122.627
+    },
+    {
+     "w": "ran",
+     "t": 122.789
+    },
+    {
+     "w": "back",
+     "t": 123.005
+    },
+    {
+     "w": "into",
+     "t": 123.221
+    },
+    {
+     "w": "the",
+     "t": 123.49
+    },
+    {
+     "w": "wild.",
+     "t": 123.598
+    }
+   ]
+  }
+ ]
+}

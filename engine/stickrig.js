@@ -324,7 +324,7 @@ function build(o, pos = new THREE.Vector3(), ry = 0) {
   B('Head').attach(head);
   const mixer = new THREE.AnimationMixer(root); const actions = Object.fromEntries(Object.keys(CLIPS).map(k => [k, mixer.clipAction(CLIPS[k])]));
   if (o.clip) { actions[o.clip].play(); mixer.setTime(o.at || 0); }
-  return { dyn, root, head, hm, faceMesh, mixer, actions, bone: n => bone(root, n), opts: o };
+  return { dyn, root, head, hm, faceMesh, mixer, actions, torso, body, sc, FZ, bone: n => bone(root, n), opts: o };
 }
 
 // ---------- procedural work poses on top of the clips (for scenes Xbot has no clip for) ----------

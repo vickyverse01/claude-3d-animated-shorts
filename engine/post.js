@@ -13,8 +13,8 @@ export function makePost({ renderer, scene, camera, W, H, RAYS_GLSL }) {
   const dofPass = new EffectPass(camera, dofE); dofPass.enabled = false; composer.addPass(dofPass);
   const bloomE = new BloomEffect({ mipmapBlur: true, intensity: 0.5, luminanceThreshold: 0.9, luminanceSmoothing: 0.25, radius: 0.6 });
   const U = new Map(Object.entries({ uTime: 0, uFade: 0, uExp: 1, uTeal: 0, uWarm: 0, uCon: 1, uSat: 1, uVig: 1, uLift: new THREE.Vector3(), uSun: new THREE.Vector2(0.5, 1.2), uRays: 0,
-    uShTint: new THREE.Vector3(0.82, 0.98, 1.12), uMul: new THREE.Vector3(1, 1, 1), uRes: new THREE.Vector2(W, H) }).map(([k, v]) => [k, new THREE.Uniform(v)]));
-  const frag = `uniform float uTime, uFade, uExp, uTeal, uWarm, uCon, uSat, uVig, uRays; uniform vec3 uLift, uMul, uShTint; uniform vec2 uSun, uRes;
+    uShTint: new THREE.Vector3(0.82, 0.98, 1.12), uMul: new THREE.Vector3(1, 1, 1), uGrain: 0.03, uRes: new THREE.Vector2(W, H) }).map(([k, v]) => [k, new THREE.Uniform(v)]));
+  const frag = `uniform float uTime, uFade, uExp, uTeal, uWarm, uCon, uSat, uVig, uRays, uGrain; uniform vec3 uLift, uMul, uShTint; uniform vec2 uSun, uRes;
     vec3 aces(vec3 x){ return clamp((x*(2.51*x+0.03))/(x*(2.43*x+0.59)+0.14), 0.0, 1.0); }
     vec3 toS(vec3 c){ return mix(c * 12.92, 1.055 * pow(max(c, 0.0), vec3(1.0/2.4)) - 0.055, step(0.0031308, c)); }
     vec3 toL(vec3 c){ return mix(c / 12.92, pow((c + 0.055) / 1.055, vec3(2.4)), step(0.04045, c)); }
@@ -28,12 +28,22 @@ export function makePost({ renderer, scene, camera, W, H, RAYS_GLSL }) {
       c = mix(c, c * uShTint, (1.0 - l) * uTeal); c = mix(c, c * vec3(1.14, 1.0, 0.82), l * uWarm);
       c = (c - 0.5) * uCon + 0.5; c = mix(vec3(dot(c, vec3(0.299,0.587,0.114))), c, uSat);
       float v = smoothstep(1.05, 0.3, length((uv - 0.5) * vec2(1.0, 1.25))); c *= mix(uVig, 1.0, v);
-      c = c * 0.95 * uMul + uLift; c += (h(uv * uRes + uTime * 60.0) - 0.5) * 0.03; c *= 1.0 - uFade;
+      c = c * 0.95 * uMul + uLift; c += (h(uv * uRes + uTime * 60.0) - 0.5) * uGrain; c *= 1.0 - uFade;
       outputColor = vec4(toL(clamp(c, 0.0, 1.0)), inputColor.a); }`;
   class GradeEffect extends Effect { constructor() { super('GradeEffect', frag, { blendFunction: BlendFunction.NORMAL, uniforms: U }); } }
   const gradeE = new GradeEffect();
   composer.addPass(new EffectPass(camera, bloomE, gradeE));
   composer.addPass(new EffectPass(camera, new SMAAEffect({ preset: SMAAPreset.HIGH })));
+  // sharpen (contrast-adaptive, 2026-12-01 quality pass): crisper outlines, faces and textures after SMAA; uSharp 0 = off. detail.js hq() sets 0.35.
+  const sharpen = new THREE.Uniform(0);
+  class SharpenEffect extends Effect { constructor() { super('SharpenEffect', `uniform float uSharp;
+    void mainImage(const in vec4 inputColor, const in vec2 uv, out vec4 outputColor){ if (uSharp <= 0.0) { outputColor = inputColor; return; }
+      vec3 a = texture2D(inputBuffer, uv + vec2(0.0, -texelSize.y)).rgb, b = texture2D(inputBuffer, uv + vec2(-texelSize.x, 0.0)).rgb, c = inputColor.rgb,
+           d = texture2D(inputBuffer, uv + vec2(texelSize.x, 0.0)).rgb, e = texture2D(inputBuffer, uv + vec2(0.0, texelSize.y)).rgb;
+      vec3 mn = min(min(min(a, b), min(d, e)), c), mx = max(max(max(a, b), max(d, e)), c);
+      vec3 amp = sqrt(clamp(min(mn, 2.0 - mx) / max(mx, 1e-4), 0.0, 1.0)); vec3 w = -amp * mix(0.125, 0.2, uSharp);
+      vec3 o = (c + (a + b + d + e) * w) / (1.0 + 4.0 * w); outputColor = vec4(clamp(o, 0.0, 1.0), inputColor.a); }`, { uniforms: new Map([['uSharp', sharpen]]) }); } }
+  composer.addPass(new EffectPass(camera, new SharpenEffect()));
   const uniforms = Object.fromEntries(U);
   const grade = { uniforms };
   const bloomPass = { set strength(v) { bloomE.intensity = v * 1.1; }, set radius(v) { bloomE.mipmapBlurPass.radius = Math.min(0.9, 0.4 + v * 0.4); }, set threshold(v) { bloomE.luminanceMaterial.threshold = Math.min(1.5, v * 1.05); } };
@@ -43,5 +53,5 @@ export function makePost({ renderer, scene, camera, W, H, RAYS_GLSL }) {
   const render = () => { uniforms.uExp.value = renderer.toneMappingExposure; composer.render(); };
   // optional ambient occlusion (n8ao) right after the scene render: contact shadows in corners / under furniture (office set, 2026-11-10)
   const addAO = async (o = {}) => { const { N8AOPostPass } = await import('n8ao'); const ao = new N8AOPostPass(scene, camera, W, H); Object.assign(ao.configuration, { aoRadius: 0.9, distanceFalloff: 0.8, intensity: 2.6, color: new THREE.Color('#3a2a22'), halfRes: false }, o); composer.passes.splice(1, 0, ao); ao.renderToScreen = false; return ao; };
-  return { composer, grade, bloomPass, bokeh, render, addAO };
+  return { composer, grade, bloomPass, bokeh, render, addAO, sharpen };
 }

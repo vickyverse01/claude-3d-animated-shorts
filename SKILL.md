@@ -42,7 +42,38 @@ Review the cast on `viewer.html` before any render. You can orbit, zoom, change 
 - **Outdoor rail world** (`world.js`): track, telegraph poles, a day or dusk sky, a train. `?chase=1` adds a desert recolour, mesas, saguaros, a steam train and galloping horses (test only).
 - **Avoid:** fast physical action such as riding, fighting, precise hand grips, or animals as leads. Keep it to 2–4 people in one place, around one object or phenomenon.
 
+## 3b. Detail pass (every film, every frame) — `engine/detail.js`
+Bare sets and plain characters read as cheap on a phone. Build every set and cast member with the detail kit (no downloads, all primitives + canvas textures):
+```js
+import { makeDetail } from './detail.js';
+const D = makeDetail({ scene, renderer, SR });  D.hq({ key, post });          // 4096 shadows, 2048 faces, sharpen 0.35, grain 0.012
+const R = D.room({ w: 7, d: 5.5, h: 3.2, wall: 'wallpaper', wallCol: '#4f6a5e', wainscot: '#5a3a24', floor: 'wood',
+  windows: [{ x: 1.3, view: 'citynight', blinds: 0.4, light: 6 }], door: { x: -3.48, z: -0.6 }, lights: [[0.4, -0.6]] });
+D.bookshelf(R.g, -2.5, R.back + 0.2); D.desk(R.g, 0.3, -1.2); D.plant(R.g, -1.6, R.back + 0.35, 1.2); D.clock(R.g, -1.3, 2.35, R.back + 0.03);
+D.dressChar(hero, { hair: { style: 'side', col: '#2a1d16' }, lapels: true, pocket: 'pen', watch: true, cuffs: true, badge: 'DET. 47' });
+```
+- **Surfaces:** never a flat-colour wall, floor or road. Use `D.surf(kind, colour, repeatX, repeatY)`: wood, tiles, plaster, wallpaper, brick, concrete, asphalt, grass, carpet, metal, fabric. Each has grain, grime and bump.
+- **Props** (parent, x, z, …): bookshelf, plant, frame, poster, clock, lamp (desk/floor, with a real light), ceilingLight, boxes, desk (with clutter), clutter, cabinet, bin, rug, curtain, blinds, radiator, extinguisher, board, coatRack, phone, outlet, window (lit view: citynight, day, trees). Outdoors: street, streetLamp, building (facade with lit windows, shop sign, awning), skyline, tree (round or pine), bush, grass, bench, hydrant, trashCan, car, powerLine. Atmosphere: `D.dust` (call `.update(t)` each frame) and `D.shaft` (light beams through windows).
+- **Density rule:** every frame shows three depth layers (something near the camera at the edge, the cast in the middle, a dressed wall or street behind them), at least 6 readable props, at least one practical light (lamp, window, street lamp) and one textured surface. A blank wall behind a face is a reshoot.
+- **Characters:** every speaking character gets a hairstyle (short, side, slick, bun, pony, long, curly, afro, bald), fabric texture (automatic), and two or three clothing details from: lapels, pocket ('pen' or a handkerchief), badge, buttons2, cuffs, watch, scarf. Extras get at least hair. Keep the faces in the house style: no nose, no cheeks.
+- Use `D.batch()` to merge many small primitives into one draw call when you build your own clutter (that's how books and leaves stay cheap).
+- `engine/detail-test.html?detail=0|1&cam=wide|two|hero|street` is the before/after reference scene.
+
 ## 4. Shots
+### Camera distance (`engine/camera.js`), owner rule 2026-12-01: "camera goes too close to characters and other stuff"
+Don't hand-place the camera near people. Frame them:
+```js
+import * as CAMK from './camera.js';
+const A = CAMK.clear(scene, CAMK.frame(camera, [ray, sam], { size: 'full', dir: 0.4, height: 1.0, bounds: ROOM_BOX }), [ray, sam]);
+const B = CAMK.clear(scene, CAMK.frame(camera, [ray, sam], { size: 'full', dir: 0.28, fov: 38, bounds: ROOM_BOX }), [ray, sam]);
+CAMK.apply(camera, CAMK.move(t, t0, t1, A, B), 0.02, t);      // eased, speed-capped (0.35 m/s), slight handheld sway
+```
+- `size`: `wide` (cast plus lots of set), `full` (head to toe with room around them), `medium` (knees up). There's no close-up size on purpose. Use one only for a prop insert (a ticket, a watch face), and never on a face.
+- Mix per film: about 50% `full`, 30% `wide`, 20% `medium`/inserts. Heads and feet are never cut off in `full`/`wide`.
+- `bounds` (a `THREE.Box3` just inside the walls) keeps the camera in the set. When the room is too small, the lens widens (up to `maxFov` 68) instead of going through a wall.
+- `clear()` cranes up or swings around when a lamp, pole or chair blocks the cast. It never pushes in to get past.
+- `minDist` defaults to 2.4 m for full/wide and 1.6 m for medium (characters at scale ~0.8). Raise it for street establishing shots (8 m or more).
+
 Write each shot as `shot(t0, (t) => { …pose people…; look(camPos, target, fov); })`.
 - Every shot moves a little: push in, pan or rise.
 - Use 2–3.5 s shots. Over-the-shoulder inserts carry screen content (canvas textures).
@@ -70,6 +101,15 @@ XQ="&viewer=1&skit=1" node engine/render.cjs out/video.mp4 1080 1920 30
 ffmpeg -i out/video.mp4 -i cap/overlay.mov -i voice.wav … overlay + amix + loudnorm -14
 ```
 `render.cjs out.mp4 W H fps t1 t2 …` writes stills only. Look at them before every full render.
+Video defaults: CRF 16, preset medium, `-tune animation`. Save frames with `toDataURL('image/jpeg', 0.97)` or better.
+
+**YouTube master (always the last step):**
+```bash
+bash tools/youtube.sh out/final.mp4 out/final-yt.mp4          # 1440x2560, CRF 17 (capped at 30 Mbps), lanczos + light unsharp, AAC 320k, faststart
+RES=1080 bash tools/youtube.sh …   |   RES=2160 bash tools/youtube.sh …
+```
+Upload the `-yt.mp4`. YouTube streams 1440p and 4K uploads at a higher bitrate than 1080p, so the 1440 master looks clearly sharper on phones, even when the frames were rendered at 720p or 864p on a CPU-only machine.
+The voiceover default stays the free offline Piper "ryan-high" narrator when no ElevenLabs key is set.
 
 ## 6. QA checklist
 - [ ] Heads are the same size and the outline is visible at the farthest shot.
@@ -78,3 +118,6 @@ ffmpeg -i out/video.mp4 -i cap/overlay.mov -i voice.wav … overlay + amix + lou
 - [ ] Frame luma is about 100–130. The heads are the brightest thing in frame.
 - [ ] Captions never cover screen UI or faces.
 - [ ] Every voice line has a matching action on screen.
+- [ ] Every frame passes the detail density rule (§3b): three depth layers, at least 6 props, a practical light, textured surfaces.
+- [ ] No shot frames a face closer than `medium`. Nothing blocks the cast. The camera never sits inside a wall or prop.
+- [ ] Final file made with `tools/youtube.sh` (1440x2560 by default).

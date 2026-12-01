@@ -80,3 +80,10 @@ cd ../../engine && PAGE=bus.html node render.cjs out/bus/still.mp4 540 960 30 8.
 PAGE=bus.html F0=0 F1=850 node render.cjs out/bus/chunk0.mp4 1080 1920 30                          # F0/F1 render a frame range; run chunks in parallel, then concat
 ```
 `script.json` can carry `pause` per line and a `say` map (pronunciations, e.g. `"Ramesh": "Rah-maysh"`); captions keep the written words. `films/night-bus/captions_prep.py` turns spoken numbers back into digits for the captions.
+
+## Detail kit, camera rules and YouTube master (2026-12-01)
+- `engine/detail.js`: procedural textures, a furnished room builder, ~40 props, street and city kit, dust and light shafts, character hair and clothing details, and `hq()` render defaults. No downloads.
+- `engine/camera.js`: `frame()` / `clear()` / `move()` keep the camera back from the cast, inside the set and out of the props.
+- `engine/post.js`: new contrast-adaptive sharpen pass (`post.sharpen.value`) and a grain uniform (`uGrain`). Both are off or unchanged until `hq()` turns them on, so older films render the same.
+- `tools/youtube.sh`: lanczos upscale to 1440x2560 (or 1080/2160), light unsharp, CRF 17 capped at 30 Mbps, `-tune animation`, AAC 320k.
+- Before/after reference: `engine/detail-test.html?detail=0|1&cam=wide|two|hero|street`.

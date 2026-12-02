@@ -96,8 +96,9 @@ Set DOF per shot with `post.bokeh.uniforms.focus/aperture`. Check stills at the 
 
 ## 5. Voice, captions, render
 ```bash
-cd <work>; node tools/tts.mjs                # ElevenLabs Adam (ELEVENLABS_API_KEY); no key → free offline Piper voice (scripts/fetch-voice.sh)
-python3 tools/fit.py --target 40             # tempo ≤ ×1.3 + pause before the end line (long videos)
+cd <work>; python3 tools/tts_free.py         # DEFAULT narrator: free bold Adam voice (Kokoro, offline): voice_raw.mp3 + timing_raw.json
+# or: node tools/tts.mjs                     # ElevenLabs instead (ELEVENLABS_API_KEY)
+python3 tools/fit.py --target 40 --max 1.0     # keep Adam at his calm natural pace (the chosen sound) + pause before the end line; if still over target, cut words
 CAP_Y=0.8 python3 tools/captions.py          # word-by-word captions → cap/overlay.mov (move them off screen UI)
 XQ="&viewer=1&skit=1" node engine/render.cjs out/video.mp4 1080 1920 30
 ffmpeg -i out/video.mp4 -i cap/overlay.mov -i voice.wav … overlay + amix + loudnorm -14

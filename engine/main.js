@@ -713,7 +713,7 @@ if (Q.has('mars')) { window.ready = false;
   const pose = (t, yaw, mood, armUp = 0) => { place(astro, AP.x, AP.z, yaw, GY(AP.x, AP.z)); idle(astro, t); face(astro, mood);
     if (armUp > 0) { const s = Math.sin(t * 9); arm(astro, 'Right', Lw(astro, -0.55, lerp(1.0, 1.95, armUp) + 0.05 * s * armUp, 0.15), dirW(astro, -1, -0.2, -0.3)); }
     SR.updateLimbs(astro); astro.root.updateMatrixWorld(true);
-    const sp = astro.bone('Spine2'); const bp = SR.wp(sp).add(dirW(astro, 0, 0, -1).multiplyScalar(0.2)); pack.position.copy(bp); pack.rotation.set(0, yaw, 0); };
+    const sp = astro.bone('Spine2'); const bp = SR.wp(sp).add(dirW(astro, 0, 0, -1).multiplyScalar(0.2)); pack.position.copy(bp); pack.rotation.set(0, yaw, 0); pack.visible = Math.cos(yaw) < 0.35; };   // the body does not fully hide the pack from the front: show it only from behind / side
   const TURN = 4.2, CLOSE = 6.9;
   const frame = (t) => { marsLook(); const sink = clamp(t / 10); sky.material.uniforms.sunDir.value.copy(SUNP.clone().add(V(0, -sink * 8, 0)).normalize());
     let dofD = 0, dofA = 0;

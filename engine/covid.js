@@ -3,6 +3,7 @@
 // the Huanan seafood market, an office (Dr. Zhang / the health commission / WHO in Geneva), Dr. Li's flat, a police room,
 // a memorial table, and a macro "virus" void for the cliff-hanger. Built on the 2026-12-01 defaults (detail.js, camera rules,
 // black stick limbs and outlines, brighter grade). Timing: films/covid/ep01/timing.json (tools/tts_free.py + fit.py --max 1.0).
+// Series rule (owner 2026-12-02): every episode ends with a "Like and subscribe, so you don't miss part N." line (last line of script.json) over the like/subscribe end card; the line before it is the next-episode cliff-hanger.
 import * as THREE from 'three';
 import { makeStickRig } from './stickrig.js';
 import { makePost } from './post.js';
@@ -24,7 +25,7 @@ const TM = await (await fetch(`./films/covid/ep${EP}/timing.json`)).json();
 const FL = TM.lines.map(l => ({ ...l, words: l.words.map((w, i, a) => ({ w: w.w, t: w.t, e: a[i + 1] ? a[i + 1].t : l.end })) }));
 const L = i => FL[i].start, E = i => FL[i].end;
 const NL = FL.length;
-const DUR = E(NL - 1) + 1.6;
+const DUR = E(NL - 1) + 1.2;
 
 // ---------- renderer, lights, post ----------
 const canvas = document.createElement('canvas'); canvas.width = WW; canvas.height = HH; document.body.appendChild(canvas);
@@ -398,6 +399,7 @@ function flashOV(t0, d = 0.12, col = '#fff') { return (g, t) => { const a = clam
 const W0 = (P) => V(P.x, P.y, P.z);
 const WD = (x, y, z) => V(WARD.x + x, y, WARD.z + z), OD = (x, y, z) => V(OFF.x + x, y, OFF.z + z), AD = (x, y, z) => V(APT.x + x, y, APT.z + z), PD = (x, y, z) => V(POL.x + x, y, POL.z + z), MD = (x, y, z) => V(MKT.x + x, y, MKT.z + z), ME = (x, y, z) => V(MEM.x + x, y, MEM.z + z);
 const SERIES = 'THE YEAR THE WORLD STOPPED';
+const NEXT_TITLE = 'THE VIRUS GETS A NAME';
 
 // city walkers: two lanes each way on the sidewalks
 const LANES = [[V(-40, 0, -5.6), V(40, 0, -5.6)], [V(40, 0, -6.4), V(-40, 0, -6.4)], [V(-40, 0, 5.6), V(40, 0, 5.6)], [V(40, 0, 6.3), V(-40, 0, 6.3)]];
@@ -489,9 +491,23 @@ function virusTick(t) { VIRS.forEach((m, i) => { const d = m.userData; m.rotatio
 shot(L(13), (t) => { const u = u01(t, L(13), L(14)); virusTick(t); lookM(V(VOID.x + 4, VOID.y + 2, VOID.z + 16), V(VOID.x + 2, VOID.y + 0.8, VOID.z + 10), V(VOID.x, VOID.y, VOID.z), V(VOID.x, VOID.y, VOID.z), u, 40, 38, t, 0.2); shadowR = 12;
   OV = cardOV('A BRAND NEW VIRUS', L(13) + 0.4, L(14) - 0.05, 0.16, 96, '#ff5a4a'); }, { look: 'virus' });
 // 14. But in a few weeks, it would have a name... : push in on the big particle, next-episode card, fade
-shot(L(14), (t) => { const u = u01(t, L(14), DUR); virusTick(t); lookM(V(VOID.x + 2, VOID.y + 0.8, VOID.z + 10), V(VOID.x + 0.6, VOID.y + 0.2, VOID.z + 5.4), V(VOID.x, VOID.y, VOID.z), V(VOID.x, VOID.y, VOID.z), u, 38, 36, t, 0.2); shadowR = 12;
-  U.uFade.value = clamp((t - (DUR - 0.6)) / 0.55);
-  OV = both(cardOV('NEXT EPISODE', L(14) + 0.3, DUR, 0.13, 60, '#ffffff'), cardOV('THE VIRUS GETS A NAME', L(14) + 0.5, DUR, 0.19, 92, '#ffd400')); }, { look: 'virus' });
+const CTA = NL - 1, NEXT = NL - 2;   // last line = like & subscribe call to action, the one before it = the cliff-hanger
+shot(L(NEXT), (t) => { const u = u01(t, L(NEXT), L(CTA)); virusTick(t); lookM(V(VOID.x + 2, VOID.y + 0.8, VOID.z + 10), V(VOID.x + 0.6, VOID.y + 0.2, VOID.z + 5.4), V(VOID.x, VOID.y, VOID.z), V(VOID.x, VOID.y, VOID.z), u, 38, 36, t, 0.2); shadowR = 12;
+  OV = both(cardOV('NEXT EPISODE', L(NEXT) + 0.3, L(CTA), 0.13, 60, '#ffffff'), cardOV(NEXT_TITLE, L(NEXT) + 0.5, L(CTA), 0.19, 92, '#ffd400')); }, { look: 'virus' });
+// end card: like + subscribe over the dimmed scene, then fade
+shot(L(CTA), (t) => { const u = u01(t, L(CTA), DUR); virusTick(t); lookM(V(VOID.x + 3, VOID.y + 1.0, VOID.z + 13), V(VOID.x + 3.5, VOID.y + 1.2, VOID.z + 15), V(VOID.x, VOID.y, VOID.z), V(VOID.x, VOID.y, VOID.z), u, 40, 40, t, 0.2); shadowR = 12; U.uFade.value = clamp((t - (DUR - 0.5)) / 0.45);
+  OV = (g, tt) => { const S = S2(), k = ease((tt - L(CTA)) / 0.35); g.save(); g.globalAlpha = 0.7 * k; g.fillStyle = '#05070f'; g.fillRect(0, 0, WW, HH); g.restore();
+    const pop = (d) => 0.6 + 0.4 * ease((tt - L(CTA) - d) / 0.3) + 0.06 * Math.sin(clamp((tt - L(CTA) - d - 0.3) / 0.4) * Math.PI);
+    // thumbs-up
+    g.save(); g.globalAlpha = clamp((tt - L(CTA)) / 0.25); g.translate(WW * 0.5, HH * 0.3); g.scale(pop(0) * S, pop(0) * S); g.fillStyle = '#ffffff'; g.strokeStyle = '#141216'; g.lineWidth = 14; g.lineJoin = 'round';
+    g.beginPath(); g.roundRect(-150, -20, 60, 170, 14); g.fill(); g.stroke();
+    g.beginPath(); g.moveTo(-70, -10); g.lineTo(-10, -100); g.quadraticCurveTo(10, -160, 40, -140); g.quadraticCurveTo(60, -120, 40, -40); g.lineTo(130, -40); g.quadraticCurveTo(170, -36, 160, 0); g.lineTo(140, 120); g.quadraticCurveTo(130, 150, 90, 150); g.lineTo(-70, 150); g.closePath(); g.fill(); g.stroke(); g.restore();
+    // subscribe button + bell
+    const a2 = clamp((tt - L(CTA) - 0.6) / 0.25); g.save(); g.globalAlpha = a2; g.translate(WW * 0.5, HH * 0.47); g.scale(pop(0.6) * S, pop(0.6) * S);
+    g.fillStyle = '#e8141c'; g.strokeStyle = '#141216'; g.lineWidth = 10; g.beginPath(); g.roundRect(-300, -75, 600, 150, 30); g.fill(); g.stroke(); g.fillStyle = '#ffffff'; g.font = '84px Anton'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('SUBSCRIBE', 0, 6);
+    g.translate(370, 0); g.rotate(Math.sin(tt * 14) * 0.25 * clamp(1 - (tt - L(CTA) - 1.2) / 1.2)); g.fillStyle = '#ffd400'; g.beginPath(); g.moveTo(-45, 35); g.quadraticCurveTo(-40, -55, 0, -58); g.quadraticCurveTo(40, -55, 45, 35); g.closePath(); g.fill(); g.stroke(); g.beginPath(); g.arc(0, 48, 14, 0, 7); g.fill(); g.stroke(); g.restore();
+    const a3 = clamp((tt - L(CTA) - 1.1) / 0.25); g.save(); g.globalAlpha = a3; g.font = `${78 * S}px Anton`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.lineJoin = 'round'; g.lineWidth = 14 * S; g.strokeStyle = 'rgba(0,0,0,0.85)';
+    g.strokeText('FOR PART 2', WW / 2, HH * 0.6); g.fillStyle = '#ffd400'; g.fillText('FOR PART 2', WW / 2, HH * 0.6); g.restore(); }; }, { look: 'virus' });
 
 // ---------- TEST shots (?cam=...) ----------
 if (Q.has('cam')) { SHOTS.length = 0; const k = Q.get('cam');

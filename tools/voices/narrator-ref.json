@@ -1,0 +1,16 @@
+{
+ "note": "Kokoro style blend matched to the owner reference voiceover (2026-12-02) with speaker-embedding search (wespeaker resnet34 + 3D-Speaker eres2net). Weights can be negative (extrapolated).",
+ "weights": {
+  "am_puck": 0.908,
+  "zm_yunyang": 1.2723,
+  "am_liam": 0.5649,
+  "bm_lewis": -0.01,
+  "jm_kumo": -0.0732,
+  "am_echo": -0.6477,
+  "em_santa": -0.5973,
+  "am_onyx": 0.0544,
+  "am_michael": 0.1377,
+  "hm_omega": -0.6092
+ },
+ "score": 0.6437103956493788
+}

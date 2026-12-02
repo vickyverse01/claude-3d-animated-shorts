@@ -96,7 +96,8 @@ Set DOF per shot with `post.bokeh.uniforms.focus/aperture`. Check stills at the 
 
 ## 5. Voice, captions, render
 ```bash
-cd <work>; python3 tools/tts_free.py         # DEFAULT narrator: free bold Adam voice (Kokoro, offline): voice_raw.mp3 + timing_raw.json
+cd <work>; python3 tools/tts_free.py         # DEFAULT narrator (owner 2026-12-02): the voice cloned from the owner's reference voiceover (tools/voices/narrator-ref.npy, Kokoro, offline)
+# VOICE=ref-clean (smoother blend) | PRESET=adam (old bold Adam) | PRESET=deep (am_onyx, dark EQ). Optional "say" per line = respelling for names.
 # or: node tools/tts.mjs                     # ElevenLabs instead (ELEVENLABS_API_KEY)
 python3 tools/fit.py --target 40 --max 1.0     # keep Adam at his calm natural pace (the chosen sound) + pause before the end line; if still over target, cut words
 CAP_Y=0.8 python3 tools/captions.py          # word-by-word captions → cap/overlay.mov (move them off screen UI)
@@ -112,7 +113,7 @@ bash tools/youtube.sh out/final.mp4 out/final-yt.mp4          # 1440x2560, CRF 1
 RES=1080 bash tools/youtube.sh …   |   RES=2160 bash tools/youtube.sh …
 ```
 Upload the `-yt.mp4`. YouTube streams 1440p and 4K uploads at a higher bitrate than 1080p, so the 1440 master looks clearly sharper on phones, even when the frames were rendered at 720p or 864p on a CPU-only machine.
-The voiceover default stays the free offline Piper "ryan-high" narrator when no ElevenLabs key is set.
+The default narrator is the free Kokoro Adam voice (`tools/tts_free.py`). Piper "ryan-high" is the fallback inside `tools/tts.mjs` when no ElevenLabs key is set.
 
 ## 6. QA checklist
 - [ ] Heads are the same size and the outline is visible at the farthest shot.

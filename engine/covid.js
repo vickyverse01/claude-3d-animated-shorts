@@ -68,6 +68,12 @@ const LOOKS = {
   police:    { exp: 1.32, sat: 0.95, warm: 0.0, teal: 0.14, con: 1.08, vig: 0.68, mul: [0.97, 1.0, 1.04], rim: '#e0eaff', hemi: ['#d0d8e0', '#5a5a60', 1.1], key: ['#e8eef8', 1.1], fog: ['#20242c', 30, 200], sky: [[0.1, 0.12, 0.2], [0.02, 0.03, 0.07]], sun: [0.3, 0.8, 0.5] },
   memorial:  { exp: 1.4, sat: 1.05, warm: 0.2, teal: 0.08, con: 1.08, vig: 0.62, mul: [1.04, 0.99, 0.96], rim: '#ffc890', hemi: ['#5a5060', '#1a1416', 0.45], key: ['#ffd0a0', 0.35], fog: ['#100c0c', 20, 120], sky: [[0.05, 0.04, 0.05], [0.01, 0.01, 0.02]], sun: [0.3, 0.8, 0.6] },
   geneva:    { exp: 1.35, sat: 1.12, warm: 0.06, teal: 0.08, con: 1.06, vig: 0.74, mul: [1.0, 1.0, 1.02], rim: '#f0f4ff', hemi: ['#dfe4ec', '#5a5a5c', 1.2], key: ['#f4f6fa', 1.3], fog: ['#20242c', 30, 200], sky: [[0.7, 0.78, 0.86], [0.5, 0.6, 0.76]], sun: [-0.6, 0.6, 0.4] },
+  lab:       { exp: 1.35, sat: 1.1, warm: 0.0, teal: 0.14, con: 1.06, vig: 0.74, mul: [0.98, 1.01, 1.04], rim: '#e8f4ff', hemi: ['#e8f0f6', '#7a8088', 1.3], key: ['#f0f6ff', 1.1], fog: ['#20242c', 30, 200], sky: [[0.1, 0.12, 0.2], [0.02, 0.03, 0.07]], sun: [0.4, 0.8, 0.5] },
+  station:   { exp: 1.3, sat: 1.0, warm: 0.06, teal: 0.12, con: 1.08, vig: 0.68, mul: [1.0, 1.0, 1.03], rim: '#f0e8d8', hemi: ['#d8d4cc', '#5a5650', 1.2], key: ['#f4eee4', 1.1], fog: ['#2a2a30', 40, 220], sky: [[0.1, 0.12, 0.2], [0.02, 0.03, 0.07]], sun: [0.3, 0.8, 0.5] },
+  kerala:    { exp: 1.3, sat: 1.18, warm: 0.14, teal: 0.04, con: 1.06, vig: 0.78, mul: [1.03, 1.0, 0.96], rim: '#fff0c8', hemi: ['#cfe0f0', '#5a6a3a', 1.4], key: ['#fff0d0', 2.2], fog: ['#c8d8e4', 60, 320], sky: [[0.78, 0.86, 0.92], [0.32, 0.56, 0.88]], sun: [-0.5, 0.75, 0.45] },
+  sky:       { exp: 1.25, sat: 1.12, warm: 0.04, teal: 0.04, con: 1.05, vig: 0.8, mul: [1.0, 1.0, 1.02], rim: '#ffffff', hemi: ['#d8e6f8', '#8a96a8', 1.5], key: ['#fff6e8', 2.0], fog: ['#c8dcf0', 200, 1400], sky: [[0.74, 0.84, 0.94], [0.26, 0.48, 0.86]], sun: [0.3, 0.8, 0.4] },
+  italy:     { exp: 1.3, sat: 1.15, warm: 0.14, teal: 0.04, con: 1.06, vig: 0.76, mul: [1.03, 1.0, 0.96], rim: '#fff0c8', hemi: ['#d0e0f0', '#7a6a50', 1.35], key: ['#fff0d4', 2.1], fog: ['#c8d4e0', 60, 300], sky: [[0.8, 0.86, 0.92], [0.34, 0.56, 0.86]], sun: [-0.45, 0.75, 0.5] },
+  dusk:      { exp: 1.4, sat: 1.15, warm: 0.2, teal: 0.08, con: 1.07, vig: 0.7, mul: [1.04, 0.99, 0.97], rim: '#ffb070', hemi: ['#8a90c0', '#5a4038', 1.1], key: ['#ffb070', 1.4], fog: ['#3a3048', 50, 260], sky: [[0.95, 0.6, 0.4], [0.3, 0.32, 0.6]], sun: [-0.7, 0.35, 0.6] },
   virus:     { exp: 1.45, sat: 1.2, warm: 0.04, teal: 0.2, con: 1.1, vig: 0.62, mul: [0.98, 1.0, 1.06], rim: '#8fd8ff', hemi: ['#6a8ac8', '#140e1c', 1.1], key: ['#ffd8c0', 2.0], fog: ['#060a1a', 6, 46], sky: [[0.03, 0.05, 0.12], [0.0, 0.01, 0.04]], sun: [0.5, 0.6, 0.6] },
 };
 let LOOK = LOOKS.citynight, KEYDIR = V(0, 1, 0);
@@ -281,6 +287,172 @@ const VIRS = [];
   for (let i = 0; i < 26; i++) { const m = proto.clone(); const s = i === 0 ? 1.4 : 0.35 + r() * 0.7; m.scale.setScalar(s); m.position.set(i === 0 ? 0 : (r() - 0.5) * 22, i === 0 ? 0 : (r() - 0.5) * 30, i === 0 ? 0 : -3 - r() * 24); m.userData = { s, ax: V(r() - 0.5, r() - 0.5, r() - 0.5).normalize(), sp: 0.2 + r() * 0.3, p0: m.position.clone(), ph: r() * 6 }; VG.add(m); VIRS.push(m); }
   const motes = D.dust(VG, 0, 0, -8, 26, 34, 26, 700, { col: '#9fd0ff', size: 0.06, opacity: 0.5 }); VG.motes = motes; }
 
+// ================= EPISODE 2 SETS =================
+// ---------- lab (LAB): benches, microscope, sequencer screen ----------
+const LAB = V(600, 0, 0);
+const LBR = D.room({ w: 9, d: 7, h: 3.2, wall: 'plaster', wallCol: '#dfe8ee', floor: 'tiles', floorCol: '#d0d6da', ceilCol: '#eef2f4', trim: '#e4eaee', lights: [[-2.5, -0.5], [2.5, -0.5], [0, 1.8]], lightKind: 'panel', lightPower: 6, windows: [{ x: 2.6, y: 1.8, w: 1.4, h: 1.0, view: 'citynight', blinds: 0.6 }] });
+LBR.g.position.copy(LAB);
+const genomeTex = canvasTex(1024, 640, (g, w, h, k = 0) => { g.fillStyle = '#0a1420'; g.fillRect(0, 0, w, h); g.fillStyle = '#1a6ab0'; g.fillRect(0, 0, w, 70); g.fillStyle = '#fff'; g.font = '36px InterB'; g.fillText('2019-nCoV  ·  GENOME SEQUENCE', 24, 48);
+  const C = { A: '#5ad87a', C: '#5aa8ff', G: '#ffd040', T: '#ff6a5a' }, r = rng(17); g.font = '26px InterB';
+  for (let row = 0; row < 15; row++) { let x = 24; const y = 110 + row * 34; for (let i = 0; i < 34; i++) { const ch = 'ACGT'[Math.floor(r() * 4)]; if (row * 34 + i < k * 520) { g.fillStyle = C[ch]; g.fillText(ch, x, y); } x += 28; } }
+  if (k > 0.75) { const a = clamp((k - 0.75) / 0.2); g.globalAlpha = a; g.fillStyle = '#ffd400'; g.fillRect(0, h - 70, w, 70); g.fillStyle = '#111'; g.font = '38px Anton'; g.fillText('SHARED WITH SCIENTISTS WORLDWIDE', 24, h - 20); g.globalAlpha = 1; } });
+const MICRO = {};
+{ const G = LBR.g; const b = D.batch({ r: 0.45 });
+  for (const z of [-0.6, 1.6]) { b.box(4.2, 0.9, 0.9, '#e8eaec', -0.2, 0.45, z); b.box(4.3, 0.05, 1.0, '#2a3a44', -0.2, 0.92, z); }
+  b.box(4.2, 0.9, 0.7, '#e8eaec', -0.2, 0.45, -3.1); b.box(4.3, 0.05, 0.76, '#2a3a44', -0.2, 0.92, -3.1); b.box(1.6, 1.2, 0.7, '#cfd6da', 3.6, 1.55, -3.1); b.box(1.6, 0.9, 0.75, '#e8eaec', 3.6, 0.45, -3.1);   // fume hood
+  // microscope on the front bench
+  b.box(0.3, 0.04, 0.34, '#22262c', -0.8, 0.96, -0.6); b.add(new THREE.CylinderGeometry(0.035, 0.035, 0.42, 10), '#22262c', -0.8, 1.17, -0.72); b.box(0.2, 0.05, 0.18, '#22262c', -0.8, 1.06, -0.57);
+  b.add(new THREE.CylinderGeometry(0.03, 0.025, 0.26, 10), '#e8e8ea', -0.8, 1.36, -0.6, 0.5, 0, 0); b.add(new THREE.CylinderGeometry(0.04, 0.04, 0.08, 10), '#22262c', -0.8, 1.2, -0.58);
+  // centrifuge, tube racks, bottles, petri dishes
+  b.add(new THREE.CylinderGeometry(0.18, 0.2, 0.22, 16), '#e4e4e8', 0.8, 1.06, -0.6); b.add(new THREE.CylinderGeometry(0.16, 0.16, 0.02, 16), '#3a8ad8', 0.8, 1.18, -0.6);
+  for (let i = 0; i < 8; i++) b.add(new THREE.CylinderGeometry(0.012, 0.012, 0.14, 6), ['#d84a4a', '#e8c040', '#5a9ad8', '#8ad87a'][i % 4], 1.4 + (i % 4) * 0.04, 1.02, 1.5 + Math.floor(i / 4) * 0.05);
+  for (let i = 0; i < 6; i++) b.add(new THREE.CylinderGeometry(0.05, 0.05, 0.12 + (i % 3) * 0.05, 10), ['#a8d8e8', '#e8d8a8', '#c8e8c8'][i % 3], -1.8 + i * 0.25, 1.0 + (i % 3) * 0.025, -3.1);
+  for (let i = 0; i < 4; i++) b.add(new THREE.CylinderGeometry(0.06, 0.06, 0.015, 16), '#f0e8d0', 0.2 + i * 0.16, 0.955, 1.7);
+  for (let y = 0; y < 3; y++) b.box(2.4, 0.03, 0.3, '#cfd6da', -2.6, 1.6 + y * 0.42, -3.35);
+  G.add(b.mesh());
+  const bot = D.batch({ r: 0.2 }); const r = rng(5); for (let y = 0; y < 3; y++) for (let i = 0; i < 10; i++) bot.add(new THREE.CylinderGeometry(0.04, 0.04, 0.16 + r() * 0.1, 8), ['#6ab0d8', '#d8a85a', '#e8e8e8', '#8ac87a', '#c86a5a'][Math.floor(r() * 5)], -3.7 + i * 0.22, 1.7 + y * 0.42, -3.35); G.add(bot.mesh());
+  // computer with the genome on the middle bench
+  box(0.7, 0.44, 0.04, std('#1a1a1e', 0.4), 1.2, 1.2, 1.25, G); cyl(0.02, 0.02, 0.24, std('#1a1a1e'), 1.2, 0.97, 1.22, G); MICRO.screen = screen(G, 0.66, 0.4, genomeTex, 1.2, 1.2, 1.273, 0, 1.0);
+  D.extinguisher(G, 4.47, 1.0, 2.0, -Math.PI / 2); D.clock(G, 0, 2.6, -3.47, 0); D.cabinet(G, -4.0, 2.6, Math.PI / 2);
+  const sign = canvasTex(512, 128, (g, w, h) => { g.fillStyle = '#c41c1c'; g.fillRect(0, 0, w, h); g.fillStyle = '#fff'; g.font = '52px InterB'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('BIOHAZARD LAB', w / 2, h / 2); }); screen(G, 1.0, 0.25, sign, -1.6, 2.7, -3.47, 0, 0.9); }
+
+// ---------- railway station (STA): departure board, gates ----------
+const STA = V(600, 0, 300);
+const STR = D.room({ w: 16, d: 10, h: 6, wall: 'plaster', wallCol: '#c8c4bc', floor: 'tiles', floorCol: '#b8b4ac', ceilCol: '#d8d4cc', lights: [[-5, 0], [0, 0], [5, 0], [-5, 3], [5, 3]], lightKind: 'panel', lightPower: 6 });
+STR.g.position.copy(STA);
+const boardTex = canvasTex(1536, 640, (g, w, h, kind = 'train', k = 1) => { g.fillStyle = '#0a0c10'; g.fillRect(0, 0, w, h); g.fillStyle = '#ffb020'; g.font = '56px Anton'; g.fillText(kind === 'train' ? 'DEPARTURES · WUHAN STATION' : kind === 'air' ? 'DEPARTURES · WUHAN TIANHE AIRPORT' : 'INTERNATIONAL DEPARTURES', 30, 70);
+  const rows = kind === 'train' ? [['08:05', 'BEIJING'], ['08:40', 'SHANGHAI'], ['09:12', 'GUANGZHOU'], ['09:30', 'CHONGQING'], ['10:05', 'CHANGSHA'], ['10:20', 'NANJING']] : kind === 'intl' ? [['07:50', 'ROME'], ['08:30', 'LONDON'], ['09:15', 'DUBAI'], ['10:00', 'NEW YORK'], ['10:45', 'DELHI'], ['11:20', 'MILAN']] : [['08:15', 'BANGKOK'], ['09:00', 'TOKYO'], ['09:40', 'SINGAPORE'], ['10:10', 'SEOUL'], ['11:25', 'PARIS'], ['12:00', 'SYDNEY']];
+  rows.forEach(([tm, d], i) => { const y = 160 + i * 78; g.fillStyle = '#ffd860'; g.font = '50px InterB'; g.fillText(tm, 30, y); g.fillText(d, 230, y); if (i < k * 6.5) { g.fillStyle = '#ff2a20'; g.fillText('CANCELLED', 1100, y); } else { g.fillStyle = '#5ad87a'; g.fillText('ON TIME', 1100, y); } }); });
+{ const G = STR.g; const bd = new THREE.Group(); bd.position.set(0, 3.6, -4.9); G.add(bd); box(7.4, 3.2, 0.2, std('#1a1a1e', 0.5), 0, 0, -0.1, bd); STR.board = screen(bd, 7.2, 3.0, boardTex, 0, 0, 0.01, 0, 1.15);
+  const b = D.batch({ r: 0.4, m: 0.5 }); for (let i = 0; i < 7; i++) { b.box(0.25, 1.0, 1.4, '#8a8e94', -4.5 + i * 1.5, 0.5, 0.5); b.box(0.04, 0.5, 0.5, '#c41c1c', -4.5 + i * 1.5 + 0.4, 0.8, 0.5); }
+  b.box(15.6, 0.06, 0.06, '#c8a020', 0, 0.9, 2.2); for (let i = -7; i <= 7; i += 1.5) b.box(0.08, 0.9, 0.08, '#2a2a2e', i, 0.45, 2.2); G.add(b.mesh());
+  for (const x of [-6, 6]) { cyl(0.35, 0.35, 6, D.surf('concrete', '#d8d4cc', 1, 3), x, 3, -2, G); } D.bench(G, -6, 3.5, 0); D.bench(G, 6, 3.5, 0); D.trashCan(G, -4.5, 3.6); D.clock(G, 5.6, 4.6, -4.95, 0);
+  const notice = canvasTex(600, 400, (g, w, h) => { g.fillStyle = '#f4f2ec'; g.fillRect(0, 0, w, h); g.fillStyle = '#c41c1c'; g.fillRect(0, 0, w, 90); g.fillStyle = '#fff'; g.font = '56px Anton'; g.textAlign = 'center'; g.fillText('NOTICE', w / 2, 66); g.fillStyle = '#222'; g.font = '40px InterB'; g.fillText('All departures from', w / 2, 180); g.fillText('Wuhan suspended', w / 2, 235); g.fillText('from 10:00, 23 January', w / 2, 290); });
+  STR.notice = screen(G, 1.2, 0.8, notice, -3.2, 1.7, -4.97, 0, 0.9); }
+
+// ---------- press room (PRS): WHO briefing, Geneva ----------
+const PRS = V(0, 0, 600);
+const PRR = D.room({ w: 12, d: 9, h: 4, wall: 'plaster', wallCol: '#d8dce4', floor: 'carpet', floorCol: '#3a4a6a', lights: [[-3, 0], [3, 0], [0, 2.5]], lightKind: 'panel', lightPower: 7 });
+PRR.g.position.copy(PRS);
+{ const G = PRR.g; const bdT = canvasTex(2048, 768, (g, w, h) => { g.fillStyle = '#2a78c8'; g.fillRect(0, 0, w, h); g.fillStyle = 'rgba(255,255,255,0.9)'; g.font = '64px Anton'; g.textAlign = 'center'; for (let r = 0; r < 6; r++) for (let c = 0; c < 4; c++) g.fillText('WORLD HEALTH ORGANIZATION', 260 + c * 520 - (r % 2) * 260, 100 + r * 130); });
+  const bk = new THREE.Mesh(new THREE.PlaneGeometry(9, 3.4), new THREE.MeshStandardMaterial({ map: bdT, roughness: 0.8 })); bk.position.set(0, 1.9, -4.45); G.add(bk);
+  const b = D.batch({ r: 0.6 }); b.box(0.9, 0.92, 0.55, '#e8ecf0', 0, 0.46, -2.6); b.box(0.98, 0.06, 0.62, '#1a5a9a', 0, 0.94, -2.6);
+  for (let i = 0; i < 5; i++) { b.add(new THREE.CylinderGeometry(0.008, 0.008, 0.3, 5), '#1a1a1a', -0.16 + i * 0.08, 1.08, -2.5, -0.5, 0, 0); b.add(new THREE.SphereGeometry(0.03, 8, 6), ['#c41c1c', '#2a2a2a', '#1a5a9a', '#2a2a2a', '#e8a020'][i], -0.16 + i * 0.08, 1.21, -2.43); }
+  for (let r = 0; r < 3; r++) for (let i = 0; i < 6; i++) { const x = -3.6 + i * 1.45, z = 0.6 + r * 1.3; b.box(0.5, 0.06, 0.5, '#1a1a22', x, 0.45, z); b.box(0.5, 0.55, 0.06, '#1a1a22', x, 0.75, z + 0.24); for (const sx of [-0.2, 0.2]) b.box(0.04, 0.45, 0.04, '#5a5a60', x + sx, 0.22, z); }
+  for (const x of [-4.8, 4.8]) { b.add(new THREE.CylinderGeometry(0.02, 0.02, 1.5, 6), '#2a2a2a', x, 0.75, -0.6); b.box(0.36, 0.22, 0.5, '#1a1a1e', x, 1.6, -0.6); b.add(new THREE.CylinderGeometry(0.08, 0.08, 0.15, 12), '#0a0a0a', x, 1.6, -0.9, Math.PI / 2, 0, 0); }
+  G.add(b.mesh()); D.plant(G, -4.2, -4.0, 1.2); D.plant(G, 4.2, -4.0, 1.2); }
+
+// ---------- Kerala (KER): palms, a tiled-roof house, a lane ----------
+const KER = V(-600, 0, 0);
+const KG = new THREE.Group(); KG.position.copy(KER); scene.add(KG);
+{ const gnd = new THREE.Mesh(new THREE.PlaneGeometry(300, 300), D.surf('grass', '#5a8a3a', 60, 60)); gnd.rotation.x = -Math.PI / 2; gnd.receiveShadow = true; KG.add(gnd);
+  const lane = new THREE.Mesh(new THREE.PlaneGeometry(3, 60), D.surf('concrete', '#b07a4a', 2, 30, { bump: 0.6 })); lane.rotation.x = -Math.PI / 2; lane.position.set(0, 0.01, 12); lane.receiveShadow = true; KG.add(lane);
+  // house: cream walls, red clay tile roof, veranda pillars
+  const H = new THREE.Group(); H.position.set(0, 0, -6); KG.add(H); const wall = D.surf('plaster', '#f0e2c0', 3, 1.5);
+  box(8, 3, 5, wall, 0, 1.5, 0, H); box(8.4, 0.4, 5.4, std('#7a3a2a'), 0, 0.2, 0, H);
+  const tile = canvasTex(256, 256, (g) => { g.fillStyle = '#b8482a'; g.fillRect(0, 0, 256, 256); for (let y = 0; y < 256; y += 32) { g.fillStyle = 'rgba(60,10,0,0.35)'; g.fillRect(0, y, 256, 5); for (let x = (y / 32 % 2) * 16; x < 256; x += 32) { g.fillStyle = 'rgba(255,200,160,0.12)'; g.fillRect(x, y + 6, 14, 24); } } }); tile.wrapS = tile.wrapT = THREE.RepeatWrapping; tile.repeat.set(6, 3);
+  const tm = new THREE.MeshStandardMaterial({ map: tile, roughness: 0.8 }); for (const sz of [-1, 1]) { const r = box(9.6, 0.14, 4.2, tm, 0, 3.75, sz * 1.75, H); r.rotation.x = sz * 0.55; }
+  box(9.6, 0.25, 0.3, std('#8a2a1a'), 0, 4.6, 0, H);
+  const ver = box(8.6, 0.12, 2.6, tm, 0, 3.0, 3.6, H); ver.rotation.x = 0.28; for (const x of [-3.8, -1.3, 1.3, 3.8]) cyl(0.12, 0.12, 2.9, std('#f4ecd8'), x, 1.45, 4.6, H); box(8.4, 0.3, 2.4, std('#8a4a2a', 0.6), 0, 0.15, 3.6, H);
+  box(1.1, 2.2, 0.08, D.surf('wood', '#6a3a1a', 1, 2), 0, 1.1, 2.52, H); for (const x of [-2.6, 2.6]) { box(1.2, 1.1, 0.06, std('#2a1a10', 0.5), x, 1.6, 2.52, H); for (let k = -2; k <= 2; k++) box(0.04, 1.1, 0.08, std('#6a3a1a'), x + k * 0.22, 1.6, 2.56, H); }
+  KER.door = V(KER.x, 0, KER.z - 6 + 3.3);
+  // coconut palms
+  const palm = (x, z, h, lean) => { const g = new THREE.Group(); g.position.set(x, 0, z); g.rotation.z = lean; KG.add(g); const b = D.batch({ r: 0.9 });
+    for (let i = 0; i < 10; i++) { const y = i * h / 10; b.add(new THREE.CylinderGeometry(0.15 - i * 0.006, 0.17 - i * 0.006, h / 10 + 0.02, 8), i % 2 ? '#7a6248' : '#8a7058', Math.sin(i / 10 * 1.2) * 0.3, y + h / 20, 0); }
+    const top = V(Math.sin(1.2) * 0.3, h, 0); for (let k = 0; k < 9; k++) { const a = k / 9 * 6.283; for (let s = 0; s < 6; s++) { const d = 0.45 + s * 0.45, droop = s * s * 0.07; b.add(new THREE.ConeGeometry(0.22 - s * 0.02, 0.6, 4), ['#3a7a2a', '#4a8a30', '#2f6a24'][(k + s) % 3], top.x + Math.cos(a) * d, top.y + 0.2 - droop, Math.sin(a) * d, 0, -a, Math.PI / 2 + 0.3 + s * 0.12); } }
+    for (let k = 0; k < 4; k++) b.add(new THREE.SphereGeometry(0.14, 8, 6), '#7a8a2a', top.x + Math.cos(k * 1.6) * 0.2, top.y - 0.15, Math.sin(k * 1.6) * 0.2); g.add(b.mesh()); };
+  const r = rng(61); for (let i = 0; i < 26; i++) { const a = r() * 6.283, R2 = 7 + r() * 30, x = Math.cos(a) * R2, z = Math.sin(a) * R2 - 4; if (Math.abs(x) < 2.6 && z > -1) continue; if (Math.abs(x) < 6 && Math.abs(z + 6) < 4.5) continue; if ((x > 2 && x < 16 && z > 2 && z < 18) || (Math.abs(x) < 6 && z > 10 && z < 26)) continue; palm(x, z, 7 + r() * 5, (r() - 0.5) * 0.25); }
+  for (let i = 0; i < 18; i++) { const x = (r() - 0.5) * 40, z = (r() - 0.5) * 30 + 2; if (Math.abs(x) < 3) continue; D.bush(KG, x, z, 0.7 + r() * 0.5, { greens: ['#3a7a2a', '#4f8a34', '#2f6a24'] }); }
+  D.grass(KG, -8, 6, 12, 14, 2500, { col: '#5a8a3a' }); D.grass(KG, 8, 6, 12, 14, 2500, { col: '#5a8a3a' }); }
+
+// ---------- plane in the sky (AIR) and the globe (GLB) ----------
+const AIR = V(0, 900, -400);
+const PLANE = new THREE.Group(); scene.add(PLANE);
+{ const b = D.batch({ r: 0.4, m: 0.3 }); b.add(new THREE.CylinderGeometry(1.2, 1.2, 22, 20), '#f2f4f6', 0, 0, 0, 0, 0, Math.PI / 2); b.add(new THREE.SphereGeometry(1.2, 20, 12), '#f2f4f6', 11, 0, 0, 0, 0, 0, 1.6, 1, 1); b.add(new THREE.ConeGeometry(1.2, 4, 20), '#f2f4f6', -13, 0.3, 0, 0, 0, Math.PI / 2);
+  b.box(6, 0.25, 26, '#e0e4e8', 1, -0.4, 0, 0, 0, 0); b.box(3, 0.2, 9, '#e0e4e8', -12, 0.4, 0); b.box(3.2, 5, 0.25, '#1a5a9a', -12.5, 2.8, 0, 0, 0.3); b.box(22, 0.35, 2.42, '#1a5a9a', 0, -0.2, 0);
+  for (const z of [-5, 5]) b.add(new THREE.CylinderGeometry(0.55, 0.55, 2.6, 14), '#c8ccd0', 2.2, -1.2, z, 0, 0, Math.PI / 2); for (let i = 0; i < 14; i++) for (const z of [-1.21, 1.21]) b.box(0.3, 0.3, 0.02, '#2a3a4a', 8 - i * 1.3, 0.35, z);
+  PLANE.add(b.mesh()); PLANE.visible = false; }
+const CLOUDS = new THREE.Group(); scene.add(CLOUDS);
+{ const b = D.batch({ r: 1.0 }); const r = rng(71); for (let i = 0; i < 40; i++) { const cx = (r() - 0.5) * 500, cy = AIR.y - 18 - r() * 30, cz = AIR.z - 60 - r() * 260; for (let k = 0; k < 6; k++) b.add(new THREE.SphereGeometry(6 + r() * 7, 12, 8), ['#ffffff', '#f2f4f8', '#e8ecf2'][k % 3], cx + (r() - 0.5) * 26, cy + r() * 5, cz + (r() - 0.5) * 14); }
+  for (let i = 0; i < 14; i++) { const cx = (r() - 0.5) * 300, cy = AIR.y - 30 - r() * 20, cz = AIR.z + 20 + r() * 60; for (let k = 0; k < 5; k++) b.add(new THREE.SphereGeometry(5 + r() * 5, 12, 8), '#ffffff', cx + (r() - 0.5) * 20, cy + r() * 4, cz + (r() - 0.5) * 10); }
+  CLOUDS.add(b.mesh()); }
+const GLB = V(0, 600, -400);
+const earthTex = canvasTex(2048, 1024, (g, w, h, k = 0) => { g.fillStyle = '#1e5a9a'; g.fillRect(0, 0, w, h); const land = '#5a9a4a';
+  const P = (pts) => { g.beginPath(); pts.forEach(([x, y], i) => i ? g.lineTo(x * w, y * h) : g.moveTo(x * w, y * h)); g.closePath(); g.fill(); };
+  g.fillStyle = land;
+  P([[0.06, 0.18], [0.16, 0.12], [0.27, 0.14], [0.33, 0.2], [0.29, 0.3], [0.25, 0.36], [0.22, 0.45], [0.18, 0.42], [0.13, 0.33], [0.08, 0.28]]);   // N America
+  P([[0.25, 0.5], [0.31, 0.52], [0.35, 0.6], [0.32, 0.72], [0.29, 0.82], [0.27, 0.74], [0.25, 0.62]]);   // S America
+  P([[0.46, 0.16], [0.55, 0.14], [0.56, 0.24], [0.52, 0.3], [0.47, 0.3], [0.45, 0.24]]);   // Europe
+  P([[0.45, 0.33], [0.55, 0.32], [0.6, 0.42], [0.58, 0.58], [0.54, 0.7], [0.5, 0.66], [0.47, 0.5], [0.44, 0.42]]);   // Africa
+  P([[0.55, 0.12], [0.75, 0.1], [0.88, 0.16], [0.86, 0.28], [0.8, 0.36], [0.74, 0.4], [0.7, 0.36], [0.66, 0.44], [0.63, 0.36], [0.58, 0.32], [0.56, 0.22]]);   // Asia
+  P([[0.66, 0.36], [0.7, 0.36], [0.68, 0.46]]);   // India
+  P([[0.8, 0.6], [0.88, 0.6], [0.9, 0.7], [0.83, 0.72], [0.79, 0.66]]);   // Australia
+  g.fillStyle = '#eef2f6'; g.fillRect(0, 0, w, h * 0.04); g.fillRect(0, h * 0.94, w, h * 0.06);
+  // red dots spreading out from Wuhan with k
+  const wu = [0.809, 0.33], r = rng(33); for (let i = 0; i < 260; i++) { const tx = r(), ty = r(), dly = r() * 0.9; const pts = [[0.2, 0.25], [0.22, 0.32], [0.5, 0.22], [0.52, 0.2], [0.78, 0.3], [0.82, 0.28], [0.68, 0.4], [0.3, 0.6], [0.52, 0.5], [0.85, 0.65], [0.15, 0.3], [0.48, 0.24], [0.74, 0.22]]; const p = pts[i % pts.length];
+    if (k > dly) { const s = clamp((k - dly) / 0.2); const x = (p[0] + (tx - 0.5) * 0.06) * w, y = (p[1] + (ty - 0.5) * 0.06) * h; g.fillStyle = `rgba(255,40,30,${0.85 * s})`; g.beginPath(); g.arc(x, y, 6 + s * 8, 0, 7); g.fill(); } }
+  g.fillStyle = '#ff2a20'; g.beginPath(); g.arc(wu[0] * w, wu[1] * h, 14, 0, 7); g.fill(); });
+const EARTH = new THREE.Mesh(new THREE.SphereGeometry(4, 64, 40), new THREE.MeshStandardMaterial({ map: earthTex, roughness: 0.7 })); EARTH.position.copy(GLB); scene.add(EARTH);
+{ const atm = new THREE.Mesh(new THREE.SphereGeometry(4.25, 48, 32), new THREE.MeshBasicMaterial({ color: '#6ab8ff', transparent: true, opacity: 0.14, side: THREE.BackSide })); atm.position.copy(GLB); scene.add(atm); }
+
+// ================= EPISODE 3 SETS =================
+// ---------- an Italian street (ITA): stucco houses, green shutters, balconies ----------
+const ITA = V(-1000, 0, 0), ITB = [];   // ITB = balcony floor points (world), back row, facing +z
+const rainbowTex = canvasTex(1024, 640, (g, w, h) => { g.fillStyle = '#fbf8ef'; g.fillRect(0, 0, w, h); const cs = ['#e8302a', '#f08a20', '#f4d020', '#4ab840', '#2a8ae0', '#5a3ab8', '#9a3ab0'];
+  cs.forEach((c, i) => { g.strokeStyle = c; g.lineWidth = 34; g.lineCap = 'round'; g.beginPath(); g.arc(w / 2, h * 0.78, 400 - i * 34, Math.PI * 1.04, Math.PI * 1.96); g.stroke(); });
+  g.fillStyle = '#1a2a6a'; g.font = '92px InterB'; g.textAlign = 'center'; g.fillText('ANDRÀ', w / 2, h * 0.62); g.fillText('TUTTO BENE', w / 2, h * 0.84);
+  for (const [x, y] of [[90, 560], [930, 560]]) { g.fillStyle = '#f4c020'; g.beginPath(); g.arc(x, y, 44, 0, 7); g.fill(); } });
+{ const G = new THREE.Group(); G.position.copy(ITA); scene.add(G); ITA.g = G;
+  const gnd = new THREE.Mesh(new THREE.PlaneGeometry(240, 60), D.surf('concrete', '#a89a84', 60, 15, { bump: 0.8 })); gnd.rotation.x = -Math.PI / 2; gnd.receiveShadow = true; G.add(gnd);
+  const COLS = ['#e0b070', '#d88a5a', '#e8c890', '#c8705a', '#e4a878', '#d8b8a0', '#e8d0a0'], r = rng(77);
+  const fac = (col, shopCol) => canvasTex(512, 952, (g, W, H) => { g.fillStyle = col; g.fillRect(0, 0, W, H); const m = W / 7;
+    for (let i = 0; i < 260; i++) { g.fillStyle = `rgba(${i % 2 ? '255,240,210' : '120,70,40'},0.05)`; g.beginPath(); g.arc(Math.random() * W, Math.random() * H, 10 + Math.random() * 40, 0, 7); g.fill(); }
+    const fy = (f) => H - (3.4 + f * 3.1) * m;   // canvas y of the floor line of floor f (0 = first upper floor)
+    g.fillStyle = 'rgba(255,248,230,0.8)'; for (let f = 0; f < 3; f++) g.fillRect(0, fy(f) - 6, W, 10); g.fillRect(0, 0, W, 14);
+    for (let f = 0; f < 3; f++) for (const cx of [1.2, 3.5, 5.8]) { const door = cx === 3.5 && f < 2, x = cx * m, top = fy(f) - (door ? 2.4 : 2.1) * m, bot = fy(f) - (door ? 0.02 : 0.55) * m, ww = 0.95 * m;
+      g.fillStyle = '#f4ecd8'; g.fillRect(x - ww / 2 - 7, top - 10, ww + 14, bot - top + 14); g.fillStyle = '#2a2420'; g.fillRect(x - ww / 2, top, ww, bot - top);
+      g.fillStyle = 'rgba(255,230,180,0.25)'; g.fillRect(x - ww / 2 + 6, top + 6, ww - 12, (bot - top) * 0.45);
+      for (const sd of [-1, 1]) { g.fillStyle = '#3a6a3a'; g.fillRect(x + sd * (ww / 2 + 6) - (sd < 0 ? ww * 0.5 : 0), top, ww * 0.5, bot - top); g.fillStyle = 'rgba(0,0,0,0.25)'; for (let k = top + 8; k < bot; k += 10) g.fillRect(x + sd * (ww / 2 + 6) - (sd < 0 ? ww * 0.5 : 0) + 4, k, ww * 0.5 - 8, 3); } }
+    const sy = H - 3.4 * m; g.fillStyle = 'rgba(80,50,30,0.25)'; g.fillRect(0, sy, W, 3.4 * m);
+    for (const cx of [1.6, 5.4]) { const x = cx * m, ww = 1.8 * m; g.fillStyle = shopCol; g.beginPath(); g.moveTo(x - ww / 2, H); g.lineTo(x - ww / 2, sy + 0.9 * m); g.arc(x, sy + 0.9 * m, ww / 2, Math.PI, 0); g.lineTo(x + ww / 2, H); g.fill();
+      g.fillStyle = 'rgba(0,0,0,0.25)'; for (let k = sy + 1.0 * m; k < H; k += 9) g.fillRect(x - ww / 2 + 4, k, ww - 8, 3); }
+    g.fillStyle = '#5a3a24'; g.fillRect(3.1 * m, H - 2.2 * m, 0.8 * m, 2.2 * m); });
+  const facs = COLS.map((c, i) => fac(c, ['#8a8a86', '#7a7470', '#6a6a70'][i % 3]));
+  const bal = D.batch({ r: 0.5, m: 0.4 }), rail = D.batch({ r: 0.4, m: 0.6 }); let k = 0;
+  for (const side of [-1, 1]) for (let x = -32; x <= 32; x += 7.2, k++) { const h = 12.9, d = 8, cz = side * (3.5 + d / 2), side2 = D.surf('plaster', COLS[k % 7], 2, 4);
+    const b = new THREE.Mesh(new THREE.BoxGeometry(7, h, d), [side2, side2, std('#8a4a2a'), std('#3a3a3e'), new THREE.MeshStandardMaterial({ map: facs[k % 7], roughness: 0.95 }), side2]); b.position.set(x, h / 2, cz); b.rotation.y = side < 0 ? 0 : Math.PI; b.castShadow = b.receiveShadow = true; G.add(b);
+    const roof = new THREE.Mesh(new THREE.BoxGeometry(7.4, 0.3, d + 0.6), std('#a84a2a')); roof.position.set(x, h + 0.15, cz); G.add(roof);
+    const fz = side * 3.5;   // facade plane
+    for (let f = 0; f < 2; f++) { const y = 3.4 + f * 3.1, oz = fz - side * 0.45; bal.box(1.9, 0.14, 0.9, '#e8e0cc', x, y, oz);
+      rail.box(1.9, 0.05, 0.05, '#2a3a30', x, y + 1.0, fz - side * 0.88); for (const sx of [-0.93, 0.93]) { rail.box(0.05, 0.05, 0.9, '#2a3a30', x + sx, y + 1.0, oz); rail.box(0.04, 1.0, 0.04, '#2a3a30', x + sx, y + 0.5, fz - side * 0.88); for (let j = 1; j < 4; j++) rail.box(0.02, 0.94, 0.02, '#2a3a30', x + sx, y + 0.53, fz - side * (0.88 - j * 0.22)); }
+      for (let i = 1; i < 10; i++) rail.box(0.02, 0.94, 0.02, '#2a3a30', x - 0.93 + i * 0.186, y + 0.53, fz - side * 0.88);
+      if (side < 0) ITB.push(V(ITA.x + x, y + 0.07, ITA.z + fz + 0.42)); } }
+  G.add(bal.mesh()); G.add(rail.mesh());
+  for (let i = 0; i < 6; i++) { const x = -20 + i * 8; for (const s of [-1, 1]) { const pl = D.batch({ r: 0.8 }); pl.add(new THREE.CylinderGeometry(0.22, 0.17, 0.32, 10), '#b8602a', x + 0.6 * s, 0.16, s * 3.15); G.add(pl.mesh()); D.bush(G, x + 0.6 * s, s * 3.15, 0.35, { greens: ['#3a6a2a', '#4a7a30'] }); } }
+  // the rainbow banner on one balcony
+  const RB = new THREE.Mesh(new THREE.PlaneGeometry(1.7, 1.06), new THREE.MeshStandardMaterial({ map: rainbowTex, roughness: 0.9, side: THREE.DoubleSide })); const bp = ITB[9]; RB.position.set(bp.x - ITA.x, bp.y - 0.62, bp.z - ITA.z + 0.5); G.add(RB); ITA.banner = RB;
+  D.skyline(G, 0, 0, 160, { n: 40 }); }
+// ---------- a border checkpoint (BOR) ----------
+const BOR = V(-1000, 0, 300);
+{ const G = new THREE.Group(); G.position.copy(BOR); scene.add(G); BOR.g = G;
+  const gnd = new THREE.Mesh(new THREE.PlaneGeometry(300, 300), D.surf('grass', '#7a8a4a', 60, 60)); gnd.rotation.x = -Math.PI / 2; gnd.receiveShadow = true; G.add(gnd);
+  const road = new THREE.Mesh(new THREE.PlaneGeometry(7, 300), D.surf('asphalt', '#3a3b3e', 2, 60)); road.rotation.x = -Math.PI / 2; road.position.y = 0.01; road.receiveShadow = true; G.add(road);
+  const b = D.batch({ r: 0.6 }); b.box(2.4, 2.6, 2.4, '#e8e4dc', 5.2, 1.3, -0.5); b.box(2.8, 0.2, 2.8, '#c41c1c', 5.2, 2.7, -0.5); b.box(2.42, 0.9, 1.6, '#4a6a8a', 5.2, 1.6, -0.5); b.box(0.6, 1.1, 0.6, '#d8d4cc', 3.9, 0.55, 0);
+  for (let i = 0; i < 6; i++) b.box(0.6, 0.8, 0.6, i % 2 ? '#e8e8e8' : '#c41c1c', -4.4, 0.4, -6 + i * 0.7 - 4);
+  for (const x of [-2.7, 2.7]) b.add(new THREE.CylinderGeometry(0.08, 0.08, 4.0, 8), '#5a5a60', x, 2.0, -3.05);
+  G.add(b.mesh());
+  const sgT = canvasTex(1024, 256, (g, w, h) => { g.fillStyle = '#c41c1c'; g.fillRect(0, 0, w, h); g.strokeStyle = '#fff'; g.lineWidth = 12; g.strokeRect(12, 12, w - 24, h - 24); g.fillStyle = '#fff'; g.font = '130px Anton'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('BORDER CLOSED', w / 2, h / 2 + 6); });
+  screen(G, 5.2, 1.3, sgT, 0, 3.3, -3, 0, 1.0);
+  const arm = new THREE.Group(); arm.position.set(3.9, 1.0, 0); G.add(arm); const ab = D.batch({ r: 0.5 }); for (let i = 0; i < 8; i++) ab.box(0.9, 0.16, 0.12, i % 2 ? '#ffffff' : '#c41c1c', -0.45 - i * 0.9, 0, 0); arm.add(ab.mesh()); BOR.arm = arm;
+  D.car(G, -1.7, 15, Math.PI / 2, { col: '#2a4a7a' }); D.car(G, -1.7, 21, Math.PI / 2, { col: '#e8d8a8' }); D.car(G, 1.7, 26, -Math.PI / 2, { col: '#a8302a' });
+  const r = rng(13); for (let i = 0; i < 30; i++) { const x = (r() < 0.5 ? -1 : 1) * (8 + r() * 40), z = (r() - 0.5) * 120; D.tree(G, x, z, 3.5 + r() * 2, { greens: ['#3a5a30', '#4a6a38', '#2f4a28'] }); } }
+// ward extras for the overflow: two trolleys in the aisle, and a stool at the lab counter
+const GURNEYS = [];
+for (const [x, z] of [[-1.55, 0.6], [1.65, 0.9]]) { const B = new THREE.Group(); B.position.set(WARD.x + x, 0, WARD.z + z); scene.add(B);
+  const b = D.batch({ r: 0.4, m: 0.5 }); b.box(0.7, 0.06, 1.9, '#c8ccd0', 0, 0.5, 0); for (const [px, pz] of [[-0.3, -0.85], [0.3, -0.85], [-0.3, 0.85], [0.3, 0.85]]) { b.box(0.04, 0.48, 0.04, '#b8bcc0', px, 0.25, pz); b.add(new THREE.SphereGeometry(0.05, 8, 6), '#2a2a2a', px, 0.05, pz); } B.add(b.mesh());
+  box(0.66, 0.1, 1.86, D.surf('fabric', '#f4f4f2', 2, 3), 0, 0.58, 0, B); box(0.68, 0.06, 1.0, D.surf('fabric', '#88b4d4', 2, 2), 0, 0.66, 0.4, B); B.visible = false; GURNEYS.push(B); }
+const STOOL = new THREE.Group(); { const b = D.batch({ r: 0.5, m: 0.5 }); b.add(new THREE.CylinderGeometry(0.2, 0.2, 0.06, 16), '#3a4a5a', 0, 0.52, 0); for (let i = 0; i < 4; i++) { const a = i * Math.PI / 2 + 0.78; b.box(0.03, 0.5, 0.03, '#8a8e92', Math.cos(a) * 0.14, 0.25, Math.sin(a) * 0.14); } STOOL.add(b.mesh()); scene.add(STOOL); STOOL.visible = false; }
+
 // ---------- faces ----------
 const IK = '#17141a', WH = '#fbf7ef', PU = '#17141a', EX = 82;
 const ringEyes = (g, pr = 22) => { for (const sd of [-1, 1]) { g.fillStyle = WH; g.strokeStyle = IK; g.lineWidth = 20; g.beginPath(); g.ellipse(sd * EX, -6, 68, 82, 0, 0, 7); g.fill(); g.stroke(); g.fillStyle = PU; g.beginPath(); g.arc(sd * EX, 0, pr, 0, 7); g.fill(); } };
@@ -326,7 +498,7 @@ const whoW = B({ jacket: '#7a4a5a', jacket2: '#6a3e4c', bodyW: 0.86, details: ['
 const famA = B({ jacket: '#5a6a3a', jacket2: '#4a5a30', details: ['collar'], collarCol: '#d8d0c0' }), famB = B({ jacket: '#8a3a4a', jacket2: '#74303e', bodyW: 0.86, details: ['collar'], collarCol: '#e8e0d0' });
 const WALK = [['#8a2a2a', 'short', '#1a1614'], ['#2a3a5a', 'long', '#1e1814'], ['#6a6a3a', 'side', '#2a2018'], ['#6a4a6a', 'bun', '#141010'], ['#2a4a4a', 'short', '#3a2a20'], ['#9a7a4a', 'pony', '#1a1412'], ['#3a3a40', 'short', '#8a8580'], ['#b84a2a', 'long', '#2a1a14']].map(([c, h, hc], i) => { const w = B({ jacket: c, jacket2: c, details: i % 2 ? ['collar', 'buttons'] : ['collar'], collarCol: '#e8e4dc', btn: '#2a2a2a', bodyW: ['bun', 'long', 'pony'].includes(h) ? 0.86 : 0.82 }); w.hairSpec = [h, hc]; return w; });
 const vendor = B({ jacket: '#3a6a8a', jacket2: '#2e5a78', details: ['collar'], collarCol: '#e8e4dc' });
-const ALL = [doc, nurse, ...pats, zhang, li, cop, offi, whoW, famA, famB, ...WALK, vendor];
+let ALL = [doc, nurse, ...pats, zhang, li, cop, offi, whoW, famA, famB, ...WALK, vendor];
 ALL.forEach((c, i) => { c.root.scale.setScalar(0.8); c.phase = i * 0.37; c.root.rotation.order = 'YXZ'; });
 D.dressChar(doc, { hair: { style: 'short', col: '#1e1a18' }, pocket: 'pen', lapels: '#dfe2e2' }); D.dressChar(nurse, { hair: { style: 'bun', col: '#1e1a18' }, watch: true });
 pats.forEach(p => D.dressChar(p, { hair: { style: p.hairSpec[0], col: p.hairSpec[1] } }));
@@ -340,13 +512,26 @@ const inkMat = new THREE.MeshBasicMaterial({ color: '#141216', side: THREE.BackS
 function addInk(mesh, k = 1.04) { const h = new THREE.Mesh(mesh.geometry, inkMat); h.scale.setScalar(k); mesh.add(h); mesh.castShadow = true; return mesh; }
 function mask(c, colr = '#9fd0e4') { const r = 0.3; const m = new THREE.Mesh(new THREE.SphereGeometry(r * 1.045, 32, 12, Math.PI / 2 - 1.05 + Math.PI, 2.1, Math.PI * 0.53, Math.PI * 0.3), SR.toon(colr, { rim: 0.4, side: THREE.DoubleSide })); m.rotation.y = Math.PI; c.head.add(m);
   for (const sd of [-1, 1]) { const s = new THREE.Mesh(new THREE.TorusGeometry(r * 0.99, 0.008, 4, 24, 1.2), SR.toon('#e8f0f4', { rim: 0 })); s.rotation.set(Math.PI / 2, 0, sd > 0 ? -0.6 : Math.PI - 0.6); s.position.y = -r * 0.1; c.head.add(s); }
-  c.mask = m; return m; }
+  c.mask = m; c.maskParts = [m, ...c.head.children.slice(-2)]; return m; }
+const maskVis = (c, on) => c.maskParts && c.maskParts.forEach(m => (m.visible = on));
 function cap(c, colr) { const r = 0.3, m = SR.toon(colr, { rim: 0.5 }), G = new THREE.Group(); c.head.add(G); const top = new THREE.Mesh(new THREE.CylinderGeometry(r * 1.05, r * 0.9, r * 0.42, 28), m); top.position.y = r * 0.95; top.scale.z = 1.05; addInk(top);
   const band = new THREE.Mesh(new THREE.CylinderGeometry(r * 0.91, r * 0.91, r * 0.2, 28), SR.toon('#0e0e12', { rim: 0.2 })); band.position.y = r * 0.72; G.add(top, band);
   const brim = new THREE.Mesh(new THREE.CylinderGeometry(r * 0.6, r * 0.6, 0.02, 24, 1, false, -Math.PI / 2, Math.PI), SR.toon('#0e0e12', { rim: 0.3 })); brim.position.set(0, r * 0.64, r * 0.62); brim.rotation.x = 0.2; G.add(brim);
   const bd = new THREE.Mesh(new THREE.CircleGeometry(0.05, 6), SR.toon('#d8b860', { rim: 0 })); bd.position.set(0, r * 0.98, r * 1.03); G.add(bd); return G; }
 mask(doc); mask(nurse, '#a8dcc8');
 for (const c of [zhang, li]) c.head.traverse(m => { if (m.isMesh && (m.geometry.type === 'TorusGeometry' || m.geometry.type === 'CylinderGeometry') && m.parent === c.head && !m.userData.keep) { m.scale.multiplyScalar(0.72); m.position.multiplyScalar(0.97); m.position.y -= 0.01; } }); cap(cop, '#1e2a44');
+
+// ---------- episode 2 cast ----------
+const sciA = B({ ...COAT }), sciB = B({ ...COAT, bodyW: 0.86 }), guard = B({ jacket: '#2a3a2a', jacket2: '#223022', details: ['collar', 'buttons', 'belt'], collarCol: '#2a3a2a', btn: '#d8b860', beltCol: '#0e0e10' });
+const spk = B({ jacket: '#22242a', jacket2: '#1a1c22', details: ['collar', 'tie', 'buttons'], collarCol: '#f2efe6', tieCol: '#1a4a8a', btn: '#2a2a2a', glasses: true }), student = B({ jacket: '#d86a8a', jacket2: '#c45a78', bodyW: 0.86, details: ['collar'], collarCol: '#f4e8e0' });
+const EP2 = [sciA, sciB, guard, spk, student]; EP2.forEach((c, i) => { c.root.scale.setScalar(0.8); c.phase = 3 + i * 0.41; c.root.rotation.order = 'YXZ'; ALL.push(c); });
+D.dressChar(sciA, { hair: { style: 'short', col: '#1a1614' }, pocket: 'pen', lapels: '#dfe2e2' }); D.dressChar(sciB, { hair: { style: 'bun', col: '#1a1412' }, pocket: 'pen', lapels: '#dfe2e2' });
+D.dressChar(guard, { hair: { style: 'short', col: '#141214' } }); D.dressChar(spk, { hair: { style: 'bald', col: '#3a3432' }, lapels: true, pocket: true }); D.dressChar(student, { hair: { style: 'pony', col: '#141010' }, watch: true });
+mask(sciA); mask(sciB); mask(guard, '#e8eef2'); cap(guard, '#2a3a2a'); mask(student, '#e8eef2');
+WALK.forEach(w => { mask(w, ['#e8eef2', '#9fd0e4', '#2a2a30'][w.phase * 10 % 3 | 0]); maskVis(w, false); });
+const kid = B({ jacket: '#f0c030', jacket2: '#e0b020', details: ['collar'], collarCol: '#ffffff', bodyW: 0.86 }); kid.root.scale.setScalar(0.52); kid.phase = 5.1; kid.root.rotation.order = 'YXZ'; ALL.push(kid); D.dressChar(kid, { hair: { style: 'bun', col: '#4a2a18' } });
+const BACKPACK = new THREE.Group(); { const m = SR.toon('#3a4a7a', { rim: 0.4 }); const b = new THREE.Mesh(new THREE.BoxGeometry(0.28, 0.34, 0.14), m); addInk(b, 1.05); BACKPACK.add(b); student.torso.add(BACKPACK); BACKPACK.position.set(0, 0.3, -0.24); }
+const SUITCASE = new THREE.Group(); { const b = new THREE.Mesh(new THREE.BoxGeometry(0.32, 0.44, 0.18), SR.toon('#c8a030', { rim: 0.3 })); b.position.y = -0.3; addInk(b, 1.04); SUITCASE.add(b); const h = new THREE.Mesh(new THREE.CylinderGeometry(0.01, 0.01, 0.5, 6), std('#2a2a2a')); h.position.y = 0.05; SUITCASE.add(h); scene.add(SUITCASE); }
 
 // ---------- pose helpers ----------
 const ROTF = c => V(0, 0, 1).applyQuaternion(c.root.quaternion).normalize(), ROTL = c => V(1, 0, 0).applyQuaternion(c.root.quaternion).normalize();
@@ -388,24 +573,28 @@ const hand = (t, a = 1) => V(Math.sin(t * 0.9) * 0.03 * a + Math.sin(t * 1.7 + 1
 const lookM = (p0, p1, tg0, tg1, u, fov0 = 40, fov1 = fov0, t = 0, a = 1) => look(vl(p0, p1, ease(u)).add(hand(t, a)), vl(tg0, tg1, ease(u)), lerp(fov0, fov1, ease(u)));
 const SHOTS = []; const shot = (t0, fn, o = {}) => SHOTS.push({ t0, fn, look: 'citynight', ...o });
 let OV = null;
-const PROPS = [PHONE, ...SHOPBAGS];
-function resetScene() { ALL.forEach(c => { c.root.visible = false; c.root.rotation.set(0, 0, 0); SR.rest(c); }); PROPS.forEach(p => (p.visible = false)); shadowR = 14; OV = null; U.uFade.value = 0; U.uLift.value.set(0, 0, 0); camera.up.set(0, 1, 0); }
+const SUITS = [SUITCASE, ...['#2a4a7a', '#a8302a', '#3a3a40'].map(c => { const s = SUITCASE.clone(); s.children[0].material = SR.toon(c, { rim: 0.3 }); scene.add(s); return s; })];
+const PROPS = [PHONE, ...SHOPBAGS, PLANE, ...SUITS, ...GURNEYS, STOOL];
+function resetScene() { ALL.forEach(c => { c.root.visible = false; c.root.rotation.set(0, 0, 0); SR.rest(c); }); PROPS.forEach(p => (p.visible = false)); WALK.forEach(w => maskVis(w, false)); shadowR = 14; OV = null; U.uFade.value = 0; U.uLift.value.set(0, 0, 0); camera.up.set(0, 1, 0); }
 // 2D overlays
 const S2 = () => WW / 1080;
-function cardOV(text, t0, t1, y = 0.13, size = 100, col = '#f4e6c4', font = 'Anton') { return (g, t) => { if (t < t0 || t > t1) return; const S = S2(), a = clamp((t - t0) / 0.25) * clamp((t1 - t) / 0.25), pop = 1 + 0.12 * (1 - ease((t - t0) / 0.25)); g.save(); g.globalAlpha = a; g.translate(WW / 2, HH * y); g.scale(pop, pop); g.font = `${size * S}px ${font}`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.lineJoin = 'round';
+function cardOV(text, t0, t1, y = 0.13, size = 100, col = '#f4e6c4', font = 'Anton') { return (g, t) => { if (t < t0 || t > t1) return; const S = S2(), a = clamp((t - t0) / 0.25) * clamp((t1 - t) / 0.25), pop = 1 + 0.12 * (1 - ease((t - t0) / 0.25)); g.save(); g.globalAlpha = a; g.translate(WW / 2, HH * y); g.font = `${size * S}px ${font}`; const fit = Math.min(1, WW * 0.92 / g.measureText(text).width); g.scale(pop * fit, pop * fit); g.textAlign = 'center'; g.textBaseline = 'middle'; g.lineJoin = 'round';
   g.lineWidth = 14 * S; g.strokeStyle = 'rgba(0,0,0,0.85)'; g.strokeText(text, 0, 0); g.fillStyle = col; g.fillText(text, 0, 0); g.restore(); }; }
 const both = (...fs) => (g, t) => fs.forEach(f => f && f(g, t));
 function flashOV(t0, d = 0.12, col = '#fff') { return (g, t) => { const a = clamp(1 - Math.abs(t - t0) / d); if (a <= 0) return; g.save(); g.globalAlpha = a * 0.8; g.fillStyle = col; g.fillRect(0, 0, WW, HH); g.restore(); }; }
 const W0 = (P) => V(P.x, P.y, P.z);
 const WD = (x, y, z) => V(WARD.x + x, y, WARD.z + z), OD = (x, y, z) => V(OFF.x + x, y, OFF.z + z), AD = (x, y, z) => V(APT.x + x, y, APT.z + z), PD = (x, y, z) => V(POL.x + x, y, POL.z + z), MD = (x, y, z) => V(MKT.x + x, y, MKT.z + z), ME = (x, y, z) => V(MEM.x + x, y, MEM.z + z);
 const SERIES = 'THE YEAR THE WORLD STOPPED';
-const NEXT_TITLE = 'THE VIRUS GETS A NAME';
+const NEXT_TITLE = ['', 'THE VIRUS GETS A NAME', 'THE WORLD DECLARES A PANDEMIC', 'JANATA CURFEW', '21 DAYS THAT BECAME 68', 'THE LONG WALK HOME', 'LIFE INSIDE THE LOCKDOWN', 'HEROES IN PPE KITS', 'UNLOCK AND THE RACE FOR A VACCINE', 'THE FIRST SHOT', 'THE SECOND WAVE', 'THE END OF THE EMERGENCY', ''][+EP];
 
 // city walkers: two lanes each way on the sidewalks
 const LANES = [[V(-40, 0, -5.6), V(40, 0, -5.6)], [V(40, 0, -6.4), V(-40, 0, -6.4)], [V(-40, 0, 5.6), V(40, 0, 5.6)], [V(40, 0, 6.3), V(-40, 0, 6.3)]];
 function walkers(t, n = 8, o = {}) { WALK.slice(0, n).forEach((w, i) => { const ln = LANES[i % 4], s = 34 + (i * 5.3) % 14 - (i % 4 === 1 || i % 4 === 3 ? 2 : 0) + (o.off || 0) + t * 1.15; walkAlong(w, ln, s + (i > 3 ? -9 : 0)); face(w, i % 3 ? 'calm' : 'smile');
   if (i % 2 === 0) { const b = SHOPBAGS[i % 8]; w.root.updateMatrixWorld(true); onBone(b, w, 'RightHand', V(0, -0.04, 0)); b.quaternion.identity(); } }); }
 
+function virusTick(t) { VIRS.forEach((m, i) => { const d = m.userData; m.rotation.set(0, 0, 0); m.rotateOnAxis(d.ax, t * d.sp + d.ph); if (i) m.position.copy(d.p0).add(V(Math.sin(t * 0.3 + d.ph) * 0.4, Math.sin(t * 0.25 + d.ph * 2) * 0.5, 0)); }); }
+const CTA = NL - 1, NEXT = NL - 2;   // last line = like & subscribe call to action, the one before it = the cliff-hanger
+if (EP === '01') {
 // 0. December, 2019. Wuhan, China. : crane down over the lantern street at night, title cards
 shot(0, (t) => { const u = u01(t, 0, L(1)); walkers(t); lookM(V(-46, 15, 1.5), V(-38, 5.2, 1.0), V(10, 5, -1), V(10, 3.2, -1), u, 44, 42, t, 0.5); shadowR = 30;
   OV = both(cardOV(SERIES, 0.1, L(1) - 0.05, 0.1, 64, '#ffffff'), cardOV('EPISODE 1', 0.1, L(1) - 0.05, 0.145, 54, '#ffd400'), cardOV('WUHAN, CHINA', L(0) + 0.9, L(1) - 0.05, 0.24, 110), cardOV('DECEMBER 2019', L(0) + 1.3, L(1) - 0.05, 0.3, 80, '#ffd400')); }, { look: 'citynight' });
@@ -487,14 +676,219 @@ shot(L(12), (t) => { const u = u01(t, L(12), T12); whoPose(t, 'look');
   lookM(OD(1.3, 1.45, 0.3), OD(1.1, 1.4, -0.1), OD(0.2, 1.08, -1.83), OD(0.2, 1.08, -1.83), u, 40, 34, t, 0.3); shadowR = 7;
   OV = cardOV('GENEVA, SWITZERLAND', L(12) + 0.1, T12, 0.14, 80, '#ffffff'); }, { look: 'geneva' });
 // 13. Nobody knew yet that this was a brand new virus. : drift through the floating particles
-function virusTick(t) { VIRS.forEach((m, i) => { const d = m.userData; m.rotation.set(0, 0, 0); m.rotateOnAxis(d.ax, t * d.sp + d.ph); if (i) m.position.copy(d.p0).add(V(Math.sin(t * 0.3 + d.ph) * 0.4, Math.sin(t * 0.25 + d.ph * 2) * 0.5, 0)); }); }
 shot(L(13), (t) => { const u = u01(t, L(13), L(14)); virusTick(t); lookM(V(VOID.x + 4, VOID.y + 2, VOID.z + 16), V(VOID.x + 2, VOID.y + 0.8, VOID.z + 10), V(VOID.x, VOID.y, VOID.z), V(VOID.x, VOID.y, VOID.z), u, 40, 38, t, 0.2); shadowR = 12;
   OV = cardOV('A BRAND NEW VIRUS', L(13) + 0.4, L(14) - 0.05, 0.16, 96, '#ff5a4a'); }, { look: 'virus' });
 // 14. But in a few weeks, it would have a name... : push in on the big particle, next-episode card, fade
-const CTA = NL - 1, NEXT = NL - 2;   // last line = like & subscribe call to action, the one before it = the cliff-hanger
 shot(L(NEXT), (t) => { const u = u01(t, L(NEXT), L(CTA)); virusTick(t); lookM(V(VOID.x + 2, VOID.y + 0.8, VOID.z + 10), V(VOID.x + 0.6, VOID.y + 0.2, VOID.z + 5.4), V(VOID.x, VOID.y, VOID.z), V(VOID.x, VOID.y, VOID.z), u, 38, 36, t, 0.2); shadowR = 12;
   OV = both(cardOV('NEXT EPISODE', L(NEXT) + 0.3, L(CTA), 0.13, 60, '#ffffff'), cardOV(NEXT_TITLE, L(NEXT) + 0.5, L(CTA), 0.19, 92, '#ffd400')); }, { look: 'virus' });
-// end card: like + subscribe over the dimmed scene, then fade
+}
+if (EP === '02') {
+const LD = (x, y, z) => V(LAB.x + x, y, LAB.z + z), SD = (x, y, z) => V(STA.x + x, y, STA.z + z), PS = (x, y, z) => V(PRS.x + x, y, PRS.z + z), KD = (x, y, z) => V(KER.x + x, y, KER.z + z), VD = (x, y, z) => V(VOID.x + x, VOID.y + y, VOID.z + z);
+const W = (i) => FL[i].words, WT = (i, k) => FL[i].words[k].t;
+const toScr = (P) => { const p = P.clone().project(camera); return [(p.x + 1) / 2 * WW, (1 - p.y) / 2 * HH]; };
+function maskedWalkers(t, n = 8, o = {}) { walkers(t, n, o); WALK.slice(0, n).forEach((w, i) => { maskVis(w, i % 3 !== 2); face(w, i % 3 ? 'calm' : 'look'); }); }
+// 0. January, 2020. The mystery illness in Wuhan was spreading. : crane down on the lantern street, more masks now
+shot(0, (t) => { const u = u01(t, 0, L(1)); maskedWalkers(t); lookM(V(-46, 15, 1.5), V(-38, 5.2, 1.0), V(10, 5, -1), V(10, 3.2, -1), u, 44, 42, t, 0.5); shadowR = 30;
+  OV = both(cardOV(SERIES, 0.1, L(1) - 0.05, 0.1, 64, '#ffffff'), cardOV('EPISODE 2', 0.1, L(1) - 0.05, 0.145, 54, '#ffd400'), cardOV('WUHAN, CHINA', L(0) + 0.9, L(1) - 0.05, 0.24, 110), cardOV('JANUARY 2020', L(0) + 1.3, L(1) - 0.05, 0.3, 80, '#ffd400')); }, { look: 'citynight' });
+// 1. Chinese scientists looked closer, and found a brand-new coronavirus. : the lab, one at the microscope, the other with a sample tube
+function labPair(t, moodA = 'focus', moodB = 'focus') { stand(sciA, LD(-0.8, 0, -1.5), 0, t, moodA); lean(sciA, 0.32); headLook(sciA, LD(-0.8, 1.3, -0.65), 1); arm(sciA, 'Right', LD(-0.68, 1.08, -0.72)); arm(sciA, 'Left', LD(-0.95, 1.2, -0.7));
+  stand(sciB, LD(0.55, 0, -1.45), -0.35, t, moodB); headLook(sciB, LD(-0.8, 1.3, -0.65), 0.8); arm(sciB, 'Right', LD(0.3, 1.25, -1.05)); }
+shot(L(1), (t) => { const u = u01(t, L(1), L(2)); labPair(t, u > 0.6 ? 'wide' : 'focus', u > 0.7 ? 'wide' : 'look'); genomeTex.redraw(0.2);
+  lookM(LD(1.6, 1.75, 3.2), LD(1.1, 1.6, 2.5), LD(-0.3, 1.15, -1.1), LD(-0.4, 1.2, -1.2), u, 42, 38, t, 0.4); shadowR = 8;
+  OV = cardOV('A NEW CORONAVIRUS', L(1) + 2.6, L(2) - 0.05, 0.16, 92, '#ffd400'); }, { look: 'lab' });
+// 2. Under the microscope, it was covered in spikes, like a tiny crown. : through the eyepiece: round field of view, push in on the spikes
+function scopeOV(t0, t1) { return (g, t) => { const S = S2(), a = clamp((t - t0) / 0.3), R = WW * 0.46, cx = WW / 2, cy = HH * 0.44; g.save(); g.globalAlpha = a; g.fillStyle = '#000'; g.beginPath(); g.rect(0, 0, WW, HH); g.arc(cx, cy, R, 0, Math.PI * 2, true); g.fill('evenodd');
+  const gr = g.createRadialGradient(cx, cy, R * 0.75, cx, cy, R); gr.addColorStop(0, 'rgba(0,0,0,0)'); gr.addColorStop(1, 'rgba(0,0,0,0.85)'); g.fillStyle = gr; g.beginPath(); g.arc(cx, cy, R, 0, 7); g.fill();
+  g.strokeStyle = 'rgba(160,220,255,0.35)'; g.lineWidth = 3 * S; g.beginPath(); g.moveTo(cx - R * 0.9, cy); g.lineTo(cx + R * 0.9, cy); g.moveTo(cx, cy - R * 0.9); g.lineTo(cx, cy + R * 0.9); g.stroke();
+  for (let i = -4; i <= 4; i++) { g.beginPath(); g.moveTo(cx + i * R * 0.18, cy - 12 * S); g.lineTo(cx + i * R * 0.18, cy + 12 * S); g.stroke(); } g.restore(); }; }
+shot(L(2), (t) => { const u = u01(t, L(2), L(3)); virusTick(t); lookM(VD(1.2, 0.6, 9), VD(0.4, 0.2, 5.2), VD(0, 0, 0), VD(0, 0, 0), u, 36, 34, t, 0.15); shadowR = 12;
+  OV = both(scopeOV(L(2), L(3)), cardOV('COVERED IN SPIKES', WT(2, 5), L(3) - 0.05, 0.11, 80, '#ffd400')); }, { look: 'virus' });
+// 3. corona is Latin for crown : orbit the particle, a gold crown drawn over it
+function crownOV(t0, t1) { return (g, t) => { if (t < t0) return; const S = S2(), a = clamp((t - t0) / 0.3) * clamp((t1 - t) / 0.25), pop = 0.7 + 0.3 * ease((t - t0) / 0.35); g.save(); g.globalAlpha = a; g.translate(WW / 2, HH * 0.27); g.scale(pop * S, pop * S);
+  g.fillStyle = '#ffd400'; g.strokeStyle = '#141216'; g.lineWidth = 14; g.lineJoin = 'round'; g.beginPath(); g.moveTo(-170, 70); g.lineTo(-190, -80); g.lineTo(-95, 0); g.lineTo(0, -110); g.lineTo(95, 0); g.lineTo(190, -80); g.lineTo(170, 70); g.closePath(); g.fill(); g.stroke();
+  g.fillRect(-170, 70, 340, 44); g.strokeRect(-170, 70, 340, 44); for (const [x, y] of [[-190, -80], [0, -110], [190, -80]]) { g.beginPath(); g.arc(x, y, 18, 0, 7); g.fillStyle = '#e8141c'; g.fill(); g.stroke(); } g.restore(); }; }
+shot(L(3), (t) => { const u = u01(t, L(3), L(4)); virusTick(t); const a = lerp(-0.5, 0.5, u); look(VD(Math.sin(a) * 6.2, 0.6, Math.cos(a) * 6.2).add(hand(t, 0.15)), VD(0, -0.6, 0), 38); shadowR = 12;
+  OV = both(crownOV(WT(3, 6) - 0.1, L(4) - 0.05), cardOV('CORONA = CROWN', WT(3, 8), L(4) - 0.05, 0.4, 100, '#ffffff')); }, { look: 'virus' });
+// 4. Within days, scientists shared its genetic code with the whole world. : the genome fills the screen, then the "shared" bar
+shot(L(4), (t) => { const u = u01(t, L(4), L(5)); genomeTex.redraw(lerp(0.3, 1, clamp(u * 1.15)));
+  stand(sciB, LD(0.35, 0, 2.55), 2.5, t, u > 0.75 ? 'smile' : 'focus'); headLook(sciB, LD(1.2, 1.2, 1.27), 1); arm(sciB, 'Right', LD(0.85, 0.96, 1.75)); lean(sciB, 0.08);
+  stand(sciA, LD(-0.7, 0, -1.5), 0.3, t, 'look'); 
+  lookM(LD(2.0, 1.45, 2.95), LD(1.75, 1.38, 2.45), LD(1.05, 1.15, 1.3), LD(1.15, 1.18, 1.27), u, 42, 36, t, 0.3); shadowR = 7;
+  OV = cardOV('GENETIC CODE SHARED', L(4) + 0.3, L(5) - 0.05, 0.14, 84, '#ffd400'); }, { look: 'lab' });
+// 5. it spread from person to person : two people on the street, one coughs, droplets drift across
+const P5a = V(1.6, 0, -5.9), P5b = V(2.75, 0, -5.9);
+shot(L(5), (t) => { const u = u01(t, L(5), L(6)); maskedWalkers(t, 8, { off: 12 }); WALK.slice(0, 8).forEach(w => { if (Math.abs(w.root.position.x - 2.2) < 3.5 && Math.abs(w.root.position.z + 6) < 1) w.root.visible = false; });
+  stand(famA, P5a, Math.PI / 2 - 0.55, t, 'sick'); cough(famA, t - L(5) + 0.4); stand(famB, P5b, -Math.PI / 2 - 0.45, t, u > 0.5 ? 'worry' : 'calm');
+  lookM(V(0.8, 1.6, -0.9), V(1.4, 1.5, -1.6), V(2.1, 0.95, -5.9), V(2.15, 1.0, -5.9), u, 42, 40, t, 0.4); shadowR = 10;
+  const A = headC(famA).addScaledVector(ROTF(famA), 0.2), Bh = headC(famB); camera.updateMatrixWorld(true); const pa = toScr(A), pb = toScr(Bh);
+  OV = both((g, tt) => { const S = S2(), r = rng(3); for (let i = 0; i < 40; i++) { const k = ((tt - L(5)) * 0.45 + r()) % 1, sp = (r() - 0.5) * 70 * S; const x = lerp(pa[0], pb[0], k), y = lerp(pa[1], pb[1], k) + Math.sin(k * Math.PI) * -30 * S + sp * k;
+    g.globalAlpha = 0.75 * Math.sin(k * Math.PI) * clamp((tt - L(5) - 0.6) / 0.4); g.fillStyle = '#7fd4ff'; g.beginPath(); g.arc(x, y, (3 + r() * 4) * S, 0, 7); g.fill(); } g.globalAlpha = 1; },
+    cardOV('PERSON TO PERSON', WT(5, 7), L(6) - 0.05, 0.16, 96, '#ff5a4a')); }, { look: 'citynight' });
+// 6. On January 23rd, China did something the world had never seen. : the station hall, last travellers, a guard at the gates
+function hall(t, n) { WALK.slice(4, 4 + n).forEach((w, i) => { const z = -2.2 - (i % 2) * 1.1, dir = i % 2 ? -1 : 1; walkAlong(w, [SD(-dir * 7, 0, z), SD(dir * 7, 0, z)], (t * 1.1 + i * 3.1) % 14); maskVis(w, true); face(w, 'worry'); if (i === 1) { SUITCASE.visible = true; onBone(SUITCASE, w, 'LeftHand', V(0, -0.04, 0)); SUITCASE.quaternion.identity(); SUITCASE.rotation.y = w.root.rotation.y; } }); }
+shot(L(6), (t) => { const u = u01(t, L(6), L(7)); hall(t, 4); boardTex.redraw('train', clamp(u * 1.4)); stand(guard, SD(0.75, 0, 1.3), 0, t, 'stern');
+  lookM(SD(-1.4, 2.0, 7.0), SD(-0.8, 1.8, 6.2), SD(0.2, 2.3, -3.5), SD(0.3, 2.2, -3.5), u, 48, 46, t, 0.4); shadowR = 14;
+  OV = both(cardOV('JANUARY 23, 2020', L(6) + 0.1, L(7) - 0.05, 0.1, 96, '#ffd400'), cardOV('WUHAN LOCKED DOWN', WT(6, 3), L(7) - 0.05, 0.6, 84, '#ffffff')); }, { look: 'station' });
+// 7. It locked down Wuhan, a city of eleven million people. : the hall now empty, the guard stays
+shot(L(7), (t) => { const u = u01(t, L(7), L(8)); boardTex.redraw('train', 1); stand(guard, SD(0.75, 0, 1.3), -0.2, t, 'stern');
+  lookM(SD(-2.6, 1.55, 4.4), SD(-2.0, 1.5, 3.9), SD(0.6, 1.4, 0.6), SD(0.7, 1.35, 0.8), u, 42, 38, t, 0.3); shadowR = 10;
+  OV = cardOV('11 MILLION PEOPLE', WT(7, 7) - 0.1, L(8) - 0.05, 0.16, 96, '#ffd400'); }, { look: 'station' });
+// 8. Trains stopped. Flights were cancelled. The streets went silent. : board inserts, then the empty street
+const T8a = WT(8, 2) - 0.1, T8b = WT(8, 5) - 0.05;
+const boardShot = (kind, t0, t1) => (t) => { const u = u01(t, t0, t1); boardTex.redraw(kind, clamp((t - t0 - 0.05) / 0.5)); stand(guard, SD(0.75, 0, 1.3), -0.2, t, 'stern');
+  lookM(SD(-1.0, 1.9, 6.6), SD(-0.6, 1.85, 6.0), SD(0.2, 2.2, -3.5), SD(0.3, 2.2, -3.5), u, 48, 46, t, 0.3); shadowR = 12;
+  OV = (g, tt) => { const S = S2(), a = clamp((tt - t0) / 0.2), pw = WW * 0.96, ph = pw * 640 / 1536, x = (WW - pw) / 2, y = HH * 0.3 + (1 - ease((tt - t0) / 0.25)) * 60 * S; g.save(); g.globalAlpha = 0.5 * a; g.fillStyle = '#000'; g.fillRect(0, 0, WW, HH); g.globalAlpha = a;
+    g.fillStyle = '#2a2a30'; g.fillRect(x - 10 * S, y - 10 * S, pw + 20 * S, ph + 20 * S); g.drawImage(boardTex.image, x, y, pw, ph); g.restore();
+    cardOV(kind === 'train' ? 'TRAINS STOPPED' : 'FLIGHTS CANCELLED', t0 + 0.1, t1, 0.2, 96, '#ff5a4a')(g, tt); }; };
+shot(L(8), boardShot('train', L(8), T8a), { look: 'station' });
+shot(T8a, boardShot('air', T8a, T8b), { look: 'station' });
+shot(T8b, (t) => { const u = u01(t, T8b, L(9)); lookM(V(-14, 1.4, -1.0), V(-11, 1.5, -0.8), V(10, 3.0, 0.5), V(10, 3.2, 0.5), u, 44, 42, t, 0.3); shadowR = 24;
+  OV = cardOV('SILENT STREETS', T8b + 0.3, L(9) - 0.05, 0.16, 96, '#ffffff'); }, { look: 'citynight' });
+// 9. But the virus had already travelled. : a plane above the clouds
+shot(L(9), (t) => { const u = u01(t, L(9), L(10)); PLANE.visible = true; PLANE.position.copy(AIR).add(V(lerp(-24, 8, u), 0, 0)); PLANE.rotation.set(0.04, 0, 0.03);
+  look(AIR.clone().add(V(34, -9, 42)).add(hand(t, 0.4)), PLANE.position.clone().add(V(-2, 0, 0)), 40); shadowR = 30;
+  OV = cardOV('ALREADY TRAVELLING', L(9) + 0.3, L(10) - 0.05, 0.16, 90, '#ff5a4a'); }, { look: 'sky' });
+// 10. On January 30th, the WHO declared a global health emergency. : the briefing room, reporters, flashes
+const T10 = WT(10, 7) - 0.15;
+function press(t) { WALK.slice(0, 8).forEach((w, i) => { const x = -3.6 + (i % 4 === 3 ? 4 : i % 4) * 1.45 + (i > 3 ? 1.45 : 0), z = 0.6 + (i > 3 ? 1.3 : 0); place(w, PS(x, 0, z + 0.05), Math.PI); sit(w, t, 0.48, 0, { legF: 0.35 }); face(w, 'look'); headLook(w, PS(0, 1.6, -3.2), 0.5); });
+  stand(spk, PS(0, 0, -3.25), 0, t, Math.sin(t * 5.3) > 0.1 ? 'sternt' : 'stern'); arm(spk, 'Right', PS(0.32, 0.96, -2.75)); arm(spk, 'Left', PS(-0.32, 0.96, -2.75)); }
+const flashes = (t0, t1, n) => (g, t) => { const r = rng(9); for (let i = 0; i < n; i++) { const tf = t0 + r() * (t1 - t0), a = clamp(1 - Math.abs(t - tf) / 0.08); if (a <= 0) continue; const x = r() * WW, y = HH * (0.5 + r() * 0.3); const gr = g.createRadialGradient(x, y, 0, x, y, WW * 0.35); gr.addColorStop(0, `rgba(255,255,255,${0.9 * a})`); gr.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = gr; g.fillRect(0, 0, WW, HH); } };
+shot(L(10), (t) => { const u = u01(t, L(10), T10); press(t); lookM(PS(0.6, 2.4, 6.2), PS(0.4, 2.2, 5.4), PS(0, 1.5, -2.8), PS(0, 1.55, -2.9), u, 42, 38, t, 0.3); shadowR = 10;
+  OV = both(cardOV('JANUARY 30, 2020', L(10) + 0.1, T10 - 0.05, 0.14, 96, '#ffd400'), cardOV('WORLD HEALTH ORGANIZATION', WT(10, 4), T10 - 0.05, 0.2, 64, '#ffffff')); }, { look: 'geneva' });
+shot(T10, (t) => { const u = u01(t, T10, L(11)); press(t); lookM(PS(-2.2, 1.75, 0.6), PS(-1.9, 1.7, 0.2), PS(-0.1, 1.2, -3.0), PS(-0.1, 1.22, -3.0), u, 40, 37, t, 0.3); shadowR = 8;
+  OV = both(flashes(T10, L(11), 10), cardOV('GLOBAL HEALTH', WT(10, 9) - 0.1, L(11) - 0.05, 0.14, 100, '#ff5a4a'), cardOV('EMERGENCY', WT(10, 9) + 0.1, L(11) - 0.05, 0.21, 120, '#ff5a4a')); }, { look: 'geneva' });
+// 11. That same day, India confirmed its first case: a student back home in Kerala from Wuhan. : the lane to a tiled-roof house, palms
+const T11 = WT(11, 9) - 0.1;
+function student_(t, s) { const r = walkAlong(student, [KD(0, 0, 14), KD(0, 0, -0.6)], s); face(student, 'calm'); SUITCASE.visible = true; onBone(SUITCASE, student, 'RightHand', V(0, -0.04, 0)); SUITCASE.quaternion.identity(); SUITCASE.rotation.y = student.root.rotation.y; return r; }
+shot(L(11), (t) => { const u = u01(t, L(11), T11); student_(t, 3.0 + (t - L(11)) * 1.05); stand(famB, KD(0.6, 0, -2.5), Math.PI * 0.05, t, 'smile');
+  lookM(KD(2.6, 6.5, 21), KD(2.0, 3.4, 16), KD(0, 1.4, 1), KD(0, 1.2, 0), u, 44, 42, t, 0.4); shadowR = 18;
+  OV = both(cardOV('INDIA’S FIRST CASE', L(11) + 0.2, T11 - 0.05, 0.13, 100, '#ffd400'), cardOV('JANUARY 30, 2020', WT(11, 3), T11 - 0.05, 0.19, 70, '#ffffff')); }, { look: 'kerala' });
+shot(T11, (t) => { const u = u01(t, T11, L(12)); student_(t, 3.0 + (t - L(11)) * 1.05); stand(famB, KD(0.6, 0, -2.5), Math.PI * 0.05, t, 'smile'); headLook(famB, headC(student), 0.7);
+  lookM(KD(3.4, 1.6, 1.6), KD(3.0, 1.5, 1.2), KD(0, 1.0, 5.8), KD(0, 1.0, 4.6), u, 46, 44, t, 0.3); shadowR = 10;
+  OV = both(cardOV('THRISSUR, KERALA', T11 + 0.1, L(12) - 0.05, 0.13, 96, '#ffd400'), cardOV('STUDENT BACK FROM WUHAN', T11 + 0.5, L(12) - 0.05, 0.19, 62, '#ffffff')); }, { look: 'kerala' });
+// 12. On February 11th, the disease finally got its official name. : the particle, a name tag waiting to be filled
+shot(L(12), (t) => { const u = u01(t, L(12), L(13)); virusTick(t); lookM(VD(-3, 1.6, 13), VD(-1.5, 1.0, 10), VD(0, 0, 0), VD(0, 0, 0), u, 40, 38, t, 0.2); shadowR = 12;
+  OV = both(cardOV('FEBRUARY 11, 2020', L(12) + 0.1, L(13) - 0.05, 0.14, 96, '#ffd400'), cardOV('OFFICIAL NAME:', WT(12, 8) - 0.2, L(13) + 0.05, 0.22, 80, '#ffffff')); }, { look: 'virus' });
+// 13. COVID-19. Corona, virus, disease, 2019. : the name stamps in, then its parts light up one by one
+const NAME_T = [WT(13, 1), WT(13, 2), WT(13, 3), WT(13, 4)];
+shot(L(13), (t) => { const u = u01(t, L(13), L(NEXT)); virusTick(t); lookM(VD(-1.5, 1.0, 10), VD(-0.6, 0.6, 8.2), VD(0, 0, 0), VD(0, 0, 0), u, 38, 36, t, 0.2); shadowR = 12;
+  OV = (g, tt) => { const S = S2(), k = ease((tt - L(13)) / 0.25), pop = 1.6 - 0.6 * k; g.save(); g.globalAlpha = clamp((tt - L(13)) / 0.15); g.fillStyle = 'rgba(0,0,0,0.45)'; g.fillRect(0, 0, WW, HH);
+    const parts = [['CO', 'CORONA'], ['VI', 'VIRUS'], ['D', 'DISEASE'], ['-19', '2019']]; g.font = `${170 * S}px Anton`; g.textBaseline = 'middle'; g.lineJoin = 'round'; const ws = parts.map(p => g.measureText(p[0]).width), tw = ws.reduce((a, b) => a + b, 0);
+    g.translate(WW / 2, HH * 0.2); g.scale(pop, pop); let x = -tw / 2;
+    parts.forEach((p, i) => { const on = tt >= NAME_T[i] - 0.05; g.textAlign = 'left'; g.lineWidth = 18 * S; g.strokeStyle = 'rgba(0,0,0,0.9)'; g.strokeText(p[0], x, 0); g.fillStyle = on ? '#ffd400' : '#ffffff'; g.fillText(p[0], x, 0);
+      if (on) { const a = clamp((tt - NAME_T[i] + 0.05) / 0.2); g.save(); g.globalAlpha *= a; g.font = `${58 * S}px Anton`; g.textAlign = 'center'; g.lineWidth = 9 * S; const cx = x + ws[i] / 2, cy = 135 * S + (i % 2) * 70 * S;
+        g.strokeStyle = '#ffd400'; g.lineWidth = 4 * S; g.beginPath(); g.moveTo(cx, 82 * S); g.lineTo(cx, cy - 26 * S); g.stroke(); g.lineWidth = 9 * S; g.strokeStyle = 'rgba(0,0,0,0.9)'; g.strokeText(p[1], cx, cy); g.fillStyle = '#ffffff'; g.fillText(p[1], cx, cy); g.restore(); }
+      x += ws[i]; }); g.restore(); }; }, { look: 'virus' });
+// 14. But a name couldn't stop it. Soon, it would be everywhere... : the globe turns, red dots spread out from Wuhan
+shot(L(NEXT), (t) => { const u = u01(t, L(NEXT), L(CTA)); earthTex.redraw(lerp(0.05, 1.0, u)); EARTH.rotation.set(0.12, lerp(2.75, 3.9, ease(u)), 0);
+  lookM(V(GLB.x + 2, GLB.y + 4, GLB.z + 18), V(GLB.x + 1, GLB.y + 3, GLB.z + 15.5), GLB.clone().add(V(0, 0.6, 0)), GLB.clone().add(V(0, 0.4, 0)), u, 44, 44, t, 0.15); shadowR = 8;
+  OV = both(cardOV('NEXT EPISODE', L(NEXT) + 0.3, L(CTA), 0.13, 60, '#ffffff'), cardOV(NEXT_TITLE, L(NEXT) + 0.5, L(CTA), 0.19, 92, '#ffd400')); }, { look: 'virus' });
+}
+if (EP === '03') {
+const IT = (x, y, z) => V(ITA.x + x, y, ITA.z + z), BD = (x, y, z) => V(BOR.x + x, y, BOR.z + z), SD = (x, y, z) => V(STA.x + x, y, STA.z + z), PS = (x, y, z) => V(PRS.x + x, y, PRS.z + z);
+const WT = (i, k) => FL[i].words[k].t;
+const toScr = (P) => { const p = P.clone().project(camera); return [(p.x + 1) / 2 * WW, (1 - p.y) / 2 * HH]; };
+const earth = (k, ry, rx = 0.15) => { if (earthTex.k !== k) { earthTex.redraw(k); earthTex.k = k; } EARTH.rotation.set(rx, ry, 0); };
+const globeCam = (u, t, d0 = 18, d1 = 15.5) => lookM(V(GLB.x + 2, GLB.y + 4, GLB.z + d0), V(GLB.x + 1, GLB.y + 3, GLB.z + d1), GLB.clone().add(V(0, 0.6, 0)), GLB.clone().add(V(0, 0.4, 0)), u, 44, 44, t, 0.15);
+// 0. March, 2020. The virus had now reached more than a hundred countries. : the globe, red everywhere
+shot(0, (t) => { const u = u01(t, 0, L(1)); earth(1, lerp(2.6, 3.6, u)); globeCam(u, t, 20, 17); shadowR = 8;
+  OV = both(cardOV(SERIES, 0.1, L(1) - 0.05, 0.1, 64, '#ffffff'), cardOV('EPISODE 3', 0.1, L(1) - 0.05, 0.145, 54, '#ffd400'), cardOV('MARCH 2020', L(0) + 0.6, L(1) - 0.05, 0.24, 110, '#ffd400'), cardOV('100+ COUNTRIES', WT(0, 9) - 0.1, L(1) - 0.05, 0.3, 84, '#ff5a4a')); }, { look: 'virus' });
+// 1. In Europe, Italy was hit first, and hit hardest. : an Italian street by day, a few masks
+function itWalkers(t, n = 6) { WALK.slice(0, n).forEach((w, i) => { const z = i % 2 ? 2.0 : -2.0, dir = i % 2 ? -1 : 1, x0 = -14 + (i * 7.1) % 24; walkAlong(w, [IT(x0 - dir * 6, 0, z), IT(x0 + dir * 40, 0, z)], t * 1.05); face(w, 'calm'); maskVis(w, i % 3 === 0); }); }
+shot(L(1), (t) => { const u = u01(t, L(1), L(2)); itWalkers(t); lookM(IT(-12, 1.8, 1.6), IT(-9, 1.7, 1.2), IT(6, 4.5, -2.5), IT(6, 3.6, -2.5), u, 46, 44, t, 0.4); shadowR = 20;
+  OV = both(cardOV('ITALY', L(1) + 0.1, L(2) - 0.05, 0.15, 130, '#ffd400'), cardOV('HIT FIRST IN EUROPE', L(1) + 0.6, L(2) - 0.05, 0.22, 70, '#ffffff')); }, { look: 'italy' });
+// 2. In the north, hospitals filled up faster than beds could be found. : the ward, trolleys in the aisle
+const BEDP = i => BEDS[i].getWorldPosition(V());
+function fullWard(t) { pats.forEach((p, i) => { inBed(p, BEDS[i], t, { lean: 0.2 }); face(p, i === 1 ? 'sleep' : 'sick'); });
+  GURNEYS.forEach((B, i) => { B.visible = true; const c = WALK[6 + i]; inBed(c, B, t, { lean: 0.15 }); face(c, 'sick'); maskVis(c, true); }); heartTex.redraw(t); }
+shot(L(2), (t) => { const u = u01(t, L(2), L(3)); fullWard(t); walkAlong(doc, [WD(-4, 0, 0.3), WD(1.0, 0, 0.3)], 1 + u * 3.2); face(doc, 'worry'); stand(nurse, WD(3.0, 0, 0.3), Math.PI * 0.85, t, 'worry'); arm(nurse, 'Right', MONS[2].getWorldPosition(V()).add(V(0, -0.05, 0.12)));
+  lookM(WD(-1.6, 2.6, 6.8), WD(-1.0, 2.2, 6.0), WD(0, 1.0, -0.6), WD(0, 1.0, -0.8), u, 46, 44, t, 0.5); shadowR = 10;
+  OV = both(cardOV('NORTHERN ITALY', L(2) + 0.1, L(3) - 0.05, 0.14, 84, '#ffffff'), cardOV('HOSPITALS FULL', WT(2, 3), L(3) - 0.05, 0.21, 100, '#ff5a4a')); }, { look: 'ward' });
+// 3. Doctors and nurses worked shift after shift, until they could barely stand. : the nurse slumped at the counter, the doctor against the wall
+shot(L(3), (t) => { const u = u01(t, L(3), L(4)); fullWard(t); STOOL.visible = true; STOOL.position.copy(WD(-3.8, 0, 0.35));
+  place(nurse, WD(-3.75, 0, 0.35), -Math.PI / 2); sit(nurse, t, 0.55, 0, { legF: 0.3, lean: -0.55 }); face(nurse, 'sleep'); arm(nurse, 'Right', WD(-4.25, 0.99, 0.15)); arm(nurse, 'Left', WD(-4.25, 0.99, 0.6)); headTurn(nurse, 0, 0.35);
+  stand(doc, WD(-3.3, 0, -1.3), 0.6, t, 'sad'); headTurn(doc, 0, 0.25);
+  lookM(WD(-3.5, 1.35, 2.9), WD(-3.6, 1.3, 2.5), WD(-3.8, 0.85, -0.2), WD(-3.8, 0.85, -0.3), u, 44, 42, t, 0.3); shadowR = 8;
+  OV = cardOV('SHIFT AFTER SHIFT', L(3) + 1.3, L(4) - 0.05, 0.15, 92, '#ffd400'); }, { look: 'ward' });
+// 4. On March 9th, Italy locked down the entire country, the first nation to do so. : the same street, empty; a police officer
+shot(L(4), (t) => { const u = u01(t, L(4), L(5)); stand(cop, IT(1.5, 0, 0.6), -0.25, t, 'stern');
+  lookM(IT(-9, 9, 2.6), IT(-6, 2.2, 2.4), IT(4, 1.0, -1.5), IT(1.5, 1.2, 0.2), u, 46, 42, t, 0.4); shadowR = 20;
+  OV = both(cardOV('MARCH 9, 2020', L(4) + 0.1, L(5) - 0.05, 0.13, 96, '#ffd400'), cardOV('ITALY LOCKS DOWN', WT(4, 3), L(5) - 0.05, 0.19, 90, '#ffffff'), cardOV('FIRST NATIONWIDE LOCKDOWN', WT(4, 10) - 0.1, L(5) - 0.05, 0.25, 64, '#ff5a4a')); }, { look: 'italy' });
+// 5. Two days later, the World Health Organization made it official. : the briefing room
+function press(t) { WALK.slice(0, 8).forEach((w, i) => { const x = -3.6 + (i % 4 === 3 ? 4 : i % 4) * 1.45 + (i > 3 ? 1.45 : 0), z = 0.6 + (i > 3 ? 1.3 : 0); place(w, PS(x, 0, z + 0.05), Math.PI); sit(w, t, 0.48, 0, { legF: 0.35 }); face(w, 'look'); headLook(w, PS(0, 1.6, -3.2), 0.5); });
+  stand(spk, PS(0, 0, -3.25), 0, t, Math.sin(t * 5.3) > 0.1 ? 'sternt' : 'stern'); arm(spk, 'Right', PS(0.32, 0.96, -2.75)); arm(spk, 'Left', PS(-0.32, 0.96, -2.75)); }
+const flashes = (t0, t1, n) => (g, t) => { const r = rng(9); for (let i = 0; i < n; i++) { const tf = t0 + r() * (t1 - t0), a = clamp(1 - Math.abs(t - tf) / 0.08); if (a <= 0) continue; const x = r() * WW, y = HH * (0.5 + r() * 0.3); const gr = g.createRadialGradient(x, y, 0, x, y, WW * 0.35); gr.addColorStop(0, `rgba(255,255,255,${0.9 * a})`); gr.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = gr; g.fillRect(0, 0, WW, HH); } };
+shot(L(5), (t) => { const u = u01(t, L(5), L(6)); press(t); lookM(PS(0.6, 2.4, 6.2), PS(0.4, 2.2, 5.4), PS(0, 1.5, -2.8), PS(0, 1.55, -2.9), u, 42, 38, t, 0.3); shadowR = 10;
+  OV = both(cardOV('MARCH 11, 2020', L(5) + 0.1, L(6) - 0.05, 0.14, 96, '#ffd400'), cardOV('WORLD HEALTH ORGANIZATION', WT(5, 4), L(6) - 0.05, 0.2, 64, '#ffffff')); }, { look: 'geneva' });
+// 6. COVID-19 was now a pandemic. : closer on the speaker, flashes, the word stamps in
+const TP = WT(6, 4) - 0.05;
+shot(L(6), (t) => { const u = u01(t, L(6), L(7)); press(t); lookM(PS(-2.2, 1.75, 0.6), PS(-1.9, 1.7, 0.2), PS(-0.1, 1.2, -3.0), PS(-0.1, 1.22, -3.0), u, 40, 37, t, 0.3); shadowR = 8;
+  OV = both(flashes(TP - 0.3, L(7), 12), cardOV('COVID-19', L(6) + 0.05, L(7) - 0.05, 0.13, 90, '#ffffff'), (g, tt) => { if (tt < TP) return; const S = S2(), k = ease((tt - TP) / 0.18), sc = 1.8 - 0.8 * k; g.save(); g.globalAlpha = clamp((tt - TP) / 0.1) * clamp((L(7) - tt) / 0.2); g.translate(WW / 2, HH * 0.24); g.rotate(-0.12); g.scale(sc * S, sc * S);
+    g.strokeStyle = '#e8141c'; g.lineWidth = 16; g.strokeRect(-360, -95, 720, 190); g.lineWidth = 5; g.strokeRect(-336, -72, 672, 144); g.fillStyle = '#e8141c'; g.font = '150px Anton'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('PANDEMIC', 0, 8); g.restore(); }); }, { look: 'geneva' });
+// 7. More than 118,000 cases, in 114 countries. : the globe, numbers counting up
+const count = (v0, t0, t1, fmt, y, size, col, label, ly) => (g, t) => { if (t < t0) return; const S = S2(), k = ease(clamp((t - t0) / 0.9)), a = clamp((t - t0) / 0.2); g.save(); g.globalAlpha = a; g.textAlign = 'center'; g.textBaseline = 'middle'; g.lineJoin = 'round';
+  const s = fmt(Math.round(v0 * k)); g.font = `${size * S}px Anton`; g.lineWidth = 16 * S; g.strokeStyle = 'rgba(0,0,0,0.85)'; g.strokeText(s, WW / 2, HH * y); g.fillStyle = col; g.fillText(s, WW / 2, HH * y);
+  g.font = `${60 * S}px Anton`; g.lineWidth = 12 * S; g.strokeText(label, WW / 2, HH * ly); g.fillStyle = '#ffffff'; g.fillText(label, WW / 2, HH * ly); g.restore(); };
+shot(L(7), (t) => { const u = u01(t, L(7), L(8)); earth(1, lerp(3.6, 4.6, u)); globeCam(u, t, 17, 15); shadowR = 8;
+  OV = both(count(118000, WT(7, 2) - 0.1, 0, n => n.toLocaleString('en-US') + (n >= 118000 ? '+' : ''), 0.13, 150, '#ff5a4a', 'CASES', 0.2), count(114, WT(7, 5) - 0.1, 0, n => String(n), 0.29, 150, '#ffd400', 'COUNTRIES', 0.36)); }, { look: 'virus' });
+// 8. Almost overnight, borders began to close. : a checkpoint, the barrier comes down
+const TB = WT(8, 2) - 0.1;
+shot(L(8), (t) => { const u = u01(t, L(8), L(9)); BOR.arm.rotation.z = lerp(-Math.PI / 2 + 0.05, 0, ease(clamp((t - TB) / 0.9)));
+  stand(guard, BD(1.3, 0, 1.4), -0.25, t, 'stern'); guard.root.updateMatrixWorld(true); if (t > TB) arm(guard, 'Right', headC(guard).addScaledVector(ROTF(guard), 0.45).add(V(0, 0.05, 0)).addScaledVector(ROTL(guard), -0.15)); maskVis(guard, true);
+  lookM(BD(-1.6, 1.7, 11.5), BD(-1.2, 1.6, 10), BD(0.6, 1.7, -1), BD(0.6, 1.5, -1), u, 46, 44, t, 0.4); shadowR = 14;
+  OV = cardOV('BORDERS CLOSE', TB, L(9) - 0.05, 0.15, 110, '#ffd400'); }, { look: 'market', after: () => { BOR.arm.rotation.z = 0; } });
+// 9. Flights were grounded. Airports emptied. Travellers rushed to get home. : departures board, then the hall with people hurrying
+const T9a = WT(9, 3) - 0.1;
+const notice = { after: () => { STR.notice.visible = true; } };
+shot(L(9), (t) => { const u = u01(t, L(9), T9a); STR.notice.visible = false; boardTex.redraw('intl', clamp((t - L(9) - 0.05) / 0.6));
+  lookM(SD(-1.0, 1.9, 6.6), SD(-0.6, 1.85, 6.0), SD(0.2, 2.2, -3.5), SD(0.3, 2.2, -3.5), u, 48, 46, t, 0.3); shadowR = 12;
+  OV = (g, tt) => { const S = S2(), a = clamp((tt - L(9)) / 0.2), pw = WW * 0.96, ph = pw * 640 / 1536, x = (WW - pw) / 2, y = HH * 0.3 + (1 - ease((tt - L(9)) / 0.25)) * 60 * S; g.save(); g.globalAlpha = 0.5 * a; g.fillStyle = '#000'; g.fillRect(0, 0, WW, HH); g.globalAlpha = a;
+    g.fillStyle = '#2a2a30'; g.fillRect(x - 10 * S, y - 10 * S, pw + 20 * S, ph + 20 * S); g.drawImage(boardTex.image, x, y, pw, ph); g.restore(); cardOV('FLIGHTS GROUNDED', L(9) + 0.1, T9a, 0.2, 96, '#ff5a4a')(g, tt); }; }, { look: 'station', ...notice });
+function rush(t) { WALK.slice(0, 4).forEach((w, i) => { const z = -1.6 - (i % 2) * 1.4, dir = i % 2 ? -1 : 1; walkAlong(w, [SD(-dir * 8, 0, z), SD(dir * 8, 0, z)], (t * 1.7 + i * 3.7) % 16, { k: 1.25 }); maskVis(w, true); face(w, 'worry');
+  const s = SUITS[i]; s.visible = true; onBone(s, w, 'RightHand', V(0, -0.04, 0)); s.quaternion.identity(); s.rotation.y = w.root.rotation.y; }); }
+shot(T9a, (t) => { const u = u01(t, T9a, L(10)); STR.notice.visible = false; boardTex.redraw('intl', 1); rush(t);
+  lookM(SD(-3.5, 1.5, 4.4), SD(-2.6, 1.5, 4.0), SD(1.0, 1.4, -2.0), SD(1.6, 1.4, -2.0), u, 46, 44, t, 0.5); shadowR = 12;
+  OV = both(cardOV('AIRPORTS EMPTIED', T9a + 0.05, WT(9, 4) - 0.05, 0.15, 96, '#ffffff'), cardOV('RUSHING HOME', WT(9, 4), L(10) - 0.05, 0.15, 100, '#ffd400')); }, { look: 'station', ...notice });
+// 10. India suspended nearly all visas for foreign visitors. : a passport page, the stamp comes down
+const TS = WT(10, 4) - 0.05;
+shot(L(10), (t) => { const u = u01(t, L(10), L(11)); STR.notice.visible = false; boardTex.redraw('intl', 1); rush(t + 3);
+  lookM(SD(2.5, 1.6, 4.2), SD(2.0, 1.6, 3.8), SD(-1.0, 1.4, -2.0), SD(-1.4, 1.4, -2.0), u, 46, 44, t, 0.4); shadowR = 12;
+  OV = both((g, tt) => { const S = S2(), a = clamp((tt - L(10)) / 0.25), y0 = HH * 0.3 + (1 - ease((tt - L(10)) / 0.35)) * 120 * S, pw = 880 * S, ph = 600 * S, x0 = (WW - pw) / 2; g.save(); g.globalAlpha = 0.55 * a; g.fillStyle = '#000'; g.fillRect(0, 0, WW, HH); g.globalAlpha = a;
+      g.fillStyle = '#1e2a4a'; g.beginPath(); g.roundRect(x0 - 18 * S, y0 - 18 * S, pw + 36 * S, ph + 36 * S, 24 * S); g.fill(); for (const [px, c] of [[x0, '#f4eedc'], [x0 + pw / 2, '#efe6d0']]) { g.fillStyle = c; g.fillRect(px, y0, pw / 2, ph); }
+      g.fillStyle = 'rgba(0,0,0,0.15)'; g.fillRect(x0 + pw / 2 - 3 * S, y0, 6 * S, ph); g.fillStyle = '#2a3a6a'; g.font = `${58 * S}px Anton`; g.textAlign = 'left'; g.textBaseline = 'alphabetic'; g.fillText('VISA', x0 + 34 * S, y0 + 82 * S);
+      g.fillStyle = 'rgba(40,50,90,0.35)'; for (let i = 0; i < 7; i++) g.fillRect(x0 + 34 * S, y0 + (130 + i * 58) * S, pw / 2 - 80 * S, 6 * S); for (let i = 0; i < 5; i++) g.fillRect(x0 + pw / 2 + 34 * S, y0 + (80 + i * 58) * S, pw / 2 - 80 * S, 6 * S);
+      if (tt > TS) { const k = ease((tt - TS) / 0.15), sc = 1.7 - 0.7 * k; g.save(); g.globalAlpha = a * clamp((tt - TS) / 0.08); g.translate(x0 + pw * 0.5, y0 + ph * 0.55); g.rotate(-0.16); g.scale(sc * S, sc * S); g.strokeStyle = '#d81c1c'; g.lineWidth = 12; g.strokeRect(-330, -110, 660, 220); g.fillStyle = '#d81c1c'; g.font = '96px Anton'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('VISA', 0, -42); g.fillText('SUSPENDED', 0, 52); g.restore(); }
+      g.restore(); }, cardOV('INDIA', L(10) + 0.1, L(11) - 0.05, 0.14, 120, '#ffd400'), cardOV('MARCH 2020', L(10) + 0.4, L(11) - 0.05, 0.21, 70, '#ffffff')); }, { look: 'station', ...notice });
+// 11. On March 12th, India confirmed its first death from the virus, in Karnataka. : a quiet ward at night, an empty bed
+const darkTex = canvasTex(64, 40, (g, w, h) => { g.fillStyle = '#050607'; g.fillRect(0, 0, w, h); });
+shot(L(11), (t) => { const u = u01(t, L(11), L(12)); MONS.forEach(m => (m.material.map = darkTex)); const b = BEDP(1);
+  lookM(V(b.x + 0.8, 1.5, b.z + 5.2), V(b.x + 0.5, 1.3, b.z + 3.9), V(b.x, 0.9, b.z - 0.2), V(b.x, 0.85, b.z - 0.3), u, 42, 40, t, 0.15); shadowR = 8;
+  OV = both(cardOV('MARCH 12, 2020', L(11) + 0.1, L(12) - 0.05, 0.13, 90, '#ffffff'), cardOV('INDIA’S FIRST COVID-19 DEATH', WT(11, 3), L(12) - 0.05, 0.19, 64, '#ffffff'), cardOV('KARNATAKA', WT(11, 12) - 0.1, L(12) - 0.05, 0.25, 70, '#ffd400')); }, { look: 'night', after: () => { MONS.forEach(m => (m.material.map = heartTex)); } });
+// 12. In Italy, families stuck at home sang together from their balconies. : evening, people on the balconies singing, notes in the air
+const SING = [[WALK[0], 6], [WALK[1], 7], [famA, 8], [WALK[2], 10], [WALK[3], 11], [famB, 13], [WALK[4], 14], [WALK[5], 12]];
+function singers(t, n = 8) { SING.slice(0, n).forEach(([c, b], i) => { const p = ITB[b]; stand(c, p.clone().add(V((i % 2 ? 0.35 : -0.3), 0, -0.05)), 0, t, Math.sin(t * 4 + i) > 0 ? 'talk' : 'smile'); c.root.updateMatrixWorld(true);
+  if (i % 3 !== 2) arm(c, i % 2 ? 'Left' : 'Right', headC(c).add(V((i % 2 ? 0.3 : -0.3) + Math.sin(t * 3 + i) * 0.12, 0.35, 0.15))); else { arm(c, 'Right', p.clone().add(V(0.2, 1.0, 0.42))); arm(c, 'Left', p.clone().add(V(-0.25, 1.0, 0.42))); } }); }
+const notes = (t0, t1, heads) => (g, t) => { const S = S2(), r = rng(21); heads.forEach(([x, y], j) => { for (let i = 0; i < 3; i++) { const k = ((t - t0) * 0.35 + i / 3 + r() * 0.2) % 1, a = Math.sin(k * Math.PI) * clamp((t - t0) / 0.4) * clamp((t1 - t) / 0.3);
+  const nx = x + Math.sin(k * 6 + j) * 30 * S + (r() - 0.5) * 40 * S, ny = y - 40 * S - k * 220 * S; g.save(); g.globalAlpha = a; g.fillStyle = ['#ffd400', '#ffffff', '#7fd4ff'][(i + j) % 3]; g.strokeStyle = '#141216'; g.lineWidth = 4 * S; g.translate(nx, ny); g.scale(S, S);
+  g.beginPath(); g.ellipse(0, 0, 16, 12, -0.4, 0, 7); g.fill(); g.stroke(); g.fillRect(12, -52, 6, 52); g.strokeRect(12, -52, 6, 52); if ((i + j) % 2) { g.fillRect(12, -52, 26, 8); } g.restore(); } }); };
+shot(L(12), (t) => { const u = u01(t, L(12), L(13)); singers(t);
+  lookM(IT(-14, 1.7, 2.4), IT(-12.5, 1.9, 2.4), IT(2, 6.4, -3.2), IT(3, 5.8, -3.2), u, 50, 48, t, 0.4); shadowR = 16; camera.updateMatrixWorld(true);
+  const H = SING.map(([c]) => toScr(headC(c)));
+  OV = both(notes(L(12), L(13), H), cardOV('SINGING FROM BALCONIES', L(12) + 1.4, L(13) - 0.05, 0.13, 76, '#ffd400')); }, { look: 'dusk' });
+// 13. Children painted rainbows, with a promise: everything will be alright. : the rainbow banner, a child waving above it
+shot(L(13), (t) => { const u = u01(t, L(13), L(14)); singers(t); const p = ITB[9]; stand(kid, p.clone().add(V(-0.25, 0.28, 0)), 0, t, 'smile'); kid.root.updateMatrixWorld(true); arm(kid, 'Right', headC(kid).add(V(-0.2 + Math.sin(t * 6) * 0.08, 0.28, 0.12))); 
+  stand(WALK[6], p.clone().add(V(0.45, 0, -0.1)), -0.1, t, 'smile'); WALK[6].root.updateMatrixWorld(true); arm(WALK[6], 'Left', headC(kid).add(V(0.12, 0.02, -0.05)));
+  lookM(IT(-1.2, 3.4, 2.6), IT(-2.0, 4.6, 1.2), IT(-3.2, 6.6, -3.0), IT(-3.2, 6.8, -3.0), u, 46, 44, t, 0.3); shadowR = 10;
+  OV = both(cardOV('ANDRÀ TUTTO BENE', WT(13, 2), L(14) - 0.05, 0.13, 96, '#ffd400'), cardOV('"EVERYTHING WILL BE ALRIGHT"', WT(13, 6) - 0.1, L(14) - 0.05, 0.2, 60, '#ffffff')); }, { look: 'dusk' });
+// 14. Soon, India would find its own way to stand together, at five o'clock... : the globe turns to India, a clock at five
+shot(L(NEXT), (t) => { const u = u01(t, L(NEXT), L(CTA)); earth(1, lerp(3.3, 3.8, ease(u)), 0.05); globeCam(u, t, 18, 15.5); shadowR = 8;
+  OV = both(cardOV('NEXT EPISODE', L(NEXT) + 0.3, L(CTA), 0.13, 60, '#ffffff'), cardOV(NEXT_TITLE, L(NEXT) + 0.5, L(CTA), 0.19, 100, '#ffd400'), (g, tt) => { const t0 = WT(14, 11) - 0.2; if (tt < t0) return; const S = S2(), a = clamp((tt - t0) / 0.25), pop = 0.7 + 0.3 * ease((tt - t0) / 0.3); g.save(); g.globalAlpha = a; g.translate(WW / 2, HH * 0.31); g.scale(pop * S, pop * S);
+    g.fillStyle = '#ffffff'; g.strokeStyle = '#141216'; g.lineWidth = 14; g.beginPath(); g.arc(0, 0, 90, 0, 7); g.fill(); g.stroke(); g.lineCap = 'round'; for (let i = 0; i < 12; i++) { const an = i / 12 * 6.283; g.lineWidth = 6; g.beginPath(); g.moveTo(Math.sin(an) * 72, -Math.cos(an) * 72); g.lineTo(Math.sin(an) * 82, -Math.cos(an) * 82); g.stroke(); }
+    g.lineWidth = 12; g.beginPath(); g.moveTo(0, 0); g.lineTo(Math.sin(5 / 12 * 6.283) * 44, -Math.cos(5 / 12 * 6.283) * 44); g.stroke(); g.lineWidth = 9; g.beginPath(); g.moveTo(0, 0); g.lineTo(0, -66); g.stroke(); g.fillStyle = '#e8141c'; g.beginPath(); g.arc(0, 0, 9, 0, 7); g.fill();
+    g.font = '64px Anton'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.lineWidth = 12; g.strokeStyle = 'rgba(0,0,0,0.85)'; g.strokeText('5 PM', 0, 140); g.fillStyle = '#ffd400'; g.fillText('5 PM', 0, 140); g.restore(); }); }, { look: 'virus' });
+}
+//__EP4__
+// end card (every episode): like + subscribe over the dimmed virus scene, then fade
 shot(L(CTA), (t) => { const u = u01(t, L(CTA), DUR); virusTick(t); lookM(V(VOID.x + 3, VOID.y + 1.0, VOID.z + 13), V(VOID.x + 3.5, VOID.y + 1.2, VOID.z + 15), V(VOID.x, VOID.y, VOID.z), V(VOID.x, VOID.y, VOID.z), u, 40, 40, t, 0.2); shadowR = 12; U.uFade.value = clamp((t - (DUR - 0.5)) / 0.45);
   OV = (g, tt) => { const S = S2(), k = ease((tt - L(CTA)) / 0.35); g.save(); g.globalAlpha = 0.7 * k; g.fillStyle = '#05070f'; g.fillRect(0, 0, WW, HH); g.restore();
     const pop = (d) => 0.6 + 0.4 * ease((tt - L(CTA) - d) / 0.3) + 0.06 * Math.sin(clamp((tt - L(CTA) - d - 0.3) / 0.4) * Math.PI);
@@ -507,14 +901,14 @@ shot(L(CTA), (t) => { const u = u01(t, L(CTA), DUR); virusTick(t); lookM(V(VOID.
     g.fillStyle = '#e8141c'; g.strokeStyle = '#141216'; g.lineWidth = 10; g.beginPath(); g.roundRect(-300, -75, 600, 150, 30); g.fill(); g.stroke(); g.fillStyle = '#ffffff'; g.font = '84px Anton'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('SUBSCRIBE', 0, 6);
     g.translate(370, 0); g.rotate(Math.sin(tt * 14) * 0.25 * clamp(1 - (tt - L(CTA) - 1.2) / 1.2)); g.fillStyle = '#ffd400'; g.beginPath(); g.moveTo(-45, 35); g.quadraticCurveTo(-40, -55, 0, -58); g.quadraticCurveTo(40, -55, 45, 35); g.closePath(); g.fill(); g.stroke(); g.beginPath(); g.arc(0, 48, 14, 0, 7); g.fill(); g.stroke(); g.restore();
     const a3 = clamp((tt - L(CTA) - 1.1) / 0.25); g.save(); g.globalAlpha = a3; g.font = `${78 * S}px Anton`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.lineJoin = 'round'; g.lineWidth = 14 * S; g.strokeStyle = 'rgba(0,0,0,0.85)';
-    g.strokeText('FOR PART 2', WW / 2, HH * 0.6); g.fillStyle = '#ffd400'; g.fillText('FOR PART 2', WW / 2, HH * 0.6); g.restore(); }; }, { look: 'virus' });
+    g.strokeText(`FOR PART ${+EP + 1}`, WW / 2, HH * 0.6); g.fillStyle = '#ffd400'; g.fillText(`FOR PART ${+EP + 1}`, WW / 2, HH * 0.6); g.restore(); }; }, { look: 'virus' });
 
 // ---------- TEST shots (?cam=...) ----------
 if (Q.has('cam')) { SHOTS.length = 0; const k = Q.get('cam');
   shot(0, (t) => {
     if (k === 'cast') { const P = WD(0, 0, 1.5); [doc, nurse, zhang, li, cop, offi, whoW, pats[0]].forEach((c, i) => { stand(c, P.clone().add(V(-3.5 + i * 1.0, 0, 0)), 0, t, 'calm'); }); look(WD(0, 1.3, 7.5), WD(0, 0.9, 1.5), 40); }
     if (k === 'city') look(V(-30, 6.5, 15), V(6, 3.2, -2), 42);
-    if (k === 'mkt') { marketPeople(1); look(MD(-4, 4.2, 15), MD(0, 3.6, -3), 44); }
+    if (k === 'mkt' && EP === '01') { marketPeople(1); look(MD(-4, 4.2, 15), MD(0, 3.6, -3), 44); }
   }, { look: Q.get('lk') || 'ward' });
 }
 

@@ -1,0 +1,783 @@
+{
+ "duration": 66.82,
+ "lines": [
+  {
+   "id": "l00",
+   "text": "March, 2020. The virus had now reached more than a hundred countries.",
+   "start": 0.15,
+   "end": 4.835,
+   "words": [
+    {
+     "w": "March,",
+     "t": 0.15
+    },
+    {
+     "w": "2020.",
+     "t": 0.716
+    },
+    {
+     "w": "The",
+     "t": 1.231
+    },
+    {
+     "w": "virus",
+     "t": 1.489
+    },
+    {
+     "w": "had",
+     "t": 1.849
+    },
+    {
+     "w": "now",
+     "t": 2.106
+    },
+    {
+     "w": "reached",
+     "t": 2.364
+    },
+    {
+     "w": "more",
+     "t": 2.827
+    },
+    {
+     "w": "than",
+     "t": 3.136
+    },
+    {
+     "w": "a",
+     "t": 3.445
+    },
+    {
+     "w": "hundred",
+     "t": 3.6
+    },
+    {
+     "w": "countries.",
+     "t": 4.063
+    }
+   ]
+  },
+  {
+   "id": "l01",
+   "text": "In Europe, Italy was hit first, and hit hardest.",
+   "start": 5.185,
+   "end": 7.88,
+   "words": [
+    {
+     "w": "In",
+     "t": 5.185
+    },
+    {
+     "w": "Europe,",
+     "t": 5.346
+    },
+    {
+     "w": "Italy",
+     "t": 5.829
+    },
+    {
+     "w": "was",
+     "t": 6.11
+    },
+    {
+     "w": "hit",
+     "t": 6.311
+    },
+    {
+     "w": "first,",
+     "t": 6.512
+    },
+    {
+     "w": "and",
+     "t": 6.955
+    },
+    {
+     "w": "hit",
+     "t": 7.156
+    },
+    {
+     "w": "hardest.",
+     "t": 7.357
+    }
+   ]
+  },
+  {
+   "id": "l02",
+   "text": "In the north, hospitals filled up faster than beds could be found.",
+   "start": 8.23,
+   "end": 11.809,
+   "words": [
+    {
+     "w": "In",
+     "t": 8.23
+    },
+    {
+     "w": "the",
+     "t": 8.398
+    },
+    {
+     "w": "north,",
+     "t": 8.609
+    },
+    {
+     "w": "hospitals",
+     "t": 9.072
+    },
+    {
+     "w": "filled",
+     "t": 9.535
+    },
+    {
+     "w": "up",
+     "t": 9.872
+    },
+    {
+     "w": "faster",
+     "t": 10.04
+    },
+    {
+     "w": "than",
+     "t": 10.377
+    },
+    {
+     "w": "beds",
+     "t": 10.63
+    },
+    {
+     "w": "could",
+     "t": 10.882
+    },
+    {
+     "w": "be",
+     "t": 11.177
+    },
+    {
+     "w": "found.",
+     "t": 11.345
+    }
+   ]
+  },
+  {
+   "id": "l03",
+   "text": "Doctors and nurses worked shift after shift, until they could barely stand.",
+   "start": 12.159,
+   "end": 16.51,
+   "words": [
+    {
+     "w": "Doctors",
+     "t": 12.159
+    },
+    {
+     "w": "and",
+     "t": 12.575
+    },
+    {
+     "w": "nurses",
+     "t": 12.807
+    },
+    {
+     "w": "worked",
+     "t": 13.177
+    },
+    {
+     "w": "shift",
+     "t": 13.547
+    },
+    {
+     "w": "after",
+     "t": 13.871
+    },
+    {
+     "w": "shift,",
+     "t": 14.195
+    },
+    {
+     "w": "until",
+     "t": 14.705
+    },
+    {
+     "w": "they",
+     "t": 15.029
+    },
+    {
+     "w": "could",
+     "t": 15.306
+    },
+    {
+     "w": "barely",
+     "t": 15.63
+    },
+    {
+     "w": "stand.",
+     "t": 16.001
+    }
+   ]
+  },
+  {
+   "id": "l04",
+   "text": "On March 9th, Italy locked down the entire country, the first nation to do so.",
+   "start": 16.86,
+   "end": 21.817,
+   "words": [
+    {
+     "w": "On",
+     "t": 16.86
+    },
+    {
+     "w": "March",
+     "t": 17.053
+    },
+    {
+     "w": "9th,",
+     "t": 17.389
+    },
+    {
+     "w": "Italy",
+     "t": 17.823
+    },
+    {
+     "w": "locked",
+     "t": 18.159
+    },
+    {
+     "w": "down",
+     "t": 18.544
+    },
+    {
+     "w": "the",
+     "t": 18.833
+    },
+    {
+     "w": "entire",
+     "t": 19.074
+    },
+    {
+     "w": "country,",
+     "t": 19.459
+    },
+    {
+     "w": "the",
+     "t": 20.084
+    },
+    {
+     "w": "first",
+     "t": 20.325
+    },
+    {
+     "w": "nation",
+     "t": 20.662
+    },
+    {
+     "w": "to",
+     "t": 21.047
+    },
+    {
+     "w": "do",
+     "t": 21.239
+    },
+    {
+     "w": "so.",
+     "t": 21.432
+    }
+   ]
+  },
+  {
+   "id": "l05",
+   "text": "Two days later, the World Health Organization made it official.",
+   "start": 22.167,
+   "end": 25.595,
+   "words": [
+    {
+     "w": "Two",
+     "t": 22.167
+    },
+    {
+     "w": "days",
+     "t": 22.381
+    },
+    {
+     "w": "later,",
+     "t": 22.638
+    },
+    {
+     "w": "the",
+     "t": 23.11
+    },
+    {
+     "w": "World",
+     "t": 23.324
+    },
+    {
+     "w": "Health",
+     "t": 23.624
+    },
+    {
+     "w": "Organization",
+     "t": 23.967
+    },
+    {
+     "w": "made",
+     "t": 24.567
+    },
+    {
+     "w": "it",
+     "t": 24.824
+    },
+    {
+     "w": "official.",
+     "t": 24.995
+    }
+   ]
+  },
+  {
+   "id": "l06",
+   "text": "COVID-19 was now a pandemic.",
+   "start": 25.945,
+   "end": 28.255,
+   "words": [
+    {
+     "w": "COVID-19",
+     "t": 25.945
+    },
+    {
+     "w": "was",
+     "t": 26.569
+    },
+    {
+     "w": "now",
+     "t": 26.881
+    },
+    {
+     "w": "a",
+     "t": 27.194
+    },
+    {
+     "w": "pandemic.",
+     "t": 27.381
+    }
+   ]
+  },
+  {
+   "id": "l07",
+   "text": "More than 118,000 cases, in 114 countries.",
+   "start": 28.605,
+   "end": 33.483,
+   "words": [
+    {
+     "w": "More",
+     "t": 28.605
+    },
+    {
+     "w": "than",
+     "t": 29.127
+    },
+    {
+     "w": "118,000",
+     "t": 29.65
+    },
+    {
+     "w": "cases,",
+     "t": 30.434
+    },
+    {
+     "w": "in",
+     "t": 31.392
+    },
+    {
+     "w": "114",
+     "t": 31.741
+    },
+    {
+     "w": "countries.",
+     "t": 32.176
+    }
+   ]
+  },
+  {
+   "id": "l08",
+   "text": "Almost overnight, borders began to close.",
+   "start": 33.833,
+   "end": 36.432,
+   "words": [
+    {
+     "w": "Almost",
+     "t": 33.833
+    },
+    {
+     "w": "overnight,",
+     "t": 34.218
+    },
+    {
+     "w": "borders",
+     "t": 34.94
+    },
+    {
+     "w": "began",
+     "t": 35.373
+    },
+    {
+     "w": "to",
+     "t": 35.71
+    },
+    {
+     "w": "close.",
+     "t": 35.902
+    }
+   ]
+  },
+  {
+   "id": "l09",
+   "text": "Flights were grounded. Airports emptied. Travellers rushed to get home.",
+   "start": 36.782,
+   "end": 40.866,
+   "words": [
+    {
+     "w": "Flights",
+     "t": 36.782
+    },
+    {
+     "w": "were",
+     "t": 37.186
+    },
+    {
+     "w": "grounded.",
+     "t": 37.455
+    },
+    {
+     "w": "Airports",
+     "t": 38.083
+    },
+    {
+     "w": "emptied.",
+     "t": 38.532
+    },
+    {
+     "w": "Travellers",
+     "t": 39.115
+    },
+    {
+     "w": "rushed",
+     "t": 39.654
+    },
+    {
+     "w": "to",
+     "t": 40.013
+    },
+    {
+     "w": "get",
+     "t": 40.193
+    },
+    {
+     "w": "home.",
+     "t": 40.417
+    }
+   ]
+  },
+  {
+   "id": "l10",
+   "text": "India suspended nearly all visas for foreign visitors.",
+   "start": 41.216,
+   "end": 44.634,
+   "words": [
+    {
+     "w": "India",
+     "t": 41.216
+    },
+    {
+     "w": "suspended",
+     "t": 41.578
+    },
+    {
+     "w": "nearly",
+     "t": 42.148
+    },
+    {
+     "w": "all",
+     "t": 42.562
+    },
+    {
+     "w": "visas",
+     "t": 42.821
+    },
+    {
+     "w": "for",
+     "t": 43.184
+    },
+    {
+     "w": "foreign",
+     "t": 43.443
+    },
+    {
+     "w": "visitors.",
+     "t": 43.909
+    }
+   ]
+  },
+  {
+   "id": "l11",
+   "text": "On March 12th, India confirmed its first death from the virus, in Karnataka.",
+   "start": 44.984,
+   "end": 49.813,
+   "words": [
+    {
+     "w": "On",
+     "t": 44.984
+    },
+    {
+     "w": "March",
+     "t": 45.18
+    },
+    {
+     "w": "12th,",
+     "t": 45.521
+    },
+    {
+     "w": "India",
+     "t": 46.009
+    },
+    {
+     "w": "confirmed",
+     "t": 46.35
+    },
+    {
+     "w": "its",
+     "t": 46.887
+    },
+    {
+     "w": "first",
+     "t": 47.13
+    },
+    {
+     "w": "death",
+     "t": 47.472
+    },
+    {
+     "w": "from",
+     "t": 47.813
+    },
+    {
+     "w": "the",
+     "t": 48.106
+    },
+    {
+     "w": "virus,",
+     "t": 48.35
+    },
+    {
+     "w": "in",
+     "t": 48.886
+    },
+    {
+     "w": "Karnataka.",
+     "t": 49.081
+    }
+   ]
+  },
+  {
+   "id": "l12",
+   "text": "In Italy, families stuck at home sang together from their balconies.",
+   "start": 50.163,
+   "end": 53.852,
+   "words": [
+    {
+     "w": "In",
+     "t": 50.163
+    },
+    {
+     "w": "Italy,",
+     "t": 50.335
+    },
+    {
+     "w": "families",
+     "t": 50.806
+    },
+    {
+     "w": "stuck",
+     "t": 51.235
+    },
+    {
+     "w": "at",
+     "t": 51.536
+    },
+    {
+     "w": "home",
+     "t": 51.707
+    },
+    {
+     "w": "sang",
+     "t": 51.965
+    },
+    {
+     "w": "together",
+     "t": 52.222
+    },
+    {
+     "w": "from",
+     "t": 52.651
+    },
+    {
+     "w": "their",
+     "t": 52.908
+    },
+    {
+     "w": "balconies.",
+     "t": 53.209
+    }
+   ]
+  },
+  {
+   "id": "l13",
+   "text": "Children painted rainbows, with a promise: everything will be alright.",
+   "start": 54.202,
+   "end": 58.301,
+   "words": [
+    {
+     "w": "Children",
+     "t": 54.202
+    },
+    {
+     "w": "painted",
+     "t": 54.657
+    },
+    {
+     "w": "rainbows,",
+     "t": 55.067
+    },
+    {
+     "w": "with",
+     "t": 55.705
+    },
+    {
+     "w": "a",
+     "t": 55.978
+    },
+    {
+     "w": "promise:",
+     "t": 56.115
+    },
+    {
+     "w": "everything",
+     "t": 56.707
+    },
+    {
+     "w": "will",
+     "t": 57.253
+    },
+    {
+     "w": "be",
+     "t": 57.526
+    },
+    {
+     "w": "alright.",
+     "t": 57.709
+    }
+   ]
+  },
+  {
+   "id": "l14",
+   "text": "Soon, India would find its own way to stand together, at five o'clock...",
+   "start": 58.651,
+   "end": 62.7,
+   "words": [
+    {
+     "w": "Soon,",
+     "t": 58.651
+    },
+    {
+     "w": "India",
+     "t": 59.077
+    },
+    {
+     "w": "would",
+     "t": 59.375
+    },
+    {
+     "w": "find",
+     "t": 59.673
+    },
+    {
+     "w": "its",
+     "t": 59.929
+    },
+    {
+     "w": "own",
+     "t": 60.142
+    },
+    {
+     "w": "way",
+     "t": 60.355
+    },
+    {
+     "w": "to",
+     "t": 60.569
+    },
+    {
+     "w": "stand",
+     "t": 60.739
+    },
+    {
+     "w": "together,",
+     "t": 61.037
+    },
+    {
+     "w": "at",
+     "t": 61.634
+    },
+    {
+     "w": "5",
+     "t": 61.805
+    },
+    {
+     "w": "o'clock...",
+     "t": 62.06
+    }
+   ]
+  },
+  {
+   "id": "l15",
+   "text": "Like and subscribe, so you don't miss part 4.",
+   "start": 63.75,
+   "end": 66.324,
+   "words": [
+    {
+     "w": "Like",
+     "t": 63.75
+    },
+    {
+     "w": "and",
+     "t": 64.003
+    },
+    {
+     "w": "subscribe,",
+     "t": 64.214
+    },
+    {
+     "w": "so",
+     "t": 64.847
+    },
+    {
+     "w": "you",
+     "t": 65.016
+    },
+    {
+     "w": "don't",
+     "t": 65.227
+    },
+    {
+     "w": "miss",
+     "t": 65.522
+    },
+    {
+     "w": "part",
+     "t": 65.776
+    },
+    {
+     "w": "4.",
+     "t": 66.029
+    }
+   ]
+  }
+ ],
+ "tempo": 1.0,
+ "gapBeforeEnd": 0.7
+}

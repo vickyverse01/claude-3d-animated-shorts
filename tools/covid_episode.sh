@@ -13,7 +13,7 @@ T0=${T0:-0}; T1=${T1:-$DUR}; F0=$(python3 -c "print(round($T0*$FPS))"); F1=$(pyt
 # 2. frames in resumable chunks (CHUNK frames each, JOBS at a time); a finished chunk leaves a .done file and is skipped on a re-run
 CHUNK=${CHUNK:-90}; CD=$O/chunks-ep$EP; mkdir -p $CD; : > $CD/list.txt; Q=()
 for ((a=F0;a<F1;a+=CHUNK)); do b=$((a+CHUNK)); [ $b -gt $F1 ] && b=$F1; echo "file 'f$a-$b.mp4'" >> $CD/list.txt; [ -f $CD/f$a-$b.done ] || Q+=("$a $b"); done
-printf '%s\n' "${Q[@]}" | grep . | xargs -P $JOBS -L 1 bash -c 'cd '"$E"' && PAGE=covid.html XQ="&ep='"$1"'" F0=$0 F1=$1 node render.cjs out/covid/chunks-ep'"$EP"'/f$0-$1.mp4 '"$RW $RH $FPS"' > /tmp/covid-f$0.log 2>&1 && touch '"$CD"'/f$0-$1.done' || true
+printf '%s\n' "${Q[@]}" | grep . | xargs -P $JOBS -L 1 bash -c 'cd '"$E"' && PAGE='"${PAGE:-covid.html}"' XQ="&ep='"$1"'" F0=$0 F1=$1 node render.cjs out/covid/chunks-ep'"$EP"'/f$0-$1.mp4 '"$RW $RH $FPS"' > /tmp/covid-f$0.log 2>&1 && touch '"$CD"'/f$0-$1.done' || true
 for l in $(sed "s/file '\(.*\).mp4'/\1/" $CD/list.txt); do [ -f $CD/$l.done ] || { echo "chunk $l missing: re-run to resume"; exit 1; }; done
 ffmpeg -v error -y -f concat -safe 0 -i $CD/list.txt -c copy $O/ep$EP-video.mp4
 # 3. overlay captions + voice (with a little room tone)

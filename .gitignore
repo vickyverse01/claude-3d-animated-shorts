@@ -9,3 +9,5 @@ engine/film/*.otf
 .DS_Store
 engine/assets/props/polyhaven/
 work/
+engine/covid_r*.html
+engine/covid_r*.js

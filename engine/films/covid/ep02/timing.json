@@ -1,0 +1,783 @@
+{
+ "duration": 67.09,
+ "lines": [
+  {
+   "id": "l00",
+   "text": "January, 2020. The mystery illness in Wuhan was spreading.",
+   "start": 0.15,
+   "end": 4.177,
+   "words": [
+    {
+     "w": "January,",
+     "t": 0.15
+    },
+    {
+     "w": "2020.",
+     "t": 0.83
+    },
+    {
+     "w": "The",
+     "t": 1.353
+    },
+    {
+     "w": "mystery",
+     "t": 1.615
+    },
+    {
+     "w": "illness",
+     "t": 2.085
+    },
+    {
+     "w": "in",
+     "t": 2.556
+    },
+    {
+     "w": "Wuhan",
+     "t": 2.765
+    },
+    {
+     "w": "was",
+     "t": 3.131
+    },
+    {
+     "w": "spreading.",
+     "t": 3.393
+    }
+   ]
+  },
+  {
+   "id": "l01",
+   "text": "Chinese scientists looked closer, and found a brand-new coronavirus.",
+   "start": 4.527,
+   "end": 8.847,
+   "words": [
+    {
+     "w": "Chinese",
+     "t": 4.527
+    },
+    {
+     "w": "scientists",
+     "t": 4.99
+    },
+    {
+     "w": "looked",
+     "t": 5.607
+    },
+    {
+     "w": "closer,",
+     "t": 6.019
+    },
+    {
+     "w": "and",
+     "t": 6.636
+    },
+    {
+     "w": "found",
+     "t": 6.893
+    },
+    {
+     "w": "a",
+     "t": 7.253
+    },
+    {
+     "w": "brand-new",
+     "t": 7.407
+    },
+    {
+     "w": "coronavirus.",
+     "t": 7.972
+    }
+   ]
+  },
+  {
+   "id": "l02",
+   "text": "Under the microscope, it was covered in spikes, like a tiny crown.",
+   "start": 9.197,
+   "end": 13.035,
+   "words": [
+    {
+     "w": "Under",
+     "t": 9.197
+    },
+    {
+     "w": "the",
+     "t": 9.502
+    },
+    {
+     "w": "microscope,",
+     "t": 9.72
+    },
+    {
+     "w": "it",
+     "t": 10.418
+    },
+    {
+     "w": "was",
+     "t": 10.592
+    },
+    {
+     "w": "covered",
+     "t": 10.81
+    },
+    {
+     "w": "in",
+     "t": 11.203
+    },
+    {
+     "w": "spikes,",
+     "t": 11.377
+    },
+    {
+     "w": "like",
+     "t": 11.901
+    },
+    {
+     "w": "a",
+     "t": 12.162
+    },
+    {
+     "w": "tiny",
+     "t": 12.293
+    },
+    {
+     "w": "crown.",
+     "t": 12.555
+    }
+   ]
+  },
+  {
+   "id": "l03",
+   "text": "That's where the name comes from: corona is Latin for crown.",
+   "start": 13.385,
+   "end": 16.842,
+   "words": [
+    {
+     "w": "That's",
+     "t": 13.385
+    },
+    {
+     "w": "where",
+     "t": 13.739
+    },
+    {
+     "w": "the",
+     "t": 14.05
+    },
+    {
+     "w": "name",
+     "t": 14.271
+    },
+    {
+     "w": "comes",
+     "t": 14.537
+    },
+    {
+     "w": "from:",
+     "t": 14.847
+    },
+    {
+     "w": "corona",
+     "t": 15.291
+    },
+    {
+     "w": "is",
+     "t": 15.645
+    },
+    {
+     "w": "Latin",
+     "t": 15.822
+    },
+    {
+     "w": "for",
+     "t": 16.133
+    },
+    {
+     "w": "crown.",
+     "t": 16.354
+    }
+   ]
+  },
+  {
+   "id": "l04",
+   "text": "Within days, scientists shared its genetic code with the whole world.",
+   "start": 17.192,
+   "end": 21.069,
+   "words": [
+    {
+     "w": "Within",
+     "t": 17.192
+    },
+    {
+     "w": "days,",
+     "t": 17.548
+    },
+    {
+     "w": "scientists",
+     "t": 17.994
+    },
+    {
+     "w": "shared",
+     "t": 18.529
+    },
+    {
+     "w": "its",
+     "t": 18.885
+    },
+    {
+     "w": "genetic",
+     "t": 19.108
+    },
+    {
+     "w": "code",
+     "t": 19.509
+    },
+    {
+     "w": "with",
+     "t": 19.777
+    },
+    {
+     "w": "the",
+     "t": 20.044
+    },
+    {
+     "w": "whole",
+     "t": 20.267
+    },
+    {
+     "w": "world.",
+     "t": 20.579
+    }
+   ]
+  },
+  {
+   "id": "l05",
+   "text": "Then came the proof everyone feared: it spread from person to person.",
+   "start": 21.419,
+   "end": 25.364,
+   "words": [
+    {
+     "w": "Then",
+     "t": 21.419
+    },
+    {
+     "w": "came",
+     "t": 21.688
+    },
+    {
+     "w": "the",
+     "t": 21.957
+    },
+    {
+     "w": "proof",
+     "t": 22.181
+    },
+    {
+     "w": "everyone",
+     "t": 22.495
+    },
+    {
+     "w": "feared:",
+     "t": 22.943
+    },
+    {
+     "w": "it",
+     "t": 23.481
+    },
+    {
+     "w": "spread",
+     "t": 23.66
+    },
+    {
+     "w": "from",
+     "t": 24.019
+    },
+    {
+     "w": "person",
+     "t": 24.288
+    },
+    {
+     "w": "to",
+     "t": 24.646
+    },
+    {
+     "w": "person.",
+     "t": 24.826
+    }
+   ]
+  },
+  {
+   "id": "l06",
+   "text": "On January 23rd, China did something the world had never seen.",
+   "start": 25.714,
+   "end": 29.796,
+   "words": [
+    {
+     "w": "On",
+     "t": 25.714
+    },
+    {
+     "w": "January",
+     "t": 25.918
+    },
+    {
+     "w": "23rd,",
+     "t": 26.377
+    },
+    {
+     "w": "China",
+     "t": 26.887
+    },
+    {
+     "w": "did",
+     "t": 27.245
+    },
+    {
+     "w": "something",
+     "t": 27.5
+    },
+    {
+     "w": "the",
+     "t": 28.061
+    },
+    {
+     "w": "world",
+     "t": 28.316
+    },
+    {
+     "w": "had",
+     "t": 28.674
+    },
+    {
+     "w": "never",
+     "t": 28.929
+    },
+    {
+     "w": "seen.",
+     "t": 29.286
+    }
+   ]
+  },
+  {
+   "id": "l07",
+   "text": "It locked down Wuhan, a city of eleven million people.",
+   "start": 30.146,
+   "end": 33.615,
+   "words": [
+    {
+     "w": "It",
+     "t": 30.146
+    },
+    {
+     "w": "locked",
+     "t": 30.342
+    },
+    {
+     "w": "down",
+     "t": 30.732
+    },
+    {
+     "w": "Wuhan,",
+     "t": 31.026
+    },
+    {
+     "w": "a",
+     "t": 31.563
+    },
+    {
+     "w": "city",
+     "t": 31.709
+    },
+    {
+     "w": "of",
+     "t": 32.003
+    },
+    {
+     "w": "11 million",
+     "t": 32.198
+    },
+    {
+     "w": "people.",
+     "t": 33.028
+    }
+   ]
+  },
+  {
+   "id": "l08",
+   "text": "Trains stopped. Flights were cancelled. The streets went silent.",
+   "start": 33.965,
+   "end": 37.571,
+   "words": [
+    {
+     "w": "Trains",
+     "t": 33.965
+    },
+    {
+     "w": "stopped.",
+     "t": 34.312
+    },
+    {
+     "w": "Flights",
+     "t": 34.877
+    },
+    {
+     "w": "were",
+     "t": 35.268
+    },
+    {
+     "w": "cancelled.",
+     "t": 35.529
+    },
+    {
+     "w": "The",
+     "t": 36.181
+    },
+    {
+     "w": "streets",
+     "t": 36.398
+    },
+    {
+     "w": "went",
+     "t": 36.789
+    },
+    {
+     "w": "silent.",
+     "t": 37.05
+    }
+   ]
+  },
+  {
+   "id": "l09",
+   "text": "But the virus had already travelled.",
+   "start": 37.921,
+   "end": 39.825,
+   "words": [
+    {
+     "w": "But",
+     "t": 37.921
+    },
+    {
+     "w": "the",
+     "t": 38.128
+    },
+    {
+     "w": "virus",
+     "t": 38.335
+    },
+    {
+     "w": "had",
+     "t": 38.625
+    },
+    {
+     "w": "already",
+     "t": 38.831
+    },
+    {
+     "w": "travelled.",
+     "t": 39.204
+    }
+   ]
+  },
+  {
+   "id": "l10",
+   "text": "On January 30th, the World Health Organization declared a global health emergency.",
+   "start": 40.175,
+   "end": 45.312,
+   "words": [
+    {
+     "w": "On",
+     "t": 40.175
+    },
+    {
+     "w": "January",
+     "t": 40.378
+    },
+    {
+     "w": "30th,",
+     "t": 40.836
+    },
+    {
+     "w": "the",
+     "t": 41.345
+    },
+    {
+     "w": "World",
+     "t": 41.599
+    },
+    {
+     "w": "Health",
+     "t": 41.955
+    },
+    {
+     "w": "Organization",
+     "t": 42.362
+    },
+    {
+     "w": "declared",
+     "t": 43.074
+    },
+    {
+     "w": "a",
+     "t": 43.583
+    },
+    {
+     "w": "global",
+     "t": 43.735
+    },
+    {
+     "w": "health",
+     "t": 44.142
+    },
+    {
+     "w": "emergency.",
+     "t": 44.549
+    }
+   ]
+  },
+  {
+   "id": "l11",
+   "text": "That same day, India confirmed its first case: a student back home in Kerala from Wuhan.",
+   "start": 45.662,
+   "end": 51.236,
+   "words": [
+    {
+     "w": "That",
+     "t": 45.662
+    },
+    {
+     "w": "same",
+     "t": 45.955
+    },
+    {
+     "w": "day,",
+     "t": 46.249
+    },
+    {
+     "w": "India",
+     "t": 46.689
+    },
+    {
+     "w": "confirmed",
+     "t": 47.031
+    },
+    {
+     "w": "its",
+     "t": 47.569
+    },
+    {
+     "w": "first",
+     "t": 47.813
+    },
+    {
+     "w": "case:",
+     "t": 48.155
+    },
+    {
+     "w": "a",
+     "t": 48.644
+    },
+    {
+     "w": "student",
+     "t": 48.791
+    },
+    {
+     "w": "back",
+     "t": 49.231
+    },
+    {
+     "w": "home",
+     "t": 49.524
+    },
+    {
+     "w": "in",
+     "t": 49.818
+    },
+    {
+     "w": "Kerala",
+     "t": 50.013
+    },
+    {
+     "w": "from",
+     "t": 50.404
+    },
+    {
+     "w": "Wuhan.",
+     "t": 50.698
+    }
+   ]
+  },
+  {
+   "id": "l12",
+   "text": "On February 11th, the disease finally got its official name.",
+   "start": 51.586,
+   "end": 55.433,
+   "words": [
+    {
+     "w": "On",
+     "t": 51.586
+    },
+    {
+     "w": "February",
+     "t": 51.785
+    },
+    {
+     "w": "11th,",
+     "t": 52.285
+    },
+    {
+     "w": "the",
+     "t": 52.785
+    },
+    {
+     "w": "disease",
+     "t": 53.034
+    },
+    {
+     "w": "finally",
+     "t": 53.484
+    },
+    {
+     "w": "got",
+     "t": 53.934
+    },
+    {
+     "w": "its",
+     "t": 54.184
+    },
+    {
+     "w": "official",
+     "t": 54.433
+    },
+    {
+     "w": "name.",
+     "t": 54.933
+    }
+   ]
+  },
+  {
+   "id": "l13",
+   "text": "COVID-19. Corona, virus, disease, 2019.",
+   "start": 55.783,
+   "end": 59.671,
+   "words": [
+    {
+     "w": "COVID-19.",
+     "t": 55.783
+    },
+    {
+     "w": "Corona,",
+     "t": 56.69
+    },
+    {
+     "w": "virus,",
+     "t": 57.468
+    },
+    {
+     "w": "disease,",
+     "t": 58.181
+    },
+    {
+     "w": "2019.",
+     "t": 59.023
+    }
+   ]
+  },
+  {
+   "id": "l14",
+   "text": "But a name couldn't stop it. Soon, it would be everywhere...",
+   "start": 60.021,
+   "end": 62.974,
+   "words": [
+    {
+     "w": "But",
+     "t": 60.021
+    },
+    {
+     "w": "a",
+     "t": 60.203
+    },
+    {
+     "w": "name",
+     "t": 60.313
+    },
+    {
+     "w": "couldn't",
+     "t": 60.532
+    },
+    {
+     "w": "stop",
+     "t": 60.896
+    },
+    {
+     "w": "it.",
+     "t": 61.115
+    },
+    {
+     "w": "Soon,",
+     "t": 61.406
+    },
+    {
+     "w": "it",
+     "t": 61.771
+    },
+    {
+     "w": "would",
+     "t": 61.917
+    },
+    {
+     "w": "be",
+     "t": 62.172
+    },
+    {
+     "w": "everywhere...",
+     "t": 62.318
+    }
+   ]
+  },
+  {
+   "id": "l15",
+   "text": "Like and subscribe, so you don't miss part three.",
+   "start": 64.024,
+   "end": 66.594,
+   "words": [
+    {
+     "w": "Like",
+     "t": 64.024
+    },
+    {
+     "w": "and",
+     "t": 64.261
+    },
+    {
+     "w": "subscribe,",
+     "t": 64.459
+    },
+    {
+     "w": "so",
+     "t": 65.052
+    },
+    {
+     "w": "you",
+     "t": 65.21
+    },
+    {
+     "w": "don't",
+     "t": 65.408
+    },
+    {
+     "w": "miss",
+     "t": 65.685
+    },
+    {
+     "w": "part",
+     "t": 65.922
+    },
+    {
+     "w": "3.",
+     "t": 66.159
+    }
+   ]
+  }
+ ],
+ "tempo": 1.0,
+ "gapBeforeEnd": 0.7
+}

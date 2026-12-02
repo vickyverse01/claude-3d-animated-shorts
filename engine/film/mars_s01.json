@@ -1,0 +1,149 @@
+{
+ "duration": 11.548,
+ "lines": [
+  {
+   "id": "l1",
+   "text": "Picture this. You're standing on Mars, watching the Sun go down.",
+   "start": 0.3,
+   "end": 3.988,
+   "words": [
+    {
+     "w": "Picture",
+     "t": 0.3
+    },
+    {
+     "w": "this.",
+     "t": 0.691
+    },
+    {
+     "w": "You're",
+     "t": 1.124
+    },
+    {
+     "w": "standing",
+     "t": 1.472
+    },
+    {
+     "w": "on",
+     "t": 1.906
+    },
+    {
+     "w": "Mars,",
+     "t": 2.079
+    },
+    {
+     "w": "watching",
+     "t": 2.513
+    },
+    {
+     "w": "the",
+     "t": 2.947
+    },
+    {
+     "w": "Sun",
+     "t": 3.164
+    },
+    {
+     "w": "go",
+     "t": 3.381
+    },
+    {
+     "w": "down.",
+     "t": 3.554
+    }
+   ]
+  },
+  {
+   "id": "l2",
+   "text": "But instead of orange and red\u2026 the sky around the Sun glows blue.",
+   "start": 4.338,
+   "end": 8.23,
+   "words": [
+    {
+     "w": "But",
+     "t": 4.338
+    },
+    {
+     "w": "instead",
+     "t": 4.567
+    },
+    {
+     "w": "of",
+     "t": 4.979
+    },
+    {
+     "w": "orange",
+     "t": 5.162
+    },
+    {
+     "w": "and",
+     "t": 5.529
+    },
+    {
+     "w": "red\u2026",
+     "t": 5.758
+    },
+    {
+     "w": "the",
+     "t": 6.17
+    },
+    {
+     "w": "sky",
+     "t": 6.398
+    },
+    {
+     "w": "around",
+     "t": 6.627
+    },
+    {
+     "w": "the",
+     "t": 6.994
+    },
+    {
+     "w": "Sun",
+     "t": 7.222
+    },
+    {
+     "w": "glows",
+     "t": 7.451
+    },
+    {
+     "w": "blue.",
+     "t": 7.772
+    }
+   ]
+  },
+  {
+   "id": "l3",
+   "text": "Sounds impossible, right? But it's real!",
+   "start": 8.58,
+   "end": 10.948,
+   "words": [
+    {
+     "w": "Sounds",
+     "t": 8.58
+    },
+    {
+     "w": "impossible,",
+     "t": 8.918
+    },
+    {
+     "w": "right?",
+     "t": 9.595
+    },
+    {
+     "w": "But",
+     "t": 10.06
+    },
+    {
+     "w": "it's",
+     "t": 10.272
+    },
+    {
+     "w": "real!",
+     "t": 10.525
+    }
+   ]
+  }
+ ]
+}

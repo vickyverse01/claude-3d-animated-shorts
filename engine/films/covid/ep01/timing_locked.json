@@ -1,0 +1,727 @@
+{
+ "duration": 62.08,
+ "lines": [
+  {
+   "id": "l00",
+   "text": "December, 2019. Wuhan, China.",
+   "start": 0.15,
+   "end": 2.44,
+   "words": [
+    {
+     "w": "December,",
+     "t": 0.15
+    },
+    {
+     "w": "2019.",
+     "t": 0.847
+    },
+    {
+     "w": "Wuhan,",
+     "t": 1.345
+    },
+    {
+     "w": "China.",
+     "t": 1.892
+    }
+   ]
+  },
+  {
+   "id": "l01",
+   "text": "A city of eleven million people, getting ready for the new year.",
+   "start": 2.94,
+   "end": 6.477,
+   "words": [
+    {
+     "w": "A",
+     "t": 2.94
+    },
+    {
+     "w": "city",
+     "t": 3.068
+    },
+    {
+     "w": "of",
+     "t": 3.323
+    },
+    {
+     "w": "11 million",
+     "t": 3.494
+    },
+    {
+     "w": "people,",
+     "t": 4.218
+    },
+    {
+     "w": "getting",
+     "t": 4.73
+    },
+    {
+     "w": "ready",
+     "t": 5.113
+    },
+    {
+     "w": "for",
+     "t": 5.411
+    },
+    {
+     "w": "the",
+     "t": 5.624
+    },
+    {
+     "w": "new",
+     "t": 5.838
+    },
+    {
+     "w": "year.",
+     "t": 6.051
+    }
+   ]
+  },
+  {
+   "id": "l02",
+   "text": "But inside its hospitals, doctors were seeing something strange.",
+   "start": 6.977,
+   "end": 10.591,
+   "words": [
+    {
+     "w": "But",
+     "t": 6.977
+    },
+    {
+     "w": "inside",
+     "t": 7.203
+    },
+    {
+     "w": "its",
+     "t": 7.564
+    },
+    {
+     "w": "hospitals,",
+     "t": 7.79
+    },
+    {
+     "w": "doctors",
+     "t": 8.468
+    },
+    {
+     "w": "were",
+     "t": 8.874
+    },
+    {
+     "w": "seeing",
+     "t": 9.145
+    },
+    {
+     "w": "something",
+     "t": 9.507
+    },
+    {
+     "w": "strange.",
+     "t": 10.004
+    }
+   ]
+  },
+  {
+   "id": "l03",
+   "text": "Patients came in with high fevers and dry coughs.",
+   "start": 11.091,
+   "end": 13.742,
+   "words": [
+    {
+     "w": "Patients",
+     "t": 11.091
+    },
+    {
+     "w": "came",
+     "t": 11.519
+    },
+    {
+     "w": "in",
+     "t": 11.775
+    },
+    {
+     "w": "with",
+     "t": 11.946
+    },
+    {
+     "w": "high",
+     "t": 12.203
+    },
+    {
+     "w": "fevers",
+     "t": 12.459
+    },
+    {
+     "w": "and",
+     "t": 12.801
+    },
+    {
+     "w": "dry",
+     "t": 13.015
+    },
+    {
+     "w": "coughs.",
+     "t": 13.229
+    }
+   ]
+  },
+  {
+   "id": "l04",
+   "text": "Their lung scans looked cloudy, like frosted glass.",
+   "start": 14.242,
+   "end": 17.008,
+   "words": [
+    {
+     "w": "Their",
+     "t": 14.242
+    },
+    {
+     "w": "lung",
+     "t": 14.535
+    },
+    {
+     "w": "scans",
+     "t": 14.787
+    },
+    {
+     "w": "looked",
+     "t": 15.08
+    },
+    {
+     "w": "cloudy,",
+     "t": 15.415
+    },
+    {
+     "w": "like",
+     "t": 15.918
+    },
+    {
+     "w": "frosted",
+     "t": 16.17
+    },
+    {
+     "w": "glass.",
+     "t": 16.547
+    }
+   ]
+  },
+  {
+   "id": "l05",
+   "text": "Yet the usual tests for flu came back negative.",
+   "start": 17.508,
+   "end": 20.034,
+   "words": [
+    {
+     "w": "Yet",
+     "t": 17.508
+    },
+    {
+     "w": "the",
+     "t": 17.718
+    },
+    {
+     "w": "usual",
+     "t": 17.929
+    },
+    {
+     "w": "tests",
+     "t": 18.224
+    },
+    {
+     "w": "for",
+     "t": 18.518
+    },
+    {
+     "w": "flu",
+     "t": 18.729
+    },
+    {
+     "w": "came",
+     "t": 18.939
+    },
+    {
+     "w": "back",
+     "t": 19.192
+    },
+    {
+     "w": "negative.",
+     "t": 19.445
+    }
+   ]
+  },
+  {
+   "id": "l06",
+   "text": "Many of the first patients were linked to one place:",
+   "start": 20.534,
+   "end": 23.067,
+   "words": [
+    {
+     "w": "Many",
+     "t": 20.534
+    },
+    {
+     "w": "of",
+     "t": 20.765
+    },
+    {
+     "w": "the",
+     "t": 20.918
+    },
+    {
+     "w": "first",
+     "t": 21.11
+    },
+    {
+     "w": "patients",
+     "t": 21.379
+    },
+    {
+     "w": "were",
+     "t": 21.762
+    },
+    {
+     "w": "linked",
+     "t": 21.993
+    },
+    {
+     "w": "to",
+     "t": 22.3
+    },
+    {
+     "w": "one",
+     "t": 22.453
+    },
+    {
+     "w": "place:",
+     "t": 22.645
+    }
+   ]
+  },
+  {
+   "id": "l07",
+   "text": "the busy Huanan seafood market.",
+   "start": 23.567,
+   "end": 25.486,
+   "words": [
+    {
+     "w": "the",
+     "t": 23.567
+    },
+    {
+     "w": "busy",
+     "t": 23.807
+    },
+    {
+     "w": "Huanan",
+     "t": 24.095
+    },
+    {
+     "w": "seafood",
+     "t": 24.479
+    },
+    {
+     "w": "market.",
+     "t": 24.911
+    }
+   ]
+  },
+  {
+   "id": "l08",
+   "text": "On December twenty-seventh, Doctor Zhang Jixian reported the strange cases to health officials.",
+   "start": 25.986,
+   "end": 32.729,
+   "words": [
+    {
+     "w": "On",
+     "t": 25.986
+    },
+    {
+     "w": "December",
+     "t": 26.221
+    },
+    {
+     "w": "27th,",
+     "t": 26.807
+    },
+    {
+     "w": "Doctor",
+     "t": 27.98
+    },
+    {
+     "w": "Zhang",
+     "t": 28.449
+    },
+    {
+     "w": "Jixian",
+     "t": 28.859
+    },
+    {
+     "w": "reported",
+     "t": 29.328
+    },
+    {
+     "w": "the",
+     "t": 29.914
+    },
+    {
+     "w": "strange",
+     "t": 30.208
+    },
+    {
+     "w": "cases",
+     "t": 30.735
+    },
+    {
+     "w": "to",
+     "t": 31.146
+    },
+    {
+     "w": "health",
+     "t": 31.38
+    },
+    {
+     "w": "officials.",
+     "t": 31.849
+    }
+   ]
+  },
+  {
+   "id": "l09",
+   "text": "Three days later, eye doctor Li Wenliang warned his friends to protect themselves.",
+   "start": 33.229,
+   "end": 38.363,
+   "words": [
+    {
+     "w": "3",
+     "t": 33.229
+    },
+    {
+     "w": "days",
+     "t": 33.581
+    },
+    {
+     "w": "later,",
+     "t": 33.883
+    },
+    {
+     "w": "eye",
+     "t": 34.437
+    },
+    {
+     "w": "doctor",
+     "t": 34.689
+    },
+    {
+     "w": "Li",
+     "t": 35.091
+    },
+    {
+     "w": "Wenliang",
+     "t": 35.293
+    },
+    {
+     "w": "warned",
+     "t": 35.796
+    },
+    {
+     "w": "his",
+     "t": 36.199
+    },
+    {
+     "w": "friends",
+     "t": 36.45
+    },
+    {
+     "w": "to",
+     "t": 36.903
+    },
+    {
+     "w": "protect",
+     "t": 37.105
+    },
+    {
+     "w": "themselves.",
+     "t": 37.558
+    }
+   ]
+  },
+  {
+   "id": "l10",
+   "text": "Police told him to stop spreading rumours. Weeks later, the same illness took his life.",
+   "start": 38.863,
+   "end": 44.036,
+   "words": [
+    {
+     "w": "Police",
+     "t": 38.863
+    },
+    {
+     "w": "told",
+     "t": 39.232
+    },
+    {
+     "w": "him",
+     "t": 39.509
+    },
+    {
+     "w": "to",
+     "t": 39.74
+    },
+    {
+     "w": "stop",
+     "t": 39.925
+    },
+    {
+     "w": "spreading",
+     "t": 40.202
+    },
+    {
+     "w": "rumours.",
+     "t": 40.71
+    },
+    {
+     "w": "Weeks",
+     "t": 41.311
+    },
+    {
+     "w": "later,",
+     "t": 41.634
+    },
+    {
+     "w": "the",
+     "t": 42.142
+    },
+    {
+     "w": "same",
+     "t": 42.373
+    },
+    {
+     "w": "illness",
+     "t": 42.65
+    },
+    {
+     "w": "took",
+     "t": 43.066
+    },
+    {
+     "w": "his",
+     "t": 43.343
+    },
+    {
+     "w": "life.",
+     "t": 43.574
+    }
+   ]
+  },
+  {
+   "id": "l11",
+   "text": "On December thirty-first, Wuhan announced twenty-seven cases of pneumonia with an unknown cause.",
+   "start": 44.536,
+   "end": 50.726,
+   "words": [
+    {
+     "w": "On",
+     "t": 44.536
+    },
+    {
+     "w": "December",
+     "t": 44.749
+    },
+    {
+     "w": "31st,",
+     "t": 45.283
+    },
+    {
+     "w": "Wuhan",
+     "t": 46.243
+    },
+    {
+     "w": "announced",
+     "t": 46.617
+    },
+    {
+     "w": "27",
+     "t": 47.204
+    },
+    {
+     "w": "cases",
+     "t": 47.951
+    },
+    {
+     "w": "of",
+     "t": 48.325
+    },
+    {
+     "w": "pneumonia",
+     "t": 48.538
+    },
+    {
+     "w": "with",
+     "t": 49.125
+    },
+    {
+     "w": "an",
+     "t": 49.446
+    },
+    {
+     "w": "unknown",
+     "t": 49.659
+    },
+    {
+     "w": "cause.",
+     "t": 50.139
+    }
+   ]
+  },
+  {
+   "id": "l12",
+   "text": "That same day, the World Health Organization got its first warning.",
+   "start": 51.226,
+   "end": 55.2,
+   "words": [
+    {
+     "w": "That",
+     "t": 51.226
+    },
+    {
+     "w": "same",
+     "t": 51.507
+    },
+    {
+     "w": "day,",
+     "t": 51.787
+    },
+    {
+     "w": "the",
+     "t": 52.208
+    },
+    {
+     "w": "World",
+     "t": 52.442
+    },
+    {
+     "w": "Health",
+     "t": 52.769
+    },
+    {
+     "w": "Organization",
+     "t": 53.143
+    },
+    {
+     "w": "got",
+     "t": 53.798
+    },
+    {
+     "w": "its",
+     "t": 54.032
+    },
+    {
+     "w": "first",
+     "t": 54.265
+    },
+    {
+     "w": "warning.",
+     "t": 54.593
+    }
+   ]
+  },
+  {
+   "id": "l13",
+   "text": "Nobody knew yet that this was a brand new virus.",
+   "start": 55.7,
+   "end": 58.291,
+   "words": [
+    {
+     "w": "Nobody",
+     "t": 55.7
+    },
+    {
+     "w": "knew",
+     "t": 56.035
+    },
+    {
+     "w": "yet",
+     "t": 56.285
+    },
+    {
+     "w": "that",
+     "t": 56.494
+    },
+    {
+     "w": "this",
+     "t": 56.745
+    },
+    {
+     "w": "was",
+     "t": 56.996
+    },
+    {
+     "w": "a",
+     "t": 57.205
+    },
+    {
+     "w": "brand",
+     "t": 57.33
+    },
+    {
+     "w": "new",
+     "t": 57.622
+    },
+    {
+     "w": "virus.",
+     "t": 57.831
+    }
+   ]
+  },
+  {
+   "id": "l14",
+   "text": "But in a few weeks, it would have a name...",
+   "start": 59.991,
+   "end": 61.578,
+   "words": [
+    {
+     "w": "But",
+     "t": 59.991
+    },
+    {
+     "w": "in",
+     "t": 60.123
+    },
+    {
+     "w": "a",
+     "t": 60.229
+    },
+    {
+     "w": "few",
+     "t": 60.309
+    },
+    {
+     "w": "weeks,",
+     "t": 60.441
+    },
+    {
+     "w": "it",
+     "t": 60.732
+    },
+    {
+     "w": "would",
+     "t": 60.838
+    },
+    {
+     "w": "have",
+     "t": 61.023
+    },
+    {
+     "w": "a",
+     "t": 61.182
+    },
+    {
+     "w": "name...",
+     "t": 61.261
+    }
+   ]
+  }
+ ],
+ "tempo": 1.0,
+ "gapBeforeEnd": 1.2
+}

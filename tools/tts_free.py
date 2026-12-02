@@ -10,7 +10,7 @@ import json, os, subprocess, tempfile, urllib.request
 import numpy as np, soundfile as sf
 from kokoro_onnx import Kokoro
 
-PRESET = os.environ.get('PRESET', 'ref')
+PRESET = os.environ.get('PRESET', 'adam')   # owner 2026-12-02: back to the free bold Adam narrator for the series
 # ref (default, owner 2026-12-02): a voice cloned from the owner's reference voiceover = tools/voices/narrator-ref.npy, a Kokoro style blend found by
 #   speaker-embedding search (see narrator-ref.json); natural pitch, slower pace, dark EQ
 # deep: Kokoro am_onyx (median pitch ~85 Hz like the reference's ~88 Hz), natural pitch, dark EQ (spectral centroid ~0.9 kHz like the reference)

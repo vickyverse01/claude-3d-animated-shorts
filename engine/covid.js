@@ -406,7 +406,7 @@ function walkers(t, n = 8, o = {}) { WALK.slice(0, n).forEach((w, i) => { const 
 
 // 0. December, 2019. Wuhan, China. : crane down over the lantern street at night, title cards
 shot(0, (t) => { const u = u01(t, 0, L(1)); walkers(t); lookM(V(-46, 15, 1.5), V(-38, 5.2, 1.0), V(10, 5, -1), V(10, 3.2, -1), u, 44, 42, t, 0.5); shadowR = 30;
-  OV = both(cardOV(SERIES, 0.1, L(1) - 0.05, 0.1, 64, '#ffffff'), cardOV('EPISODE 1', 0.1, L(1) - 0.05, 0.145, 54, '#ffd400'), cardOV('WUHAN, CHINA', L(0) + 0.9, L(1) - 0.05, 0.32, 110), cardOV('DECEMBER 2019', L(0) + 1.3, L(1) - 0.05, 0.38, 80, '#ffd400')); }, { look: 'citynight' });
+  OV = both(cardOV(SERIES, 0.1, L(1) - 0.05, 0.1, 64, '#ffffff'), cardOV('EPISODE 1', 0.1, L(1) - 0.05, 0.145, 54, '#ffd400'), cardOV('WUHAN, CHINA', L(0) + 0.9, L(1) - 0.05, 0.24, 110), cardOV('DECEMBER 2019', L(0) + 1.3, L(1) - 0.05, 0.3, 80, '#ffd400')); }, { look: 'citynight' });
 // 1. A city of eleven million people, getting ready for the new year. : street level, people with shopping bags under the lanterns
 shot(L(1), (t) => { const u = u01(t, L(1), L(2)); walkers(t, 8, { off: 4 }); lookM(V(-10, 1.6, 0.2), V(-7, 1.9, 0.8), V(4, 2.6, -5.6), V(5, 3.2, -4.5), u, 40, 38, t, 0.6); shadowR = 18;
   OV = cardOV('11 MILLION PEOPLE', L(1) + 0.3, L(2) - 0.1, 0.16, 96, '#ffd400'); }, { look: 'citynight' });

@@ -10,12 +10,12 @@ DUR=$(python3 -c "import json;T=json.load(open('$W/timing.json'));print(T['lines
 T0=${T0:-0}; T1=${T1:-$DUR}; F0=$(python3 -c "print(round($T0*$FPS))"); F1=$(python3 -c "print(round($T1*$FPS))"); TAG=${TAG:-$([ "$T0" = 0 ] && [ "$T1" = "$DUR" ] && echo final || echo sample)}
 # 1. captions overlay (word by word, lower third)
 ( cd $W && python3 $ROOT/tools/cap_digits.py >/dev/null && CAP_Y=${CAP_Y:-0.74} CAP_SIZE=${CAP_SIZE:-96} CAP_SHADOW=1 python3 $ROOT/tools/captions.py >/dev/null )
-# 2. frames in parallel chunks
-N=$((F1-F0)); STEP=$(( (N + JOBS - 1) / JOBS )); PIDS=(); PARTS=()
-for ((i=0;i<JOBS;i++)); do a=$((F0+i*STEP)); b=$((a+STEP)); [ $b -gt $F1 ] && b=$F1; [ $a -ge $b ] && continue
-  P=out/covid/ep$EP-part$i.mp4; PARTS+=($E/$P); (cd $E && PAGE=covid.html XQ="&ep=$1" F0=$a F1=$b node render.cjs $P $RW $RH $FPS > /tmp/covid-part$i.log 2>&1) & PIDS+=($!); done
-for p in "${PIDS[@]}"; do wait $p; done
-printf "file '%s'\n" "${PARTS[@]}" > $O/ep$EP-parts.txt; ffmpeg -v error -y -f concat -safe 0 -i $O/ep$EP-parts.txt -c copy $O/ep$EP-video.mp4
+# 2. frames in resumable chunks (CHUNK frames each, JOBS at a time); a finished chunk leaves a .done file and is skipped on a re-run
+CHUNK=${CHUNK:-90}; CD=$O/chunks-ep$EP; mkdir -p $CD; : > $CD/list.txt; Q=()
+for ((a=F0;a<F1;a+=CHUNK)); do b=$((a+CHUNK)); [ $b -gt $F1 ] && b=$F1; echo "file 'f$a-$b.mp4'" >> $CD/list.txt; [ -f $CD/f$a-$b.done ] || Q+=("$a $b"); done
+printf '%s\n' "${Q[@]}" | grep . | xargs -P $JOBS -L 1 bash -c 'cd '"$E"' && PAGE=covid.html XQ="&ep='"$1"'" F0=$0 F1=$1 node render.cjs out/covid/chunks-ep'"$EP"'/f$0-$1.mp4 '"$RW $RH $FPS"' > /tmp/covid-f$0.log 2>&1 && touch '"$CD"'/f$0-$1.done' || true
+for l in $(sed "s/file '\(.*\).mp4'/\1/" $CD/list.txt); do [ -f $CD/$l.done ] || { echo "chunk $l missing: re-run to resume"; exit 1; }; done
+ffmpeg -v error -y -f concat -safe 0 -i $CD/list.txt -c copy $O/ep$EP-video.mp4
 # 3. overlay captions + voice (with a little room tone)
 LEN=$(python3 -c "print($T1-$T0)")
 ffmpeg -v error -y -i $O/ep$EP-video.mp4 -ss $T0 -i $W/cap/overlay.mov -ss $T0 -i $W/voice.wav -filter_complex \

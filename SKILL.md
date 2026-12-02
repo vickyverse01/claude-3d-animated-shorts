@@ -1,9 +1,23 @@
 ---
-name: claude-3d-animated-shorts
-description: Make vertical (9:16) animated story Shorts with real 3D cartoon characters in three.js, in the style of the RicksClips YouTube channel. White deadpan heads, pear bodies, noodle limbs, lit 3D sets (office, home, rail), a cinematic darker grade, word-by-word captions and the story-first explainer formula. Use when asked for a 3D animated short, a RicksClips-style video, or to extend this engine.
+name: claude-cartoon-shorts
+description: Make vertical (9:16) cartoon-style animated story Shorts in three.js. Toon-shaded sets with bold ink outlines, a bright flat saturated grade, white deadpan heads with thick outlines, pear bodies, noodle limbs, word-by-word captions and the story-first explainer formula. Use when asked for a cartoon short, a toon/cel-shaded video, or the cartoon version of the 3D animated shorts skill.
 ---
 
-# Claude 3D Animated Shorts
+# Claude Cartoon Shorts
+
+This is the **cartoon branch** of Claude 3D Animated Shorts. The pipeline is the same (script, voice, shot plan, stills, render, captions, vertical export). What changes is the look: everything on screen reads as a cartoon instead of a lit 3D film.
+
+| | Original (main) | Cartoon (this branch) |
+|---|---|---|
+| Props and walls | real PBR materials, no outline | 3-band cel shading (`MeshToonMaterial`), colours nudged brighter |
+| Outlines | people only, 4.5 px | people 6 px, props 3.6 px, same dark brown ink `#2a1612` |
+| Grade | dark cinematic key, exposure 0.42, grain | bright and flat: exposure 0.95, saturation 1.3, contrast 1.04, vignette 0.92, no grain |
+| Ambient occlusion | n8ao contact shadows | off (flat fills) |
+| Depth of field | per-shot bokeh | same moves, aperture × 0.4 so backgrounds stay readable |
+
+Everything is switched by one flag in `engine/main.js`: `TOON` is on by default here. Add `&toon=0` to any URL to get the original 3D look back for comparison.
+
+![cartoon home set](references/images/cartoon-home.jpg)
 
 The workflow comes from mromidev/claude-animated-shorts (see `upstream-2d/SKILL-2d.md`): topic, then script, then voice, then shot plan, then stills, then renders. Everything here runs in **true 3D**. Characters are rigged models built by `engine/stickrig.js`, not billboards. The look and story formula follow the RicksClips YouTube channel.
 
@@ -32,7 +46,15 @@ These values were approved line by line against reference frames.
 
 Review the cast on `viewer.html` before any render. You can orbit, zoom, change mood and pose, and send OK/fix notes.
 
-## 3. Sets and look
+## 3. Sets and look (cartoon)
+- `toonify(root)` turns every lit mesh under `root` into a toon material and adds a screen-pixel ink line (`SR.inkPx(PROP_INK, 0)`). It runs once after the set is built and again after a skit adds props, so call it after you add your own meshes to the set group `O`.
+- Low-poly kits are flat-shaded, so the ink line is drawn on a welded copy of the geometry (`smoothGeo`). That keeps corners closed instead of torn.
+- Prop ink has no depth push, so props against a wall keep their line. People keep the small push from `stickrig.js`.
+- Light comes from `toonLook()`: a warm key `#fff1d6` at 2.3, a strong warm sky fill at 1.1. Shadows stay crisp, which suits the cel look.
+- Keep colours simple and bright. One main colour per outfit, with at most one pattern. Avoid near-black clothes, because they swallow the ink line.
+- Frame luma should be about 140–175 (brighter than the original 100–130). The heads should still be the brightest thing in frame.
+
+## 3b. Sets and look (original values, used with `&toon=0`)
 - **Office or home** (`?viewer=1[&set=home]`): walls, floor, windows with sun shafts and a floor patch, a ceiling and lights. Furniture comes from Kenney and KayKit (CC0) through `put(kit, name, x, z, ry, {k, y})`. One scale per kit keeps proportions. Props use real PBR materials with no ink, so the world reads as lit 3D and only the people are flat.
 - **Lighting** was measured against 12 reference Shorts (average luma about 112 of 255):
   - exposure 0.42, saturation 1.2, contrast 1.22, warm 0.07, vignette 0.55;
@@ -62,6 +84,7 @@ Never keep one framing for long. Every shot gets a size, an angle and a motivate
 Set DOF per shot with `post.bokeh.uniforms.focus/aperture`. Check stills at the start, middle and end of each move.
 
 ## 5. Voice, captions, render
+Narration, captions and the vertical export are unchanged from main. Use the same narrator voice the main skill uses (Adam).
 ```bash
 cd <work>; node tools/tts.mjs                # ElevenLabs: voice_raw.mp3 + timing_raw.json (ELEVENLABS_API_KEY)
 python3 tools/fit.py --target 40             # tempo ≤ ×1.3 + pause before the end line (long videos)
@@ -75,6 +98,8 @@ ffmpeg -i out/video.mp4 -i cap/overlay.mov -i voice.wav … overlay + amix + lou
 - [ ] Heads are the same size and the outline is visible at the farthest shot.
 - [ ] Nothing floats: buttons, ties, pockets and hats seen from the side.
 - [ ] No hat clips through a head. Mittens sit on the wrists.
-- [ ] Frame luma is about 100–130. The heads are the brightest thing in frame.
+- [ ] Frame luma is about 140–175 in cartoon mode. The heads are still the brightest thing in frame.
+- [ ] Every prop in the foreground has a closed ink line. No torn corners, no line missing against a wall.
+- [ ] Colours are flat bands, not gradients. No film grain.
 - [ ] Captions never cover screen UI or faces.
 - [ ] Every voice line has a matching action on screen.

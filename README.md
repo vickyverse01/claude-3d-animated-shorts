@@ -1,4 +1,8 @@
-# Claude 3D Animated Shorts
+# Claude 3D Animated Shorts (cartoon branch)
+
+> This branch renders a **cartoon** look: toon-shaded sets with bold outlines, a bright flat grade and thicker character lines. The original 3D look lives on `main` (and here with `&toon=0`). See `SKILL.md` for the differences.
+
+![cartoon](references/images/cartoon-home.jpg)
 
 A Claude skill for vertical animated story Shorts with **real 3D characters**, built with three.js and rendered frame by frame on your own machine. No AI video generator is involved.
 

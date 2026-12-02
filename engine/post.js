@@ -12,9 +12,9 @@ export function makePost({ renderer, scene, camera, W, H, RAYS_GLSL }) {
   const dofE = new DepthOfFieldEffect(camera, { focusDistance: 2, focusRange: 1, bokehScale: 3.5, resolutionScale: 0.75 });
   const dofPass = new EffectPass(camera, dofE); dofPass.enabled = false; composer.addPass(dofPass);
   const bloomE = new BloomEffect({ mipmapBlur: true, intensity: 0.5, luminanceThreshold: 0.9, luminanceSmoothing: 0.25, radius: 0.6 });
-  const U = new Map(Object.entries({ uTime: 0, uFade: 0, uExp: 1, uTeal: 0, uWarm: 0, uCon: 1, uSat: 1, uVig: 1, uLift: new THREE.Vector3(), uSun: new THREE.Vector2(0.5, 1.2), uRays: 0,
+  const U = new Map(Object.entries({ uTime: 0, uGrain: 1, uFade: 0, uExp: 1, uTeal: 0, uWarm: 0, uCon: 1, uSat: 1, uVig: 1, uLift: new THREE.Vector3(), uSun: new THREE.Vector2(0.5, 1.2), uRays: 0,
     uShTint: new THREE.Vector3(0.82, 0.98, 1.12), uMul: new THREE.Vector3(1, 1, 1), uRes: new THREE.Vector2(W, H) }).map(([k, v]) => [k, new THREE.Uniform(v)]));
-  const frag = `uniform float uTime, uFade, uExp, uTeal, uWarm, uCon, uSat, uVig, uRays; uniform vec3 uLift, uMul, uShTint; uniform vec2 uSun, uRes;
+  const frag = `uniform float uTime, uGrain, uFade, uExp, uTeal, uWarm, uCon, uSat, uVig, uRays; uniform vec3 uLift, uMul, uShTint; uniform vec2 uSun, uRes;
     vec3 aces(vec3 x){ return clamp((x*(2.51*x+0.03))/(x*(2.43*x+0.59)+0.14), 0.0, 1.0); }
     vec3 toS(vec3 c){ return mix(c * 12.92, 1.055 * pow(max(c, 0.0), vec3(1.0/2.4)) - 0.055, step(0.0031308, c)); }
     vec3 toL(vec3 c){ return mix(c / 12.92, pow((c + 0.055) / 1.055, vec3(2.4)), step(0.04045, c)); }
@@ -28,7 +28,7 @@ export function makePost({ renderer, scene, camera, W, H, RAYS_GLSL }) {
       c = mix(c, c * uShTint, (1.0 - l) * uTeal); c = mix(c, c * vec3(1.14, 1.0, 0.82), l * uWarm);
       c = (c - 0.5) * uCon + 0.5; c = mix(vec3(dot(c, vec3(0.299,0.587,0.114))), c, uSat);
       float v = smoothstep(1.05, 0.3, length((uv - 0.5) * vec2(1.0, 1.25))); c *= mix(uVig, 1.0, v);
-      c = c * 0.95 * uMul + uLift; c += (h(uv * uRes + uTime * 60.0) - 0.5) * 0.03; c *= 1.0 - uFade;
+      c = c * 0.95 * uMul + uLift; c += (h(uv * uRes + uTime * 60.0) - 0.5) * 0.03 * uGrain; c *= 1.0 - uFade;
       outputColor = vec4(toL(clamp(c, 0.0, 1.0)), inputColor.a); }`;
   class GradeEffect extends Effect { constructor() { super('GradeEffect', frag, { blendFunction: BlendFunction.NORMAL, uniforms: U }); } }
   const gradeE = new GradeEffect();

@@ -8,6 +8,8 @@ import { buildWorld, H, RAILTOP } from './world.js';
 
 const Q = new URLSearchParams(location.search);
 const WW = +(Q.get('w') || 540), HH = +(Q.get('h') || 960);
+// CARTOON branch: toon-shaded sets with ink outlines, bright flat grade, thicker character lines. ?toon=0 gives back the original 3D look.
+const TOON = Q.get('toon') !== '0';
 const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
 const ease = x => { x = clamp(x); return x * x * (3 - 2 * x); };
 const eio = x => { x = clamp(x); return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
@@ -50,6 +52,27 @@ const LOOKS = { day: DAY, gold: DAY };
 function setLook(n) { const l = LOOKS[n]; renderer.toneMappingExposure = l.exp; U.uSat.value = l.sat; U.uWarm.value = l.warm; U.uTeal.value = l.teal; U.uCon.value = l.con; U.uVig.value = 0.82; U.uMul.value.set(...l.mul);
   sun.color.set(l.sun); sun.intensity = l.si; hemi.intensity = l.hemi; SUNDIR.copy(l.dir).normalize(); scene.fog.color.set(l.fog); SR.RIM.col.value.set(l.rim); }
 post.bloomPass.threshold = 0.95; post.bloomPass.strength = 0.3;
+// ---------- cartoon look (TOON) ----------
+// props + walls get 3-band cel shading (MeshToonMaterial) and the same screen-pixel ink line the people use, in a thinner weight.
+const TOON_RAMP = (() => { const t = new THREE.DataTexture(new Uint8Array([120, 200, 255]), 3, 1, THREE.RedFormat); t.minFilter = t.magFilter = THREE.NearestFilter; t.needsUpdate = true; return t; })();
+const PROP_INK = 3.6, PEOPLE_INK = 6;   // px on a 1000-px-tall frame
+const toonCache = new Map(), inkGeo = new Map();
+// low-poly kits are flat-shaded (split normals), which tears an extruded outline apart: weld the copy used for the ink line
+const { mergeVertices } = await import('three/addons/utils/BufferGeometryUtils.js');
+const smoothGeo = (g) => { if (!inkGeo.has(g)) { const c = new THREE.BufferGeometry(); c.setAttribute('position', g.attributes.position); if (g.index) c.setIndex(g.index); const w = mergeVertices(c, 1e-4); w.computeVertexNormals(); inkGeo.set(g, w); } return inkGeo.get(g); };
+const toonOf = (src) => { if (!src || !(src.isMeshStandardMaterial || src.isMeshPhysicalMaterial || src.isMeshLambertMaterial || src.isMeshPhongMaterial)) return src;
+  if (!toonCache.has(src)) { const c = (src.color ? src.color.clone() : new THREE.Color('#ffffff')); c.offsetHSL(0, 0.08, 0.03);   // a touch brighter and more saturated than the real-world colours
+    const m = new THREE.MeshToonMaterial({ color: c, map: src.map || null, gradientMap: TOON_RAMP, transparent: src.transparent, opacity: src.opacity, alphaTest: src.alphaTest, side: src.side }); toonCache.set(src, m); }
+  return toonCache.get(src); };
+// convert every lit mesh under root to toon and give opaque ones an outline; safe to call again after adding more props
+function toonify(root) { if (!TOON) return; const ms = []; root.traverse(o => { if (o.isMesh && !o.userData.ink) ms.push(o); });
+  for (const m of ms) { if (m.userData.toon) continue; m.userData.toon = true; const lit = !!(m.material && !m.material.isMeshBasicMaterial && !m.material.isShaderMaterial);
+    m.material = Array.isArray(m.material) ? m.material.map(toonOf) : toonOf(m.material);
+    if (lit && !m.userData.noInk && !m.material.transparent && m.geometry?.attributes?.normal) { const k = new THREE.Mesh(smoothGeo(m.geometry), SR.inkPx(PROP_INK, 0)); k.userData.ink = true; k.castShadow = false; m.add(k); } } }   // ink with no depth push: props stand against walls
+function toonLook() {   // bright, flat, saturated cartoon light: one warm key, strong sky fill, no grain, light vignette
+  renderer.toneMappingExposure = 0.95; U.uSat.value = 1.3; U.uCon.value = 1.04; U.uWarm.value = 0.03; U.uTeal.value = 0; U.uVig.value = 0.92; U.uGrain.value = 0;
+  hemi.intensity = 1.1; hemi.color.set('#fff6e6'); hemi.groundColor.set('#c9a27a'); sun.intensity = 2.3; sun.color.set('#fff1d6'); SUNDIR.set(0.35, 0.6, -0.7).normalize(); }
+if (TOON) U.uGrain.value = 0;
 
 // ---------- faces (canvas decals, drawn in ink on the white head) ----------
 const IK = '#17141a', WH = '#fbf7ef', PU = '#17141a';   // white heads like RicksClips (user 2026-11-10, after a black-head try)
@@ -101,7 +124,7 @@ function face(c, mood) { const T = c.opts.moust ? FTC : FT; c.faceMesh.material.
 const HEAD = '#ffffff';   // white heads, reference image 1 (2026-11-10 compare)   // cream-peach skin sampled from "Nghe tàu tới" (owner 2026-11-10: "màu khuôn mặt cũng ko phải màu trắng")   // white flat heads exactly like RicksClips (owner 2026-11-10: "cái đầu làm y như nó 100%")   // skin like the "Nghe tàu tới" test (owner 2026-11-10); was white #f5ede2
 const mute = (h, k = 1.15) => { const c = new THREE.Color(h), o = {}; c.getHSL(o); c.setHSL(o.h, Math.min(1, o.s * k), Math.min(0.66, o.l * 1.22 + 0.05)); return '#' + c.getHexString(); };   // clothes pop (user 2026-11-10: was too dark)
 const _build = SR.build; SR.build = (o, ...a) => _build(o.flatCloth ? o : { ...o, jacket: mute(o.jacket), jacket2: mute(o.jacket2) }, ...a);   // flat ref colours are used as is
-const base = { headCol: HEAD, headR: 0.3, bodyW: 0.82, headInk: 0.004, headInkClean: true, capBack: true, inkPx: 4.5, headLift: 0.78, headFwd: 0.55, flatHead: true, bodyInk: 0.02, headShape: 'rround', roundBottom: true, limbK: 0.6, head: 'ball', face: () => {}, rick: true, shoe: '#111', sole: '#111', armCol: '#3a2418', legCol: '#2b2230', shoeCol: '#3a2b26', flatCloth: true, noodle: true, mitten: true };   // dark noodle limbs, white mittens, small dark shoes (RicksClips, owner 2026-11-10)
+const base = { headCol: HEAD, headR: 0.3, bodyW: 0.82, headInk: 0.004, headInkClean: true, capBack: true, inkPx: TOON ? PEOPLE_INK : 4.5, headLift: 0.78, headFwd: 0.55, flatHead: true, bodyInk: 0.02, headShape: 'rround', roundBottom: true, limbK: 0.6, head: 'ball', face: () => {}, rick: true, shoe: '#111', sole: '#111', armCol: '#3a2418', legCol: '#2b2230', shoeCol: '#3a2b26', flatCloth: true, noodle: true, mitten: true };   // dark noodle limbs, white mittens, small dark shoes (RicksClips, owner 2026-11-10)
 const thua = SR.build({ ...base, jacket: '#ee7a10', jacket2: '#b85a08', style: 'tunic', details: ['buttons'], btn: '#6a3208', pattern: ['plaid', '#c95f06'], hat: 'cap', hatCol: '#e43a2a', glasses: false });   // orange buttoned shirt + red cap (ref boy)
 const chief = SR.build({ ...base, jacket: '#8a5634', jacket2: '#5e3a22', style: 'tunic', civil: true, details: ['buttons', 'belt'], btn: '#f1e3c4', beltCol: '#3a2416', pattern: ['pinstripe', '#c08a5a'], hat: 'nonla', moust: true });   // same head as Thừa (owner: the first one is the balanced one)
 const ti = SR.build({ ...base, jacket: '#f2cf2c', jacket2: '#c9a516', style: 'tunic', details: ['collar'], collarCol: '#ee5d9f', pattern: ['dots', '#f39ac2'] });   // yellow + pink scarf (ref girl's colours)
@@ -620,7 +643,7 @@ if (Q.has('viewer')) { if (Q.has('skit')) window.ready = false;   // the skit wa
     hemi.color.set('#fff3e2'); hemi.groundColor.set('#b89a78');
     { const { RoomEnvironment } = await import('three/addons/environments/RoomEnvironment.js'); const pm = new THREE.PMREMGenerator(renderer); scene.environment = pm.fromScene(new RoomEnvironment(), 0.04).texture; scene.environmentIntensity = 0.55; }
     for (const x of [-5, 0, 5]) { const pl = new THREE.PointLight('#ffe2b8', 6, 9, 1.6); pl.position.set(x, FY + 3.6, Z - 1); scene.add(pl); }
-    await post.addAO();
+    if (!TOON) await post.addAO();   // cartoon: flat fills, no contact-shadow AO
     // ---- real furniture (CC0): Kenney Furniture Kit 2.0 (.glb) + KayKit Furniture Bits 1.0 (.gltf, one texture atlas) ----
     const { GLTFLoader } = await import('three/addons/loaders/GLTFLoader.js'); const GL = new GLTFLoader(), CACHE = {};
     const hull = (w) => { const m = new THREE.MeshBasicMaterial({ color: '#2a1612', side: THREE.BackSide }); m.onBeforeCompile = sh => { sh.vertexShader = sh.vertexShader.replace('#include <project_vertex>', `transformed += normalize(normal) * ${w.toFixed(4)};\n#include <project_vertex>`); }; m.customProgramCacheKey = () => 'fh' + w; return m; };
@@ -631,6 +654,7 @@ if (Q.has('viewer')) { if (Q.has('skit')) window.ready = false;   // the skit wa
       const obj = g.scene.clone(true); const ms = []; obj.traverse(m => { if (m.isMesh) ms.push(m); }); ms.forEach(m => { const src = m.material; if (kit === 'polyhaven') { m.castShadow = m.receiveShadow = true; if (src.map) src.map.anisotropy = 8; return; }   // Poly Haven: keep the scanned PBR materials
         m.material = new THREE.MeshStandardMaterial({ color: src.color ? src.color.clone() : new THREE.Color('#ffffff'), map: src.map || null, roughness: Math.max(0.45, src.roughness ?? 0.7), metalness: Math.min(0.2, src.metalness ?? 0) }); m.castShadow = true; m.receiveShadow = true;
         if (!o.noInk && Q.get('propink') === '1') { const h = new THREE.Mesh(m.geometry, hull(0.012 / k)); m.add(h); } });   // props: no ink line, real-looking like the RicksClips worlds
+      if (o.noInk) ms.forEach(m => (m.userData.noInk = true));
       obj.name = name; obj.scale.setScalar(k); obj.rotation.y = ry; obj.position.set(x, (o.y ?? FY), z); O.add(obj);
       if (kit === 'polyhaven') { obj.updateMatrixWorld(true); const bb = new THREE.Box3().setFromObject(obj), c2 = bb.getCenter(V(0, 0, 0)); obj.position.x += x - c2.x; obj.position.z += z - c2.z; obj.position.y += (o.y ?? FY) - bb.min.y; }   // footprint centred on (x, z), sitting on the floor/desk
       return obj; };
@@ -656,7 +680,8 @@ if (Q.has('viewer')) { if (Q.has('skit')) window.ready = false;   // the skit wa
       await put('kenney', 'kitchenCoffeeMachine', 5.4, ZB + 0.55, 0, { y: FY + 0.62 }); await put('kenney', 'tableRound', 6, Z - 1.5, 0); for (const a of [0, 2.1, 4.2]) await put('kaykit', 'chair_A_wood', 6 + Math.sin(a) * 0.75, Z - 1.5 + Math.cos(a) * 0.75, a + Math.PI);
       await put('kenney', 'pottedPlant', -8.4, ZB + 1.0, 0, { k: 1.4 }); await put('kaykit', 'cactus_medium_A', 8.4, Z + 1.5, 0, { k: 1.3 }); await put('kenney', 'ceilingFan', -1.2, Z - 2.4, 0, { y: FY + 3.4 });
       for (const sx of [-1, 1]) for (const o of O.children) {}
-    } }
+    }
+    toonify(O); }
   const fit = () => { const k = Math.min(innerWidth / WW, innerHeight / HH); canvas.style.width = `${WW * k}px`; canvas.style.height = `${HH * k}px`; };
   document.body.style.cssText = 'margin:0;background:#1d2430;display:flex;justify-content:center;align-items:flex-start;height:100vh;overflow:hidden;font:15px system-ui,sans-serif';
   fit(); addEventListener('resize', fit);
@@ -685,7 +710,7 @@ if (Q.has('viewer')) { if (Q.has('skit')) window.ready = false;   // the skit wa
   $('#vw-ok').onclick = () => send('OK'); $('#vw-fix').onclick = () => send('Cần sửa');
   let t0 = performance.now();
   const loop = () => { const t = (performance.now() - t0) / 1000;
-    resetScene(); setLook('day'); if (!OFFICE) camp(); else { const dim = Q.get('light') !== 'bright'; hemi.intensity = dim ? 0.32 : 0.55; hemi.color.set(dim ? '#9fb4e0' : '#fff3e2'); sun.intensity = dim ? 2.6 : 2.2; sun.color.set(dim ? '#ffd29a' : '#fff0d8'); SUNDIR.set(0.35, 0.5, -0.75).normalize();
+    resetScene(); setLook('day'); if (!OFFICE) camp(); else if (TOON) toonLook(); else { const dim = Q.get('light') !== 'bright'; hemi.intensity = dim ? 0.32 : 0.55; hemi.color.set(dim ? '#9fb4e0' : '#fff3e2'); sun.intensity = dim ? 2.6 : 2.2; sun.color.set(dim ? '#ffd29a' : '#fff0d8'); SUNDIR.set(0.35, 0.5, -0.75).normalize();
       U.uSat.value = 1.2; U.uCon.value = dim ? 1.22 : 1.14; U.uWarm.value = 0.07; renderer.toneMappingExposure = dim ? 0.42 : 0.72; U.uVig.value = dim ? 0.55 : 0.82; }
     CAST.forEach((c, i) => { const p = POS[i], ry = st.spin ? t * 0.8 : +(Q.get('ry') || 0); place(c, p.x, p.z, ry, OFFICE ? FY : undefined);
       if (st.pose === 'walk' || st.pose === 'run') SR.clipAt(c, st.pose, t); else idle(c, t);
@@ -704,6 +729,7 @@ if (Q.has('viewer')) { if (Q.has('skit')) window.ready = false;   // the skit wa
   const MOUSEP = V(ME - 0.24, FY + 0.69, ZD - 0.33);
   { const mm = new THREE.Mesh(new THREE.CapsuleGeometry(0.03, 0.04, 6, 12), new THREE.MeshStandardMaterial({ color: '#2b2f38', roughness: 0.35 })); mm.rotation.x = Math.PI / 2; mm.scale.set(1, 1, 0.55); mm.position.copy(MOUSEP).add(V(0, -0.012, 0)); mm.castShadow = true; O.add(mm);
     const pad = new THREE.Mesh(new THREE.BoxGeometry(0.26, 0.004, 0.22), new THREE.MeshStandardMaterial({ color: '#3d7be0', roughness: 0.8 })); pad.position.copy(MOUSEP).add(V(0, -0.03, 0)); O.add(pad); }   // his own mouse + pad (the kit mouse sat off the desk)
+  toonify(O);
   // his monitor turns toward him; everyone's screen gets a flash panel; his screen shows the mail app
   const screens = []; O.traverse(o => { if (o.isObject3D && o.parent === O && Math.abs(o.position.z - ZD) < 0.01 && o.position.y > FY + 0.5 && DESKS.some(x => Math.abs(o.position.x - x) < 0.01)) screens.push(o); });
   screens.filter(o => Math.abs(o.position.x - ME) < 0.01).forEach(o => (o.rotation.y = Math.PI));
@@ -721,7 +747,7 @@ if (Q.has('viewer')) { if (Q.has('skit')) window.ready = false;   // the skit wa
   const type = (c, t) => { const a = 0.03 * Math.sin(t * 28), b = 0.03 * Math.sin(t * 31 + 1); arm(c, 'Left', Lw(c, 0.16, 0.97 + a, 0.52)); arm(c, 'Right', Lw(c, -0.16, 0.97 + b, 0.52)); };
   const T2 = 3.19, CLICK = 5.0, T3 = 5.6, T4 = 7.9;
   const LOOKAT = (c) => { const p = V(ME, 1.4, CHZ); return yawTo(c.root.position.x, c.root.position.z, p.x, p.z); };
-  const frame = (t) => { resetScene(); setLook('day'); hemi.intensity = 0.32; hemi.color.set('#9fb4e0'); sun.intensity = 2.6; sun.color.set('#ffd29a'); SUNDIR.set(0.35, 0.5, -0.75).normalize(); U.uSat.value = 1.2; U.uCon.value = 1.22; U.uWarm.value = 0.07; renderer.toneMappingExposure = 0.42; U.uVig.value = 0.55;
+  const frame = (t) => { resetScene(); setLook('day'); if (TOON) toonLook(); else { hemi.intensity = 0.32; hemi.color.set('#9fb4e0'); sun.intensity = 2.6; sun.color.set('#ffd29a'); SUNDIR.set(0.35, 0.5, -0.75).normalize(); U.uSat.value = 1.2; U.uCon.value = 1.22; U.uWarm.value = 0.07; renderer.toneMappingExposure = 0.42; U.uVig.value = 0.55; }
     OUTF.forEach(c => (c.root.visible = false)); ex.forEach(c => (c.root.visible = false));
     // him
     const sink = clamp((t - T4) / 1.6); sit(VEST, ME, 0, eio(sink) * 0.75); if (t < CLICK) type(VEST, t); face(VEST, t < T2 ? 'smug' : t < CLICK ? 'calm' : t < T4 ? 'wide' : 'pale');
@@ -743,6 +769,7 @@ if (Q.has('viewer')) { if (Q.has('skit')) window.ready = false;   // the skit wa
       look(P.clone().add(V(0, 0, -0.25 * clamp((t - 5.45) / 2.4))), A.clone().lerp(B, w).add(V(shake, -0.15, 0)), 40, (w > 0 && w < 1) ? 0.05 : 0); dofD = 2.6; dofA = 0.01; }
     else { const u = eio((t - T4) / (10 - T4)), dz = lerp(1.2, 3.2, u), fov = 2 * Math.atan(0.42 / dz) * 180 / Math.PI;   // 6 DOLLY ZOOM (vertigo) + dutch tilt on the "oh no"
       look(V(ME + 0.05, 1.55, CHZ + dz), V(ME, 1.5 - u * 0.12, CHZ), fov, -0.09 * u); dofD = dz; dofA = 0.015; }
+    if (TOON) dofA *= 0.4;   // cartoon: keep the background readable, only a soft fall-off
     post.bokeh.enabled = dofD > 0; if (dofD > 0) { post.bokeh.uniforms.focus.value = dofD; post.bokeh.uniforms.aperture.value = dofA; }
     const f = V(ME, 1, ZD); sun.target.position.copy(f); sun.position.copy(f).addScaledVector(SUNDIR, 60); const sc = sun.shadow.camera; sc.left = sc.bottom = -10; sc.right = sc.top = 10; sc.near = 1; sc.far = 140; sc.updateProjectionMatrix();
     U.uTime.value = t; post.render(); return canvas.toDataURL('image/jpeg', 0.92); };

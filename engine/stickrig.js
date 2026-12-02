@@ -62,11 +62,11 @@ function cloth(color, o = {}) { const m = new THREE.MeshStandardMaterial({ color
   m.customProgramCacheKey = () => 'cloth' + (o.ao ?? 0.6) + (o.map === null ? 'n' : o.map ? 'm' : 'g'); return m; }
 const INK = '#2a1612';   // dark plum line sampled from "Nghe tàu tới" (2026-11-10)   // dark warm brown-plum like the RicksClips line (sampled 2026-11-10; was near-black #0d0b10)
 const INK_RES = new THREE.Vector2(1080, 1920);
-const inkPx = (px) => new THREE.ShaderMaterial({ side: THREE.BackSide, uniforms: { res: { value: INK_RES }, px: { value: px }, col: { value: new THREE.Color(INK) } },
+const inkPx = (px, zb = 0.0005) => new THREE.ShaderMaterial({ side: THREE.BackSide, uniforms: { res: { value: INK_RES }, px: { value: px }, col: { value: new THREE.Color(INK) } },
   vertexShader: `uniform vec2 res; uniform float px; void main(){ vec4 c = projectionMatrix * modelViewMatrix * vec4(position, 1.0); vec3 vn = normalize(normalMatrix * normal);
     vec2 d = (projectionMatrix * vec4(vn, 0.0)).xy; float L = length(d); d = L > 1e-5 ? d / L : vec2(0.0);
     float bw = 0.85 + 0.15 * sin(position.x * 23.0 + position.y * 17.0);   // a little brush wobble
-    c.xy += d * px * (res.y / 1000.0) * bw * 2.0 / res * c.w; /* px on a 1000-px-tall frame */ c.z += 0.0005 * c.w; gl_Position = c; }`,
+    c.xy += d * px * (res.y / 1000.0) * bw * 2.0 / res * c.w; /* px on a 1000-px-tall frame */ c.z += ${zb.toFixed(5)} * c.w; gl_Position = c; }`,
   fragmentShader: `uniform vec3 col; void main(){ gl_FragColor = vec4(col, 1.0); }` });   // outline in screen pixels: same thickness at any zoom/distance
 const inkClean = (w) => { const m = new THREE.MeshBasicMaterial({ color: INK, side: THREE.BackSide }); m.onBeforeCompile = sh => { sh.vertexShader = sh.vertexShader.replace('#include <begin_vertex>', `#include <begin_vertex>\n vec3 nn = normalize(normal); float bw = 0.62 + 0.38 * sin(nn.x * 3.1 + nn.y * 2.3 + 0.8) * sin(nn.y * 2.7 - nn.z * 1.9 + 1.7) + 0.22 * sin(nn.x * 7.3 - nn.y * 5.1 + nn.z * 3.7) + 0.25 * smoothstep(0.2, -0.8, nn.y);\n transformed += nn * ${w.toFixed(4)} * max(0.35, bw);`); }; m.customProgramCacheKey = () => 'inkc' + w; return m; };   // brush-like outline: thick/thin swells, heavier under the chin (owner 2026-11-10 "giống vẽ tay")
 const inkM = (w) => { const m = new THREE.MeshBasicMaterial({ color: INK, side: THREE.BackSide }); m.onBeforeCompile = sh => { sh.vertexShader = sh.vertexShader.replace('#include <begin_vertex>', `#include <begin_vertex>\n transformed += normalize(normal) * ${w.toFixed(4)} * (0.74 + 0.2 * sin(position.x * 11.0 + position.y * 8.0 + 0.7) + 0.12 * sin(position.y * 19.0 - position.z * 13.0) + 0.08 * sin(position.z * 27.0 + position.x * 17.0));`); }; m.customProgramCacheKey = () => 'ink' + w; return m; };
@@ -401,5 +401,5 @@ function clipAt(c, clip, t) { if (!c._tr) c._tr = {}; if (!c._tr[clip]) { const 
   const T = c._tr[clip], tt = ((t % T.dur) + T.dur) % T.dur;
   for (const [b, prop, ip] of T.tr) { const v = ip.evaluate(tt); if (prop === 'quaternion') b.quaternion.set(v[0], v[1], v[2], v[3]); else if (prop === 'position') b.position.set(v[0], v[1], v[2]); else if (prop === 'scale') b.scale.set(v[0], v[1], v[2]); }
   c.root.updateMatrixWorld(true); }
-return { setInkRes: (w, h) => INK_RES.set(w, h), build, pose, reset, updateLimbs, clipAt, limb, rotWorld, aim, wp, bone, ARMY, CLIPS, RIM, toon, eyes, smile, smirk, camoTex, faceTex, INK, WH };
+return { setInkRes: (w, h) => INK_RES.set(w, h), inkPx, build, pose, reset, updateLimbs, clipAt, limb, rotWorld, aim, wp, bone, ARMY, CLIPS, RIM, toon, eyes, smile, smirk, camoTex, faceTex, INK, WH };
 }

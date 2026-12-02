@@ -591,6 +591,70 @@ function render(t) {
 }
 window.DUR = Math.min(DUR, +(Q.get('dur') || 1e9)); window.frame = render; window.FL = FL; window.ready = true;
 
+// ---------- 10 s cartoon sample: "Why are sunsets on Mars blue?" hook (index.html?mars=1) ----------
+// Astro, a kid astronaut, watches a blue Martian sunset, then turns to camera amazed. Voice: Adam (tools/tts_free.py).
+// Shots: 1 wide from behind toward the setting Sun (push-in) · 2 medium, he turns to camera · 3 close-up on the amazed face, halo behind.
+if (Q.has('mars')) { window.ready = false;
+  const keep = new Set([hemi, sun, sun.target]); scene.children.forEach(o => { if (!keep.has(o)) o.visible = false; }); scene.fog.near = 60; scene.fog.far = 420; scene.fog.color.set('#d99a6c');
+  const M = new THREE.Group(); scene.add(M); const tm = c => new THREE.MeshStandardMaterial({ color: c, roughness: 0.9 });
+  const SUNP = V(-40, 24, -260);   // the Sun, low over the hills, straight ahead of Astro
+  // sky dome: butterscotch overhead, dusty rose at the horizon, a cold blue glow around the Sun (the Mars sunset)
+  const sunDir = new THREE.Uniform(SUNP.clone().normalize()), sunK = new THREE.Uniform(1);
+  const sky = new THREE.Mesh(new THREE.SphereGeometry(900, 48, 24), new THREE.ShaderMaterial({ side: THREE.BackSide, depthWrite: false, fog: false, uniforms: { sunDir, sunK },
+    vertexShader: 'varying vec3 vD; void main(){ vD = normalize(position); gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
+    fragmentShader: `uniform vec3 sunDir; uniform float sunK; varying vec3 vD;
+      void main(){ vec3 d = normalize(vD); float h = clamp(d.y, -0.1, 1.0);
+        vec3 c = mix(vec3(0.93, 0.62, 0.42), vec3(0.78, 0.55, 0.42), smoothstep(0.0, 0.25, h)); c = mix(c, vec3(0.42, 0.33, 0.36), smoothstep(0.25, 0.9, h));
+        float a = acos(clamp(dot(d, normalize(sunDir)), -1.0, 1.0));
+        float halo = 1.0 - smoothstep(0.0, 0.34, a); halo = floor(halo * 4.0 + 0.5) / 4.0;   // banded like a cartoon
+        c = mix(c, vec3(0.04, 0.28, 0.92), halo * 0.9 * sunK); c = mix(c, vec3(0.45, 0.75, 1.0), (1.0 - smoothstep(0.0, 0.08, a)) * sunK);
+        c = mix(c, vec3(1.0), 1.0 - smoothstep(0.022, 0.03, a));
+        gl_FragColor = vec4(c * 1.15, 1.0); }` }));
+  M.add(sky);
+  // ground: rusty dunes, a few rocks, a far ridge of hills (all toon + ink via toonify)
+  const gg = new THREE.PlaneGeometry(600, 600, 120, 120); gg.rotateX(-Math.PI / 2); { const p = gg.attributes.position; for (let i = 0; i < p.count; i++) { const x = p.getX(i), z = p.getZ(i); p.setY(i, 0.35 * Math.sin(x * 0.09) * Math.cos(z * 0.07) + 0.2 * Math.sin(x * 0.23 + z * 0.17) - Math.max(0, (Math.abs(x) - 3) * 0) ); } gg.computeVertexNormals(); }
+  const ground = new THREE.Mesh(gg, tm('#d0602c')); ground.receiveShadow = true; ground.userData.noInk = true; M.add(ground);
+  const GY = (x, z) => 0.35 * Math.sin(x * 0.09) * Math.cos(z * 0.07) + 0.2 * Math.sin(x * 0.23 + z * 0.17);
+  const rock = (x, z, s, c = '#9c4424') => { const r = new THREE.Mesh(new THREE.DodecahedronGeometry(s, 0), tm(c)); r.scale.set(1, 0.6, 0.9); r.position.set(x, GY(x, z) + s * 0.25, z); r.rotation.set(x, z, 0); r.castShadow = r.receiveShadow = true; M.add(r); };
+  for (const [x, z, s] of [[2.2, -3, 0.35], [-2.8, -6, 0.6], [3.5, -9, 0.8], [-1.4, 1.5, 0.22], [1.6, 2.4, 0.3], [-6, -14, 1.4], [7, -18, 1.8], [-3, -24, 1.1], [0.8, -5.5, 0.18], [-4.5, 3, 0.4]]) rock(x, z, s);
+  for (let i = 0; i < 9; i++) { const x = -160 + i * 42 + (i * 37 % 13), h = 14 + (i * 53 % 17), hill = new THREE.Mesh(new THREE.ConeGeometry(30 + (i * 29 % 20), h, 7, 1), tm(i % 2 ? '#8a3a22' : '#a2462a')); hill.position.set(x, h / 2 - 2, -200 - (i * 31 % 40)); M.add(hill); }
+  // Astro: white suit, orange belt, glass bubble helmet, backpack
+  const astro = SR.build({ ...base, jacket: '#f4f4f6', jacket2: '#c9d2de', style: 'tunic', details: ['belt', 'buttons'], beltCol: '#ff7a1a', btn: '#3d7be0', armCol: '#e9edf3', legCol: '#e9edf3', shoeCol: '#ff7a1a' });
+  astro.root.scale.setScalar(0.8); astro.phase = 0.3; astro.root.rotation.order = 'YXZ'; face(astro, 'calm'); astro.tint = astro.hm.material.uniforms.base.value.clone();
+  const hr = 0.3 * 1.45, helm = new THREE.Mesh(new THREE.SphereGeometry(hr, 40, 28), new THREE.MeshBasicMaterial({ color: '#bfe3ff', transparent: true, opacity: 0.1, depthWrite: false }));
+  helm.renderOrder = 10; helm.userData.ink = true; astro.head.add(helm);
+  const shine = new THREE.Mesh(new THREE.TorusGeometry(hr * 0.72, 0.022, 6, 24, 1.1), new THREE.MeshBasicMaterial({ color: '#ffffff', transparent: true, opacity: 0.75, depthWrite: false })); shine.position.set(0, 0, 0.12); shine.rotation.z = 1.9; shine.userData.ink = true; helm.add(shine);
+  const ring = new THREE.Mesh(new THREE.TorusGeometry(hr * 0.78, 0.045, 10, 32), tm('#ff7a1a')); ring.rotation.x = Math.PI / 2; ring.position.y = -hr * 0.62; astro.head.add(ring);
+  // helmet outline: a camera-facing ring (an extruded back-face ink would fill the see-through glass)
+  const hOut = new THREE.Mesh(new THREE.RingGeometry(hr * 0.985, hr * 1.04, 64), new THREE.MeshBasicMaterial({ color: SR.INK, side: THREE.DoubleSide })); hOut.userData.ink = true; astro.head.add(hOut);
+  const pack = new THREE.Mesh(new THREE.BoxGeometry(0.36, 0.44, 0.18), tm('#dfe5ee')); pack.castShadow = true; M.add(pack);
+  const packLight = new THREE.Mesh(new THREE.SphereGeometry(0.04, 10, 8), new THREE.MeshBasicMaterial({ color: '#45e07a' })); packLight.userData.ink = true; pack.add(packLight); packLight.position.set(0.15, 0.2, -0.14);
+  toonify(M); toonify(ring);
+  // light: the low Sun behind the hills is cool and weak; a warm sky fill keeps Astro readable
+  const marsLook = (k) => { toonLook(); hemi.intensity = 1.7; hemi.color.set('#fff0e0'); hemi.groundColor.set('#e0a080'); sun.intensity = 1.6; sun.color.set('#cfe2ff');
+    SUNDIR.copy(SUNP).normalize(); SUNDIR.y = 0.35; SUNDIR.normalize(); renderer.toneMappingExposure = 0.92; U.uSat.value = 1.25; U.uVig.value = 0.85; scene.background = null; };
+  const AP = V(0, 0, 0);
+  const pose = (t, yaw, mood, armUp = 0) => { place(astro, AP.x, AP.z, yaw, GY(AP.x, AP.z)); idle(astro, t); face(astro, mood);
+    if (armUp > 0) { const s = Math.sin(t * 9); arm(astro, 'Right', Lw(astro, -0.55, lerp(1.0, 1.95, armUp) + 0.05 * s * armUp, 0.15), dirW(astro, -1, -0.2, -0.3)); }
+    SR.updateLimbs(astro); astro.root.updateMatrixWorld(true);
+    const sp = astro.bone('Spine2'); const bp = SR.wp(sp).add(dirW(astro, 0, 0, -1).multiplyScalar(0.2)); pack.position.copy(bp); pack.rotation.set(0, yaw, 0); };
+  const TURN = 4.2, CLOSE = 6.9;
+  const frame = (t) => { marsLook(); const sink = clamp(t / 10); sky.material.uniforms.sunDir.value.copy(SUNP.clone().add(V(0, -sink * 8, 0)).normalize());
+    let dofD = 0, dofA = 0;
+    if (t < TURN) { const u = eio(t / TURN); pose(t, Math.PI, 'calm');   // 1: from behind, he faces the Sun (-z); camera low, push-in toward the halo
+      look(V(lerp(0.45, 0.35, u), lerp(1.2, 1.3, u), lerp(4.4, 3.2, u)), V(-1.6, 2.6 + 0.4 * u, -20), 44); }
+    else if (t < CLOSE) { const u = eio((t - TURN) / (CLOSE - TURN)), tw = eio(clamp((t - TURN - 0.4) / 0.7));   // 2: medium, he turns to us, arm up toward the Sun
+      pose(t, lerp(Math.PI, 0.25, tw), tw > 0.6 ? 'wide' : 'calm', 0); if (tw > 0.5) pointAt(astro, V(-30, 12, -260), 'Left');
+      look(V(lerp(0.9, 0.7, u), 1.15, lerp(3.3, 2.8, u)), V(0, 1.05, 0), 40); }
+    else { const u = eio((t - CLOSE) / (10 - CLOSE));   // 3: close-up, the blue halo right behind his helmet, slow push
+      pose(t, 0.1, t > 8.3 ? 'wide' : 'talk'); const h = headC(astro);
+      look(V(h.x + 0.5 - 0.15 * u, h.y - 0.25, h.z + lerp(2.4, 1.9, u)), V(h.x - 0.15, h.y + 0.12, h.z), 34); dofD = 2.1; dofA = 0.008; }
+    if (TOON) dofA *= 0.4; post.bokeh.enabled = dofD > 0; if (dofD > 0) { post.bokeh.uniforms.focus.value = dofD; post.bokeh.uniforms.aperture.value = dofA; }
+    sky.position.copy(camera.position); astro.root.updateMatrixWorld(true); hOut.lookAt(camera.position);
+    const f = V(0, 1, 0); sun.target.position.copy(f); sun.position.copy(f).addScaledVector(SUNDIR, 60); const sc = sun.shadow.camera; sc.left = sc.bottom = -8; sc.right = sc.top = 8; sc.near = 1; sc.far = 140; sc.updateProjectionMatrix();
+    U.uTime.value = t; post.render(); return canvas.toDataURL('image/jpeg', 0.92); };
+  window.frame = frame; window.DUR = 10; window.ready = true; }
+
 // ---------- character review page (owner 2026-11-10: "tạo 1 trang chỉ để mình duyệt nhân vật, cho phép xoay, zoom… góp ý trên đó") ----------
 // index.html?viewer=1 → live orbit view of the real cast (same rig/faces/colours as the film), mood + pose pickers, OK/Cần sửa notes
 // to the LAN feedback api (POST /api/feedback/nhan-vat-3d when served by lan-share).

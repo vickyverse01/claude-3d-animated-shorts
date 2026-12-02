@@ -591,6 +591,82 @@ function render(t) {
 }
 window.DUR = Math.min(DUR, +(Q.get('dur') || 1e9)); window.frame = render; window.FL = FL; window.ready = true;
 
+// ---------- 10 s vibrant explainer sample: "Light is a rainbow" (index.html?rainbow=1) ----------
+// Bright studio with a spinning sunburst backdrop. Shot 1: Astro shows a white beam splitting in a prism · 2: the red wave, long and lazy · 3: the blue wave, short and quick, red above for comparison.
+if (Q.has('rainbow')) { window.ready = false;
+  const keep = new Set([hemi, sun, sun.target]); scene.children.forEach(o => { if (!keep.has(o)) o.visible = false; }); scene.fog.near = 400; scene.fog.far = 4000;
+  const R = new THREE.Group(); scene.add(R); const tm = c => new THREE.MeshStandardMaterial({ color: c, roughness: 0.8 });
+  const ink = (m, px = 3.2) => { const k = new THREE.Mesh(m.geometry, SR.inkPx(px, 0)); k.userData.ink = true; m.add(k); return m; };
+  // sunburst backdrop riding on the camera: alternating warm rays + a soft centre glow, slowly turning
+  scene.add(camera); const burstT = new THREE.Uniform(0), burstC = new THREE.Uniform(new THREE.Vector2(0.5, 0.55)), cA = new THREE.Uniform(new THREE.Color('#ff9f1c')), cB = new THREE.Uniform(new THREE.Color('#ff6f3c'));
+  const burst = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.ShaderMaterial({ depthWrite: false, fog: false, uniforms: { burstT, burstC, cA, cB },
+    vertexShader: 'varying vec2 vU; void main(){ vU = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
+    fragmentShader: `uniform float burstT; uniform vec2 burstC; uniform vec3 cA, cB; varying vec2 vU;
+      void main(){ vec2 p = (vU - burstC) * vec2(0.5625, 1.0); float a = atan(p.y, p.x) + burstT * 0.25; float r = length(p);
+        float ray = step(0.5, fract(a / 6.2831853 * 16.0)); vec3 c = mix(cA, cB, ray); c = mix(vec3(1.0, 0.86, 0.35), c, smoothstep(0.03, 0.14, r)); c *= mix(1.0, 0.82, smoothstep(0.35, 0.9, r));
+        gl_FragColor = vec4(c, 1.0); }` }));
+  burst.renderOrder = -10; burst.frustumCulled = false; camera.add(burst);
+  const fitBurst = () => { const d = 60, h = 2 * d * Math.tan(camera.fov * Math.PI / 360); burst.position.set(0, 0, -d); burst.scale.set(h * camera.aspect, h, 1); };
+  // stage: round teal top on a purple base, gold rim
+  const stage = ink(new THREE.Mesh(new THREE.CylinderGeometry(4.2, 4.2, 0.35, 64), tm('#14c4b4'))); stage.position.y = -0.175; stage.receiveShadow = true; R.add(stage);
+  const base2 = ink(new THREE.Mesh(new THREE.CylinderGeometry(4.5, 4.7, 0.5, 64), tm('#7b2cf2'))); base2.position.y = -0.6; R.add(base2);
+  const rim = new THREE.Mesh(new THREE.TorusGeometry(4.2, 0.06, 8, 96), tm('#ffd23f')); rim.rotation.x = Math.PI / 2; rim.position.y = 0.0; R.add(rim);
+  // prism: a triangle facing the camera, pale cyan with a white edge shine
+  const PR = V(0.45, 1.45, -0.4);
+  const prism = ink(new THREE.Mesh(new THREE.CylinderGeometry(0.75, 0.75, 0.6, 3), tm('#c8f6ff')), 4); prism.rotation.set(Math.PI / 2, 0, 0); prism.castShadow = true; const prG = new THREE.Group(); prG.add(prism); prG.rotation.z = Math.PI; prG.position.copy(PR); R.add(prG);   // apex up
+  const stand = ink(new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.28, PR.y - 0.62, 16), tm('#ff4f9a'))); stand.position.set(PR.x, (PR.y - 0.62) / 2, PR.z); stand.castShadow = true; R.add(stand);
+  // beams (flat ribbons that face the camera): white in, six colours out
+  const beamM = c => new THREE.MeshBasicMaterial({ color: c, toneMapped: false });
+  const beam = (c, w) => { const g = new THREE.PlaneGeometry(1, w); g.translate(0.5, 0, 0); const m = new THREE.Mesh(g, beamM(c)); const k = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ color: SR.INK })); k.scale.set(1, 1.6, 1); k.position.z = -0.003; m.add(k); m.userData.ink = true; R.add(m); return m; };
+  const IN0 = V(-2.2, 3.9, -0.4), HIT = V(PR.x - 0.3, PR.y + 0.05, PR.z + 0.32), OUT = V(PR.x + 0.28, PR.y - 0.02, PR.z + 0.32);
+  const wIn = beam(new THREE.Color(1.6, 1.6, 1.55), 0.16);
+  const COLS = ['#ff2b2b', '#ff8a12', '#ffe11a', '#2fd65b', '#2b7bff', '#9b3dff'];
+  const outs = COLS.map(c => beam(new THREE.Color(c).multiplyScalar(1.1), 0.15));
+  const setBeam = (m, A, B, k = 1) => { const d = B.clone().sub(A); m.position.copy(A); m.scale.x = Math.max(1e-3, d.length() * k); m.rotation.set(0, 0, Math.atan2(d.y, d.x)); };
+  // two wave tubes with a cute face at the front
+  const faceSprite = (col) => { const c = document.createElement('canvas'); c.width = c.height = 256; const g = c.getContext('2d'); g.fillStyle = col; g.strokeStyle = SR.INK; g.lineWidth = 16; g.beginPath(); g.arc(128, 128, 104, 0, 7); g.fill(); g.stroke();
+    g.fillStyle = '#fff'; for (const sx of [-1, 1]) { g.beginPath(); g.ellipse(128 + sx * 38, 112, 26, 32, 0, 0, 7); g.fill(); g.stroke(); } g.fillStyle = SR.INK; for (const sx of [-1, 1]) { g.beginPath(); g.arc(128 + sx * 38 + 6, 118, 13, 0, 7); g.fill(); }
+    g.lineWidth = 12; g.beginPath(); g.arc(128, 150, 34, 0.25, Math.PI - 0.25); g.stroke(); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: t, toneMapped: false })); s.scale.setScalar(0.62); return s; };
+  const makeWave = (col, lam, amp, len, y) => { const pts = []; const n = Math.round(len * 40); for (let i = 0; i <= n; i++) { const x = -len / 2 + len * i / n; pts.push(V(x, Math.sin(x / lam * 2 * Math.PI) * amp, 0)); }
+    const g = new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), n * 2, 0.07, 10, false); const m = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ color: col, toneMapped: false })); const k = new THREE.Mesh(g, SR.inkPx(3.6, 0)); k.userData.ink = true; m.add(k); m.userData.ink = true;
+    const grp = new THREE.Group(); grp.add(m); const f = faceSprite(col); grp.add(f); grp.position.set(30, y, 0); R.add(grp); return { grp, m, f, lam, amp, len }; };
+  const red = makeWave('#ff3030', 1.7, 0.42, 8, 2.6), blue = makeWave('#2f7dff', 0.42, 0.22, 8, 1.2);
+  const runWave = (W, t, speed) => { const s = (t * speed) % W.lam; W.m.position.x = s - 0.5; const fx = 0.7; W.f.position.set(fx, Math.sin((fx - W.m.position.x) / W.lam * 2 * Math.PI) * W.amp, 0.05); };
+  // ruler marks under each wave to show the wavelength
+  const tag = (text, col) => { const c = document.createElement('canvas'); c.width = 512; c.height = 128; const g = c.getContext('2d'); g.font = '900 64px InterB, sans-serif'; g.textAlign = 'center'; g.lineWidth = 14; g.strokeStyle = SR.INK; g.fillStyle = col; g.strokeText(text, 256, 88); g.fillText(text, 256, 88);
+    const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: t, toneMapped: false, depthTest: false })); s.scale.set(1.3, 0.33, 1); s.renderOrder = 20; R.add(s); return s; };
+  const tLong = tag('LONG', '#ffd23f'), tShort = tag('SHORT', '#7fe8ff'); tLong.position.set(30, 3.45, 0.2); tShort.position.set(30, 0.6, 0.2);
+  // Astro (same kid astronaut as the Mars sample)
+  const astro = SR.build({ ...base, jacket: '#f4f4f6', jacket2: '#c9d2de', style: 'tunic', details: ['belt', 'buttons'], beltCol: '#ff7a1a', btn: '#3d7be0', armCol: '#e9edf3', legCol: '#e9edf3', shoeCol: '#ff7a1a' });
+  astro.root.scale.setScalar(0.8); astro.phase = 0.3; astro.root.rotation.order = 'YXZ'; astro.tint = astro.hm.material.uniforms.base.value.clone();
+  const hr = 0.3 * 1.45, helm = new THREE.Mesh(new THREE.SphereGeometry(hr, 40, 28), new THREE.MeshBasicMaterial({ color: '#bfe3ff', transparent: true, opacity: 0.1, depthWrite: false })); helm.renderOrder = 10; helm.userData.ink = true; astro.head.add(helm);
+  const hOut = new THREE.Mesh(new THREE.RingGeometry(hr * 0.985, hr * 1.04, 64), new THREE.MeshBasicMaterial({ color: SR.INK, side: THREE.DoubleSide })); hOut.userData.ink = true; astro.head.add(hOut);
+  const ring = new THREE.Mesh(new THREE.TorusGeometry(hr * 0.78, 0.045, 10, 32), tm('#ff7a1a')); ring.rotation.x = Math.PI / 2; ring.position.y = -hr * 0.62; astro.head.add(ring);
+  toonify(R); toonify(ring);
+  const vibrant = () => { toonLook(); hemi.intensity = 1.5; hemi.color.set('#ffffff'); hemi.groundColor.set('#9fe8ff'); sun.intensity = 2.4; sun.color.set('#fff4e0'); SUNDIR.set(0.4, 0.8, 0.6).normalize();
+    renderer.toneMappingExposure = 1.0; U.uSat.value = 1.45; U.uCon.value = 1.1; U.uVig.value = 0.95; U.uWarm.value = 0.0; scene.background = null; };
+  const S2 = 4.62, S3 = 7.08;
+  const frame = (t) => { vibrant(); burstT.value = t;
+    // Astro on the left, presenting the prism
+    place(astro, -1.15, 0.35, 0.5, 0); idle(astro, t); face(astro, t < 1.0 ? 'grin' : t < 4.4 ? 'talk' : 'grin');
+    pointAt(astro, PR, 'Left'); SR.updateLimbs(astro); astro.root.updateMatrixWorld(true);
+    // beams: white grows in, then the rainbow fans out from the far face
+    const kin = eio(clamp((t - 0.2) / 0.6)), kout = eio(clamp((t - 0.9) / 0.9));
+    setBeam(wIn, IN0, HIT, kin); outs.forEach((m, i) => { const a = -0.35 - i * 0.11; setBeam(m, OUT, OUT.clone().add(V(Math.cos(a), Math.sin(a), 0).multiplyScalar(2.1)), kout); m.visible = kout > 0.01; });
+    runWave(red, t, 1.1); runWave(blue, t, 3.4);
+    red.grp.visible = blue.grp.visible = tLong.visible = tShort.visible = false;
+    if (t < S2) { const u = eio(t / S2); look(V(lerp(0.4, 0.5, u), lerp(1.9, 1.8, u), lerp(9.6, 8.6, u)), V(0.45, 1.55, -0.3), 42); }   // 1: presenter + prism, slow push
+    else { const W0 = 30; red.grp.visible = true; tLong.visible = true; red.grp.position.set(W0, 2.6, 0); tLong.position.set(W0 - 0.35, 3.25, 0.3);
+      if (t < S3) { const u = eio((t - S2) / (S3 - S2)); look(V(W0 + lerp(0.4, 0.0, u), 2.6, lerp(5.2, 4.6, u)), V(W0, 2.55, 0), 44); }   // 2: the red wave, long and lazy
+      else { const u = eio((t - S3) / (10 - S3)); blue.grp.visible = tShort.visible = true; blue.grp.position.set(W0, 1.2, 0); tShort.position.set(W0 - 0.35, 0.72, 0.3);   // 3: blue wave, red kept above to compare, pull back
+        look(V(W0, lerp(1.4, 1.9, u), lerp(4.4, 6.0, u)), V(W0, lerp(1.25, 1.85, u), 0), 46); } }
+    fitBurst(); burstC.value.set(0.5, t < S2 ? 0.62 : 0.5);
+    astro.root.updateMatrixWorld(true); hOut.lookAt(camera.position);
+    post.bokeh.enabled = false;
+    const f = V(0, 1, 0); sun.target.position.copy(f); sun.position.copy(f).addScaledVector(SUNDIR, 60); const sc = sun.shadow.camera; sc.left = sc.bottom = -8; sc.right = sc.top = 8; sc.near = 1; sc.far = 140; sc.updateProjectionMatrix();
+    U.uTime.value = t; post.render(); return canvas.toDataURL('image/jpeg', 0.92); };
+  window.frame = frame; window.DUR = 10; window.ready = true; }
+
 // ---------- 10 s cartoon sample: "Why are sunsets on Mars blue?" hook (index.html?mars=1) ----------
 // Astro, a kid astronaut, watches a blue Martian sunset, then turns to camera amazed. Voice: Adam (tools/tts_free.py).
 // Shots: 1 wide from behind toward the setting Sun (push-in) · 2 medium, he turns to camera · 3 close-up on the amazed face, halo behind.

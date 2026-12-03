@@ -1,0 +1,5 @@
+scenes/
+out/
+*.mp4
+list.txt
+__pycache__/

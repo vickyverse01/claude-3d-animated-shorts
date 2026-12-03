@@ -64,3 +64,9 @@ Run `python3 example_scenes.py && rsvg-convert ... && python3 example_render.py`
 - Offer: a 9:16 vertical cut for Shorts/Reels, a thumbnail, or the next story in the series.
 
 Tools needed: python3 + Pillow, ffmpeg, rsvg-convert, a Tamil-capable font. On Ubuntu: `apt-get install -y librsvg2-bin fonts-noto-core` (gives rsvg-convert and Noto Sans Tamil).
+
+## 5. Optional: soft Tamil narration voice (when the person wants a voice, not their own recording)
+Online Tamil voices (Edge, Google) are blocked from the cloud container; use the offline AI4Bharat Tamil voice instead (speakers `female`, `male`).
+- Setup and usage are in `tamil/tools/tamil_tts.py` (model zip from the AI4Bharat Indic-TTS GitHub release, `coqui-tts torch torchaudio torchcodec six` in a venv).
+- `tamil/gnanapazham/voice.py` is the worked example: one job per sentence, 0.45 s gaps, a softening chain (atempo 0.94, gentle EQ/compression, small room echo, loudnorm), scene durations = voice + 0.8 s lead + 1.2 s tail written to `timing.json`, and one `narration.wav` mixed at the scene starts. `render_all.py` reads `timing.json`; `subs.py` writes a Tamil .srt.
+- Send a 40 s female/male sample first and keep going with the female voice unless they choose otherwise.

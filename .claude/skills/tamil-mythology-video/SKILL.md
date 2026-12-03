@@ -68,5 +68,6 @@ Tools needed: python3 + Pillow, ffmpeg, rsvg-convert, a Tamil-capable font. On U
 ## 5. Optional: soft Tamil narration voice (when the person wants a voice, not their own recording)
 Online Tamil voices (Edge, Google) are blocked from the cloud container; use the offline AI4Bharat Tamil voice instead (speakers `female`, `male`).
 - Setup and usage are in `tamil/tools/tamil_tts.py` (model zip from the AI4Bharat Indic-TTS GitHub release, `coqui-tts torch torchaudio torchcodec six` in a venv).
-- `tamil/gnanapazham/voice.py` is the worked example: one job per sentence, 0.45 s gaps, a softening chain (atempo 0.94, gentle EQ/compression, small room echo, loudnorm), scene durations = voice + 0.8 s lead + 1.2 s tail written to `timing.json`, and one `narration.wav` mixed at the scene starts. `render_all.py` reads `timing.json`; `subs.py` writes a Tamil .srt.
+- Preferred voice (owner's pick): Piper Tamil "Rasa" male, `tamil/tools/piper_tamil.py` (model from Hugging Face tinisoft/piper-ta_IN-rasa_male-medium, length_scale 1.1). The AI4Bharat voice sounded buzzy to the owner.
+- `tamil/gnanapazham/voice.py` is the worked example: one job per sentence, 0.7 s gaps, light EQ/compression and loudnorm (no echo), scene durations = voice + 1.0 s lead + 1.6 s tail written to `timing.json`, and one `narration.wav` mixed at the scene starts. `render_all.py` reads `timing.json`; `subs.py` writes a Tamil .srt.
 - Send a 40 s female/male sample first and keep going with the female voice unless they choose otherwise.

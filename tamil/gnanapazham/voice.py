@@ -1,25 +1,25 @@
-# Soft Tamil narration with the AI4Bharat Indic-TTS Tamil FastPitch + HiFiGAN voice (run offline through coqui-tts).
-#   python3 voice.py jobs  SPEAKER  -> voice/jobs.json (one line per sentence)
-#   TAMIL_TTS_MODEL=<dir> <venv>/bin/python -I ../tools/tamil_tts.py voice/jobs.json   (synthesise)
-#   python3 voice.py build          -> voice/sNN.wav (joined, softened) + timing.json + narration.wav
+# Tamil narration, one job per sentence. Chosen voice: Piper "Rasa" male (ta_IN-rasa_male-medium, Hugging Face tinisoft/piper-ta_IN-rasa_male-medium).
+#   python3 voice.py jobs male      -> voice/jobs.json (one line per sentence)
+#   PIPER_VOICE=<dir>/ta_IN-rasa_male-medium.onnx <venv>/bin/python -I ../tools/piper_tamil.py voice/jobs.json   (synthesise)
+#   (older AI4Bharat FastPitch voice: ../tools/tamil_tts.py, then use the atempo/echo chain from git history)
+#   python3 voice.py build          -> voice/sNN.wav (joined, cleaned) + timing.json + narration.wav
 import os, re, sys, json, subprocess
 from story import SCENES
-LEAD, TAIL, GAP = 0.8, 1.2, 0.45
-SOFT = ('atempo=0.94,highpass=f=70,equalizer=f=250:t=q:w=1:g=2,highshelf=f=5000:g=-4,lowpass=f=9500,'
-        'acompressor=threshold=-20dB:ratio=2.5:attack=15:release=200,aecho=0.8:0.6:45|90:0.12|0.06,'
-        'loudnorm=I=-17:TP=-2:LRA=9,aresample=48000')
+LEAD, TAIL, GAP, TEMPO = 1.0, 1.6, 0.7, 1.0
+SOFT = ('highpass=f=70,highshelf=f=6000:g=-2,acompressor=threshold=-20dB:ratio=2:attack=15:release=200,'
+        'loudnorm=I=-17:TP=-2:LRA=8,aresample=48000')
 def sentences(t):
     t = t.replace('"', '').replace('“', '').replace('”', '')
     return [s for s in re.split(r'(?<=[.!?])\s+', t.strip()) if s]
 def dur_of(p):
     return float(subprocess.check_output(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', p]))
-if sys.argv[1] == 'jobs':
+if len(sys.argv) > 1 and sys.argv[1] == 'jobs':
     sp = sys.argv[2] if len(sys.argv) > 2 else 'female'
     os.makedirs('voice/raw', exist_ok=True)
     jobs = [{'text': s, 'speaker': sp, 'out': os.path.abspath(f'voice/raw/{sid}_{i:02d}.wav')}
             for sid, cap, txt, d in SCENES for i, s in enumerate(sentences(txt))]
     json.dump(jobs, open('voice/jobs.json', 'w'), ensure_ascii=False, indent=0); print(len(jobs), 'lines')
-elif sys.argv[1] == 'build':
+elif len(sys.argv) > 1 and sys.argv[1] == 'build':
     T, t0, parts = {}, 0.0, []
     for sid, cap, txt, d in SCENES:
         n = len(sentences(txt))

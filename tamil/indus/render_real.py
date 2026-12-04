@@ -104,19 +104,27 @@ def lower_third(img, t, title, sub, t0=0.8, hold=4.2):
     ov = Image.new('RGBA', img.size, (0, 0, 0, 0)); d = ImageDraw.Draw(ov)
     fb, fr = ImageFont.truetype(FONT_B, 60), ImageFont.truetype(FONT_R, 34)
     x, y = 110 + slide, H - 250
-    d.rectangle([x - 30, y - 20, x + 660, y + 140], fill=(0, 0, 0, int(105 * a)))
+    tw = max(d.textlength(title, font=fb), d.textlength(sub or '', font=fr))
+    d.rounded_rectangle([x - 34, y - 22, x + max(560, tw) + 40, y + 146], 10, fill=(14, 11, 9, int(215 * a)))   # dark heading panel (owner, Dec 2026)
+    d.rectangle([x - 34, y - 22, x - 26, y + 146], fill=(201, 154, 46, int(255 * a)))
     d.rectangle([x, y + 76, x + int(min(1, u / 0.7) * 540), y + 80], fill=(201, 154, 46, int(255 * a)))
     d.text((x, y - 2), title, font=fb, fill=(255, 236, 190, int(255 * a)))
     if sub: d.text((x, y + 92), sub, font=fr, fill=(240, 232, 214, int(255 * a)))
     img.alpha_composite(ov)
+
+def heading_panel(d, text, a, x=64, y=56, size=40):
+    """Chapter / map heading on a dark panel with a gold bar (owner, Dec 2026: headings in a dark colour)."""
+    f = ImageFont.truetype(FONT_B, size); tw = d.textlength(text, font=f)
+    d.rounded_rectangle([x, y, x + tw + 64, y + size + 34], 8, fill=(14, 11, 9, int(215 * a)))
+    d.rectangle([x, y, x + 8, y + size + 34], fill=(201, 154, 46, int(255 * a)))
+    d.text((x + 34, y + 12), text, font=f, fill=(255, 238, 200, int(255 * a)))
 
 def chapter_title(img, t, text, t0=0.6, hold=3.2):
     u = t - t0
     if not text or u < 0 or u > hold + 0.7: return
     a = min(1, u / 0.5) if u < hold else max(0, 1 - (u - hold) / 0.7)
     ov = Image.new('RGBA', img.size, (0, 0, 0, 0)); d = ImageDraw.Draw(ov)
-    d.rectangle([70, 64, 78, 120], fill=(201, 154, 46, int(255 * a)))
-    d.text((98, 66), text.upper(), font=ImageFont.truetype(FONT_B, 40), fill=(255, 240, 210, int(240 * a)))
+    heading_panel(d, text.upper(), a)
     img.alpha_composite(ov)
 
 def title_card(img, t, title, sub, t0=0.5, dur=8.0):

@@ -21,6 +21,22 @@ Every new video follows the **yt-2-5d-story-channel** skill (`.claude/skills/yt-
   - Render the pictures once and re-time the scenes for each language.
 - **Monetization:** use only voices whose licences allow commercial use (Piper Rasa CC-BY-4.0 with credit, MeloTTS/OpenVoice V2 MIT, Pocket TTS Geetha MIT). Never use OmniVoice or Meta MMS (CC-BY-NC). Credit the voice in the description.
 
+## 0b. Realistic documentary style (owner's preferred look since Dec 2026: "looking great")
+For history and documentary topics the owner prefers photoreal "3D photo" documentaries over 2.5D. The working pipeline is in `tamil/indus/`:
+- `plan_real.py`: stills (prompt plus seed) and per-scene shots, each starting on a narration sentence.
+- `gen_real.py`: RealVisXL V4 Lightning, about 80 s per still on CPU.
+- `depth.py`: Depth Anything V2 Small.
+- `render_real.py` / `render_real_all.py`: depth parallax, camera moves, dust, grade and titles. Timing comes from `timing_<voice>.json`.
+- `maps.py`: animated Natural Earth maps.
+
+The rules:
+- **Rich scenes:** fill each still with life and detail. Use crowds at work, markets, boats, animals, smoke, lamps and props in the foreground and background. Avoid empty streets and lone objects unless the narration is about emptiness. Write that richness into every prompt, and still keep people seen from behind or mid-distance, since faces and hands go wrong in close-ups.
+- **Maps for every place:** whenever the script names a place, a route or a region, add an animated map shot. Use pulsing site markers, routes that draw themselves, areas that spread out, and arrows.
+- **Headings in a dark colour:** chapter titles, map captions and lower thirds sit on a dark panel (#0e0b09 at about 85% opacity) with a gold #c99a2e bar and cream text. This is `heading_panel()` in `render_real.py`. Never put bare text on the picture.
+- **Narrator:** Adam (Kokoro am_adam, `voice.py adam`).
+- **Check every still** on a contact sheet before rendering, and remake anachronisms, for example a European ship, modern clothes, Roman arches or fake script.
+- **Disclosure:** tick YouTube's "altered or synthetic content" box, and say in the description that the visuals are AI reconstructions.
+
 Sections 1–4 are the original picture-style workflow. Their scene tools still apply, with section 0 overriding them on length, look and voice. You deliver:
 1. **The video** – 1080p MP4, 30 fps, a silent audio track, 5–10 minutes, made of illustrated scenes with a slow camera move, optional moving characters, and a short Tamil caption on each scene.
 2. **The Tamil narration script** – one block per scene with its start time and duration, so they can read along while recording.

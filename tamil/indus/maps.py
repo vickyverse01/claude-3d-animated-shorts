@@ -436,11 +436,8 @@ def _caption(img, text, a):
     o, oa = _capc[text]; k = oa * a; img[:] = img * (1 - k) + o * k
 
 def _caption_ov(text, a=1.0):
-    ov = Image.new('RGBA', (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(ov)
-    f = ImageFont.truetype(FB, 34); tw = d.textlength(text, font=f)
-    for i in range(16): d.rectangle([40, 44, 120 + tw + 140 - i * 9, 134], fill=(8, 8, 10, int(9 * a)))
-    d.rectangle([70, 64, 77, 112], fill=(201, 154, 46, int(255 * a)))
-    d.text((96, 66), text, font=f, fill=(255, 240, 210, int(245 * a)), stroke_width=2, stroke_fill=(10, 8, 6, int(140 * a)))
+    from render_real import heading_panel
+    ov = Image.new('RGBA', (W, H), (0, 0, 0, 0)); heading_panel(ImageDraw.Draw(ov), text, a, size=36)
     o = np.asarray(ov).astype(np.float32); return o[..., :3], o[..., 3:4] / 255
 
 if __name__ == '__main__':

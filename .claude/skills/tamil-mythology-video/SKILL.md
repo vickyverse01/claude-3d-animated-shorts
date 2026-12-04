@@ -1,11 +1,27 @@
 ---
 name: tamil-mythology-video
-description: Make 5–10 minute Tamil mythology story videos as illustrated storybook pictures with gentle motion and Tamil captions, plus a Tamil narration script with timings for the user's own voice-over.
+description: Make 8–10+ minute Tamil mythology/history story videos in the 2.5D style (3D-perspective world, detailed cel-shaded 2D characters) with a Tamil narrator voice, plus an English version in the same narrator voice. Use with the yt-2-5d-story-channel skill.
 ---
 
-# Tamil mythology story video (picture style, user does voice-over)
+# Tamil mythology story video (2.5D style, Tamil + English narration)
 
-The person records the voice themselves. You deliver:
+## 0. Going forward (owner's standing choice, Dec 2026)
+Every new video follows the **yt-2-5d-story-channel** skill (`.claude/skills/yt-2-5d-story-channel/SKILL.md`) for story structure, look and channel rules, built with the tools below. Where the two disagree, this section wins.
+- **Length and structure:** 8–10+ minutes (mid-roll ads), using that skill's 6-part arc: cold open, ordinary world, first crack, rising tension with an open loop every 60–90 s, a slow climax, and an echo ending with one question for comments. Keep short spoken sentences and leave 1–2 s of silence before reveals.
+- **Look (2.5D) in this SVG pipeline:**
+  - Backgrounds are 3D-perspective sets: ceiling, walls and floor meeting at a back rectangle with a vanishing point, plus lit and shadow pillar faces.
+  - One strong light source per scene (lamp, fire, moon, doorway), with a translucent glow or beam at 0.08–0.2 opacity.
+  - Add particles (dust, embers, mist) on their own layers, both in front of and behind the characters, so they drift.
+  - Characters (`tamil/karikalan/art2.py` `person()` and the like) get thick #120c06 outlines, two-tone cel shading (a darker path on the side away from the light), a rim-light stroke in the light's colour on the lit edge, gold #c99a2e jewellery, and a floor shadow ellipse.
+  - Mythology palette: gold and fire, deep reds and purples. Reuse one set for many shots by moving the camera. Fully design only 2–3 main characters and use silhouettes for crowds.
+- **Channel consistency:** the same 3–5 s intro and the same outro, one subtitle font and one title font. Thumbnails show one character, a glowing background and 3 big words.
+- **Two languages for every story:**
+  - Tamil: Piper "Rasa" male (section 5).
+  - English: the same narrator voice (section 6), with its own English captions, .srt, title and description.
+  - Render the pictures once and re-time the scenes for each language.
+- **Monetization:** use only voices whose licences allow commercial use (Piper Rasa CC-BY-4.0 with credit, MeloTTS/OpenVoice V2 MIT, Pocket TTS Geetha MIT). Never use OmniVoice or Meta MMS (CC-BY-NC). Credit the voice in the description.
+
+Sections 1–4 are the original picture-style workflow. Their scene tools still apply, with section 0 overriding them on length, look and voice. You deliver:
 1. **The video** – 1080p MP4, 30 fps, a silent audio track, 5–10 minutes, made of illustrated scenes with a slow camera move, optional moving characters, and a short Tamil caption on each scene.
 2. **The Tamil narration script** – one block per scene with its start time and duration, so they can read along while recording.
 3. **The scene pictures** (PNG, zipped) – so they can re-time scenes in their own editor if their voice runs longer or shorter.
@@ -65,9 +81,16 @@ Run `python3 example_scenes.py && rsvg-convert ... && python3 example_render.py`
 
 Tools needed: python3 + Pillow, ffmpeg, rsvg-convert, a Tamil-capable font. On Ubuntu: `apt-get install -y librsvg2-bin fonts-noto-core` (gives rsvg-convert and Noto Sans Tamil).
 
-## 5. Optional: soft Tamil narration voice (when the person wants a voice, not their own recording)
+## 5. Tamil narration voice (default; the owner can still record their own)
 Online Tamil voices (Edge, Google) are blocked from the cloud container; use the offline AI4Bharat Tamil voice instead (speakers `female`, `male`).
 - Setup and usage are in `tamil/tools/tamil_tts.py` (model zip from the AI4Bharat Indic-TTS GitHub release, `coqui-tts torch torchaudio torchcodec six` in a venv).
 - Preferred voice (owner's pick): Piper Tamil "Rasa" male, `tamil/tools/piper_tamil.py` (model from Hugging Face tinisoft/piper-ta_IN-rasa_male-medium, length_scale 1.1). The AI4Bharat voice sounded buzzy to the owner.
 - `tamil/gnanapazham/voice.py` is the worked example: one job per sentence, 0.7 s gaps, light EQ/compression and loudnorm (no echo), scene durations = voice + 1.0 s lead + 1.6 s tail written to `timing.json`, and one `narration.wav` mixed at the scene starts. `render_all.py` reads `timing.json`; `subs.py` writes a Tamil .srt.
-- Send a 40 s female/male sample first and keep going with the female voice unless they choose otherwise.
+- Rasa male is the default narrator now; send a short sample only when trying a new voice.
+
+## 6. English narration in the same voice
+`tamil/tools/english_same_voice.py`:
+- MeloTTS English, Indian-accent speaker (`EN_INDIA`, MIT, Hugging Face myshell-ai/MeloTTS-English) speaks the English text.
+- OpenVoice V2's tone-colour converter (MIT, myshell-ai/OpenVoiceV2) then turns that voice into the Rasa-male narrator, using a ~30 s Rasa-male Tamil reference clip.
+- Same per-sentence jobs, gaps, EQ and timing flow as the Tamil `voice.py`.
+- English pace is about 2.3–2.5 words per second.

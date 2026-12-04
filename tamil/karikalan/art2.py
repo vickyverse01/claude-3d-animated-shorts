@@ -249,7 +249,7 @@ def person(cx, by, s=1.0, skin='wheat', dhoti='#f5efe0', dhoti2='#d9cfb8', borde
         mc = '#f4f2ec' if mustache == 'white' else mustache
         hp.append(f'<path d="M0,{hc+28} Q-16,{hc+22} -32,{hc+34} Q-38,{hc+24} -30,{hc+20} Q-14,{hc+16} 0,{hc+24} Q14,{hc+16} 30,{hc+20} Q38,{hc+24} 32,{hc+34} Q16,{hc+22} 0,{hc+28} Z" fill="{mc}" stroke="{OUT}" stroke-width="1.5"/>')
     # hair / headwear
-    if head in ('hair', 'crown', 'kudumi'):
+    if head in ('hair', 'crown', 'kudumi', 'short'):
         hp.append(f'<path d="M-47,{hc-2} Q-50,{hc-56} 0,{hc-58} Q50,{hc-56} 47,{hc-2} Q36,{hc-34} 0,{hc-32} Q-36,{hc-34} -47,{hc-2} Z" fill="{hair}" stroke="{OUT}" stroke-width="2.5"/>')
     if head == 'kudumi':
         hp.append(f'<ellipse cx="-6" cy="{hc-66}" rx="24" ry="18" fill="{hair}" stroke="{OUT}" stroke-width="2.5"/>')

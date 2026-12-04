@@ -12,7 +12,20 @@ FONT_R = '/usr/share/fonts/truetype/dejavu/DejaVuSerif.ttf'
 
 def ease(u): u = max(0.0, min(1.0, u)); return u * u * (3 - 2 * u)
 
+MOVES = {'in': dict(z=(1.0, 1.14), c0=(0.5, 0.5), c1=(0.5, 0.47)), 'out': dict(z=(1.16, 1.0), c0=(0.5, 0.47), c1=(0.5, 0.5)),
+         'L': dict(z=(1.18, 1.2), c0=(0.56, 0.5), c1=(0.44, 0.5)), 'R': dict(z=(1.18, 1.2), c0=(0.44, 0.5), c1=(0.56, 0.5)),
+         'up': dict(z=(1.2, 1.22), c0=(0.5, 0.56), c1=(0.5, 0.44)), 'dn': dict(z=(1.2, 1.22), c0=(0.5, 0.44), c1=(0.5, 0.56))}
+def apply_move(s):
+    mv = s.get('mv')
+    if mv == 'det':
+        c = s['c']; s.setdefault('z', (1.55, 1.7)); s.setdefault('c0', (c[0] - 0.015, c[1])); s.setdefault('c1', (c[0] + 0.015, c[1] - 0.01))
+    elif mv in MOVES:
+        for k, v in MOVES[mv].items(): s.setdefault(k, v)
+    return s
+
 def load_shot(s):
+    if 'map' in s: return dict(s)
+    s = apply_move(dict(s))
     im = cv2.cvtColor(cv2.imread(s['img']), cv2.COLOR_BGR2RGB).astype(np.float32)
     h0, w0 = im.shape[:2]
     S = 2.0                                                    # upscale once so close framings stay sharp
@@ -24,19 +37,25 @@ def load_shot(s):
 
 def shot_frame(sh, u):
     """u in 0..1 through the shot -> RGB float frame"""
+    if 'map' in sh:
+        from maps import map_frame
+        return map_frame(sh['map'], u, sh['dur'])
     im, d = sh['im'], sh['d']; ih, iw = d.shape
     z0, z1 = sh.get('z', (1.0, 1.1)); c0, c1 = sh.get('c0', (0.5, 0.5)), sh.get('c1', (0.5, 0.5))
     e = ease(u)
     z = z0 + (z1 - z0) * e; cx = c0[0] + (c1[0] - c0[0]) * e; cy = c0[1] + (c1[1] - c0[1]) * e
     t = sh.get('t0', 0) + u * sh['dur']
     cx += 0.0018 * math.sin(0.7 * t) / z; cy += 0.0014 * math.sin(0.93 * t + 1) / z          # handheld drift
+    z *= 1.04                                                   # margin so drift / parallax never shows the border
+    hw = 0.5 / z; hh = 0.5 * H * iw / (W * z) / ih
+    cx = min(max(cx, hw), 1 - hw); cy = min(max(cy, hh), 1 - hh)
     # base framing: fit the image width to the frame at z=1 (images are 16:9-ish)
     base = iw / W
     vw = W * base / z
     par = sh.get('par', 0.05)
     # camera translation relative to the shot start drives parallax (near pixels shift more)
     mx = (cx - c0[0]) * iw; my = (cy - c0[1]) * ih
-    dz = (z / z0 - 1.0)                                         # dolly in: near things grow faster
+    dz = (z / (z0 * 1.04) - 1.0)                                         # dolly in: near things grow faster
     xs, ys = np.meshgrid(np.arange(W, dtype=np.float32), np.arange(H, dtype=np.float32))
     sx = cx * iw + (xs - W / 2) * vw / W
     sy = cy * ih + (ys - H / 2) * vw / W
@@ -100,6 +119,23 @@ def chapter_title(img, t, text, t0=0.6, hold=3.2):
     d.text((98, 66), text.upper(), font=ImageFont.truetype(FONT_B, 40), fill=(255, 240, 210, int(240 * a)))
     img.alpha_composite(ov)
 
+def title_card(img, t, title, sub, t0=0.5, dur=8.0):
+    u = t - t0
+    if u < 0: return
+    a = min(1, u / 1.0) * max(0, min(1, (dur - 0.4 - t) / 0.9))
+    fb = ImageFont.truetype(FONT_B, 96 if len(title) < 18 else 80); fr = ImageFont.truetype(FONT_R, 42)
+    sh = Image.new('RGBA', img.size, (0, 0, 0, 0)); ds = ImageDraw.Draw(sh)
+    tw = ds.textlength(title, font=fb); y = H // 2 - 100; sw = ds.textlength(sub, font=fr) if sub else 0
+    ds.rectangle([W / 2 - max(tw, sw) / 2 - 60, y - 30, W / 2 + max(tw, sw) / 2 + 60, y + 215], fill=(0, 0, 0, int(110 * a)))
+    ds.text(((W - tw) / 2 + 3, y + 4), title, font=fb, fill=(0, 0, 0, int(230 * a)))
+    if sub: ds.text(((W - sw) / 2 + 2, y + 157), sub, font=fr, fill=(0, 0, 0, int(230 * a)))
+    img.alpha_composite(sh.filter(ImageFilter.GaussianBlur(14)))
+    ov = Image.new('RGBA', img.size, (0, 0, 0, 0)); d = ImageDraw.Draw(ov)
+    d.text(((W - tw) / 2, y), title, font=fb, fill=(255, 236, 190, int(255 * a)))
+    lw = int(min(1, u / 1.2) * 520); d.rectangle([W // 2 - lw // 2, y + 132, W // 2 + lw // 2, y + 135], fill=(201, 154, 46, int(255 * a)))
+    if sub: d.text(((W - sw) / 2, y + 155), sub, font=fr, fill=(248, 240, 222, int(250 * a)))
+    img.alpha_composite(ov)
+
 def render_shots(out, shots, lower=None, chapter=None, dust=90, seed='x', fade_in=0.6, fade_out=0.6, XF=0.45):
     shots = [load_shot(s) for s in shots]
     t0 = 0.0
@@ -116,9 +152,12 @@ def render_shots(out, shots, lower=None, chapter=None, dust=90, seed='x', fade_i
             p = shots[k - 1]; b = shot_frame(p, min(1.0, (t - p['t0']) / p['dur']))
             w = ease((t - s['t0']) / XF); a = a * w + b * (1 - w)
         img = Image.fromarray(np.clip(a, 0, 255).astype(np.uint8)).convert('RGBA')
-        if dust: draw_particles(img, P, t)
+        if dust and 'map' not in s: draw_particles(img, P, t)
         if lower: lower_third(img, t, *lower)
-        elif chapter: chapter_title(img, t, chapter)
+        elif chapter and 'map' not in shots[0]: chapter_title(img, t, chapter)
+        for q in shots:
+            if q.get('lower'): lower_third(img, t, *q['lower'], t0=q['t0'] + 0.5, hold=3.2)
+            if q.get('title'): title_card(img, t - q['t0'], *q['title'], dur=q['dur'])
         fr = grade(np.asarray(img.convert('RGB')).astype(np.float32), t, i)
         f = min(1, t / fade_in if fade_in else 1, (dur - t) / fade_out if fade_out else 1)
         if f < 1: fr = (fr * max(0, f)).astype(np.uint8)

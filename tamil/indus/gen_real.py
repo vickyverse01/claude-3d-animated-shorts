@@ -10,6 +10,6 @@ jobs = json.load(open(sys.argv[1]))
 for j in jobs:
     if os.path.exists(j['out']): continue
     t = time.time()
-    im = p(j['prompt'], negative_prompt=neg, width=1344, height=768, num_inference_steps=j.get('steps', 6), guidance_scale=1.8,
+    im = p(j["prompt"], negative_prompt=j.get("neg", neg), width=1344, height=768, num_inference_steps=j.get('steps', 6), guidance_scale=1.8,
            generator=torch.Generator().manual_seed(j.get('seed', 1))).images[0]
     im.save(j['out'], quality=95); print(j['out'], round(time.time() - t), flush=True)

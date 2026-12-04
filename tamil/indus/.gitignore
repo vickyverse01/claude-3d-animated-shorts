@@ -6,3 +6,6 @@ sample/
 list.txt
 *.log
 __pycache__/
+voice_adam/
+scenes_doc/
+out_doc/

@@ -290,10 +290,12 @@ def ruins_wall(x0, x1, base, h, seed=4, col=BRICK[0]):
     return f'<g>{s}</g>'
 
 # ---------- character post-process: 2-tone cel shading + rim light ----------
-def celrim(path, light=(1, -0.4), rim='#ffd27a', shade_op=0.38, shade_col=(40, 18, 30), rim_w=5, band=0.28):
+def celrim(path, light=(1, -0.4), rim='#ffd27a', shade_op=0.38, shade_col=(40, 18, 30), rim_w=None, band=0.28):
     """Darken the side of the figure away from the light (hard two-tone edge) and add a rim-light line on the lit edge.
     Works on a transparent character PNG in place (and on its _blink twin if present)."""
-    for p in (path, path.replace('.png', '_blink.png')):
+    rim_w = rim_w or max(4, int(round(4.4 * RS)))
+    import glob
+    for p in [path, path.replace('.png', '_blink.png')] + sorted(glob.glob(path.replace('.png', '_p*.png'))):
         if not os.path.exists(p): continue
         im = Image.open(p).convert('RGBA'); a = im.getchannel('A')
         bb = a.getbbox()
@@ -315,7 +317,9 @@ def celrim(path, light=(1, -0.4), rim='#ffd27a', shade_op=0.38, shade_col=(40, 1
         im = Image.alpha_composite(im, rl)
         im.save(p)
 
-def raster(svg, png, w=2208, h=1242):
+RS = float(os.environ.get('RS', '1.15'))      # raster scale: 1.15 = old picture style, 2.3 = documentary close-ups
+def raster(svg, png, w=None, h=None):
+    w = w or int(round(1920 * RS)); h = h or int(round(1080 * RS))
     open(png.replace('.png', '.svg'), 'w').write(svg)
     subprocess.run(['rsvg-convert', '-w', str(w), '-h', str(h), png.replace('.png', '.svg'), '-o', png], check=True)
 

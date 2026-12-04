@@ -8,23 +8,34 @@ SIL = '<filter id="sil"><feFlood flood-color="#2a1608"/><feComposite in2="Source
 SCN = {}
 def scene(f): SCN[f.__name__] = f; return f
 
+SD = os.environ.get('SD', 'scenes')   # scenes_doc for the documentary build (RS=2.3)
 def build(sid):
-    os.makedirs('scenes', exist_ok=True)
+    os.makedirs(SD, exist_ok=True)
     d = SCN[sid]()
-    raster(doc(d['bg'], SIL), f'scenes/{sid}.png')
-    if d.get('post'): d['post'](f'scenes/{sid}.png')
-    meta = []
+    raster(doc(d['bg'], SIL), f'{SD}/{sid}.png')
+    if d.get('post'): d['post'](f'{SD}/{sid}.png')
+    meta = []; meta2 = []
     for ly in d.get('layers', []):
         name, svg, kind, pivot = ly[:4]; opt = ly[4] if len(ly) > 4 else {}
-        p = f'scenes/{sid}_{name}.png'
+        p = f'{SD}/{sid}_{name}.png'
         raster(doc(svg, SIL), p)
         if opt.get('blink'): raster(doc(opt['blink'], SIL), p.replace('.png', '_blink.png'))
+        for k, ps in enumerate(opt.get('poses', [])): raster(doc(ps, SIL), p.replace('.png', f'_p{k+1}.png'))
         if opt.get('rim', True) and d.get('rim'): celrim(p, light=d.get('light', (1, -0.4)), rim=d['rim'], shade_op=opt.get('shade', 0.36))
         meta.append([name, kind, list(pivot)])
-    L = json.load(open('scenes/layers.json')) if os.path.exists('scenes/layers.json') else {}
-    L[sid] = {'layers': meta, 'particles': d.get('particles'), 'nocap': d.get('nocap', False)}
-    json.dump(L, open('scenes/layers.json', 'w'), indent=1)
+        meta2.append({'name': name, 'kind': opt.get('doc_kind', kind), 'pivot': list(pivot), 'poses': len(opt.get('poses', [])),
+                      'depth': opt.get('depth', 0.0 if not opt.get('rim', True) and kind == 'still' else 0.5), 'focus': opt.get('focus', opt.get('rim', True))})
+    L = json.load(open(f'{SD}/layers.json')) if os.path.exists(f'{SD}/layers.json') else {}
+    L[sid] = {'layers': meta, 'layers2': meta2, 'particles': d.get('particles'), 'nocap': d.get('nocap', False),
+              'shots': d.get('shots'), 'lower': d.get('lower')}
+    json.dump(L, open(f'{SD}/layers.json', 'w'), indent=1)
     print('built', sid, flush=True)
+
+def walk_poses(f, swing=26, **k):
+    """two arm-swing poses for walking (alternate them with the 'walk' motion)"""
+    h = k.pop('hands', None) or ((-92, -250), (98, -258))
+    a = ((h[0][0] - swing, h[0][1] + 6), (h[1][0] - swing, h[1][1] - 6)); b = ((h[0][0] + swing, h[0][1] - 6), (h[1][0] + swing, h[1][1] + 6))
+    return [f(hands=a, **k), f(hands=b, **k)]
 
 def P2(f, **k):
     """character + its blink twin"""
@@ -66,20 +77,20 @@ def man(cx=520, by=1035, s=0.92, closed=False, flip=False, robe=False, hands=Non
     return person(cx, by, s, skin='brown', dhoti='#efe4cc', dhoti2='#d6c7a6', border='#9c5a2e', hair='#1d120a', beard='#24160c',
                   expr='smile', closed=closed, jewel=False, flip=flip, hands=hands or ((-92, -250), (98, -258)), front=f + headband(col='#e9dcc0', jewel='#c0392b'))
 
-def woman(cx=1380, by=1010, s=0.86, closed=False, flip=False, pot_on_head=True):
+def woman(cx=1380, by=1010, s=0.86, closed=False, flip=False, pot_on_head=True, rhand=(96, -250)):
     hc = -462
     fr = bun(hc, side=-1) + bead_necklace(col='#d35400', n=15)
-    fr += ''.join(f'<path d="M{L((60,-392),(96,-250),0.6+0.08*k)[0]-13:.0f},{L((60,-392),(96,-250),0.6+0.08*k)[1]:.0f} h26" stroke="#efe6d2" stroke-width="6" stroke-linecap="round"/>' for k in range(4))
+    fr += ''.join(f'<path d="M{L((60,-392),rhand,0.6+0.08*k)[0]-13:.0f},{L((60,-392),rhand,0.6+0.08*k)[1]:.0f} h26" stroke="#efe6d2" stroke-width="6" stroke-linecap="round"/>' for k in range(4))
     if pot_on_head:
         fr += pot(0, hc - 52, 0.62, pipal=True)
         fr += art2._arm(-60, -392, -62, -585, '#b77a4f', '#94603a', bangle=False)
         fr += ''.join(f'<path d="M{L((-60,-392),(-62,-585),0.5+0.08*k)[0]-14:.0f},{L((-60,-392),(-62,-585),0.5+0.08*k)[1]:.0f} h28" stroke="#efe6d2" stroke-width="6" stroke-linecap="round"/>' for k in range(4))
     return person(cx, by, s, skin='brown', dhoti='#c0603a', dhoti2='#a24a2a', border='#f0c060', top='#e8b04a', hair='#1d120a',
-                  expr='smile', closed=closed, jewel=False, flip=flip, hands=((-62, -585), (96, -250)) if pot_on_head else None, front=fr)
+                  expr='smile', closed=closed, jewel=False, flip=flip, hands=((-62, -585), rhand) if pot_on_head else None, front=fr)
 
-def child(cx=930, by=960, s=0.55, closed=False, flip=False):
+def child(cx=930, by=960, s=0.55, closed=False, flip=False, hands=None):
     return person(cx, by, s, skin='brown', dhoti='#efe4cc', dhoti2='#d6c7a6', border='#c0392b', head='kudumi', hair='#1d120a',
-                  expr='smile', closed=closed, jewel=False, child=True, flip=flip, hands=((-92, -250), (150, -200)), front=bead_necklace(col='#e67e22', n=9))
+                  expr='smile', closed=closed, jewel=False, child=True, flip=flip, hands=hands or ((-92, -250), (150, -200)), front=bead_necklace(col='#e67e22', n=9))
 
 def silhouettes(vp, n=5, seed=2):
     import random
@@ -99,6 +110,23 @@ def s01():
     w = P2(woman, cx=1420, by=1030, s=0.86)
     c = P2(child, cx=860, by=985, s=0.5)
     cart = toy_cart(1030, 980, 0.62) + f'<path d="M{860+75*0.5*1.18:.0f},{985-200*0.5:.0f} Q960,960 {1030+120*0.62:.0f},{980-36*0.62:.0f}" stroke="#3b2412" stroke-width="2" fill="none"/>'
+    if os.environ.get('SD') == 'scenes_doc':
+        # documentary version: crowd walking in the distance, the woman walks along the street, the man points at the houses
+        bg = street_set(vp) + vignette(0.5)
+        crowd = silhouettes(vp, 6)
+        wp = walk_poses(woman, cx=1420, by=1030, s=0.86) if False else [woman(cx=1420, by=1030, s=0.86), woman(cx=1420, by=1022, s=0.86)]
+        mp = [man(cx=470, by=1050, s=0.92, hands=((-92, -250), (215, -470))), man(cx=470, by=1050, s=0.92, hands=((-92, -250), (205, -440)))]
+        cp = walk_poses(child, cx=860, by=985, s=0.5, swing=16, hands=((-92, -250), (150, -200)))
+        return dict(bg=bg, rim='#ffd89a', light=(0.75, -0.65), lower=('MOHENJO-DARO', 'Indus Valley  ·  c. 2500 BCE'),
+                    shots=[(3.6, (1.0, 1.12, (0.5, 0.5), (0.5, 0.46))),          # wide: the whole street, push in
+                           (3.2, (2.0, 2.1, (0.76, 0.66), (0.66, 0.66))),        # follow the woman with the pot
+                           (3.4, (1.75, 1.95, (0.22, 0.62), (0.3, 0.6)))],        # the man points at the houses
+                    layers=[('crowd', crowd, 'still', (960, 470), {'rim': False, 'doc_kind': 'walk:0,-40', 'depth': 0.15}),
+                            ('cart', cart, 'still', (0, 0), {'rim': False, 'doc_kind': 'walk:-170,-20', 'depth': 0.45}),
+                            ('child', c[0], 'breathe', (860, 985), {'blink': c[1], 'poses': cp, 'doc_kind': 'walk:-170,-20', 'depth': 0.45}),
+                            ('man', m[0], 'breathe', (470, 1050), {'blink': m[1], 'poses': mp, 'doc_kind': 'gesture', 'depth': 0.7}),
+                            ('woman', w[0], 'breathe', (1420, 1030), {'blink': w[1], 'poses': [woman(cx=1420, by=1030, s=0.86, rhand=(66, -256)), woman(cx=1420, by=1030, s=0.86, rhand=(128, -262))], 'doc_kind': 'walk:-260,-30', 'depth': 0.6})],
+                    particles={'kind': 'dust', 'n': 140, 'col': '#ffe2a8', 'front': 0.35})
     return dict(bg=bg + vignette(0.5), rim='#ffd89a', light=(0.75, -0.65),
                 layers=[('cart', cart, 'still', (0, 0), {'rim': False}),
                         ('child', c[0], 'breathe', (860, 985), {'blink': c[1]}),

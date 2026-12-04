@@ -7,7 +7,7 @@
 #   + NLTK data averaged_perceptron_tagger_eng, cmudict (NLTK_ALLOW_PROXIED_URLOPEN=1 behind the agent proxy)
 # Env: MELO_SRC (dir holding melo/), OV_SRC (dir holding openvoice_cli/), MELO_DIR (config.json+checkpoint.pth),
 #      OV_DIR (converter/, base_speakers/ses/en-india.pth), REF_WAV (~30 s of the Rasa-male Tamil voice, raw)
-# Use: python english_same_voice.py jobs.json      jobs: [{"text": "...", "out": "x.wav"}, ...]
+# Use: python english_same_voice.py jobs.json      jobs: [{"text": "...", "out": "x.wav", optional "say" (spoken spelling), "speed"}, ...]
 # The reference voice is a synthetic TTS voice (Piper Rasa, CC-BY-4.0), not a real person. OpenVoice watermark stays on.
 # Optional env: EN_SPEED (default 0.9), OV_TAU (default 0.5, clearest words in tests)
 import os, sys, json, tempfile
@@ -31,6 +31,6 @@ speed, tau = float(os.environ.get('EN_SPEED', 0.9)), float(os.environ.get('OV_TA
 tmp = tempfile.mkdtemp()
 for j in json.load(open(sys.argv[1])):
     base = os.path.join(tmp, 'base.wav')
-    tts.tts_to_file(j['text'], spk, base, speed=speed, quiet=True)
+    tts.tts_to_file(j.get('say', j['text']), spk, base, speed=j.get('speed', speed), quiet=True)
     conv.convert(base, src_se, tgt_se, output_path=j['out'], tau=tau)
     print('wrote', j['out'], flush=True)

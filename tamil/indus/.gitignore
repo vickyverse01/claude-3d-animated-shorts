@@ -1,0 +1,8 @@
+voice/
+scenes/
+out/
+sample/
+*.mp4
+list.txt
+*.log
+__pycache__/

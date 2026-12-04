@@ -8,3 +8,6 @@ engine/film/*.otf
 *.wav
 .DS_Store
 engine/assets/props/polyhaven/
+# frozen COVID render copies (ignored on the COVID branch too)
+engine/covid_r*.js
+engine/covid_r*.html

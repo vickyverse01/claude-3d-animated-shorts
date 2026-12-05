@@ -453,6 +453,107 @@ for (const [x, z] of [[-1.55, 0.6], [1.65, 0.9]]) { const B = new THREE.Group();
   box(0.66, 0.1, 1.86, D.surf('fabric', '#f4f4f2', 2, 3), 0, 0.58, 0, B); box(0.68, 0.06, 1.0, D.surf('fabric', '#88b4d4', 2, 2), 0, 0.66, 0.4, B); B.visible = false; GURNEYS.push(B); }
 const STOOL = new THREE.Group(); { const b = D.batch({ r: 0.5, m: 0.5 }); b.add(new THREE.CylinderGeometry(0.2, 0.2, 0.06, 16), '#3a4a5a', 0, 0.52, 0); for (let i = 0; i < 4; i++) { const a = i * Math.PI / 2 + 0.78; b.box(0.03, 0.5, 0.03, '#8a8e92', Math.cos(a) * 0.14, 0.25, Math.sin(a) * 0.14); } STOOL.add(b.mesh()); scene.add(STOOL); STOOL.visible = false; }
 
+// ================= EPISODE 4 + 5 SETS =================
+// ---------- an Indian street (IND): painted concrete blocks, grilled windows, balconies, shop shutters, water tanks, autos ----------
+const IND = V(1200, 0, 0), INB = [];   // INB = balcony floor points (world), back row, facing +z
+Object.assign(LOOKS, {
+  indday:   { exp: 1.3, sat: 1.16, warm: 0.12, teal: 0.04, con: 1.06, vig: 0.78, mul: [1.03, 1.0, 0.96], rim: '#fff0c8', hemi: ['#d4e2f0', '#7a6a50', 1.4], key: ['#fff0d4', 2.2], fog: ['#d8d4c8', 70, 420], sky: [[0.84, 0.86, 0.88], [0.4, 0.6, 0.88]], sun: [-0.45, 0.75, 0.5] },
+  indmorn:  { exp: 1.32, sat: 1.14, warm: 0.16, teal: 0.04, con: 1.05, vig: 0.76, mul: [1.04, 1.0, 0.95], rim: '#ffe0b0', hemi: ['#d8dcec', '#7a6248', 1.3], key: ['#ffe2b8', 2.0], fog: ['#e4d8c4', 60, 380], sky: [[0.96, 0.84, 0.7], [0.5, 0.64, 0.88]], sun: [0.7, 0.45, 0.5] },
+  indeve:   { exp: 1.36, sat: 1.18, warm: 0.22, teal: 0.06, con: 1.07, vig: 0.72, mul: [1.05, 0.99, 0.94], rim: '#ffb878', hemi: ['#b8b8d8', '#6a4a38', 1.25], key: ['#ffbe80', 2.0], fog: ['#d8b898', 60, 360], sky: [[0.98, 0.72, 0.5], [0.42, 0.5, 0.8]], sun: [-0.75, 0.32, 0.55] },
+  indnight: { exp: 1.45, sat: 1.12, warm: 0.12, teal: 0.14, con: 1.07, vig: 0.7, mul: [1.0, 0.99, 1.04], rim: '#ffc890', hemi: ['#6a78a8', '#2a2026', 0.9], key: ['#9fb4e8', 0.55], fog: ['#141a2e', 40, 260], sky: [[0.12, 0.14, 0.26], [0.02, 0.03, 0.08]], sun: [0.5, 0.6, 0.5], stars: 1 },
+  inddark:  { exp: 1.5, sat: 1.1, warm: 0.2, teal: 0.1, con: 1.08, vig: 0.66, mul: [1.03, 0.99, 0.98], rim: '#ffb060', hemi: ['#4a5478', '#1a1418', 0.55], key: ['#8a9ad0', 0.3], fog: ['#0a0c18', 30, 220], sky: [[0.06, 0.07, 0.14], [0.01, 0.01, 0.04]], sun: [0.5, 0.6, 0.5], stars: 1 },
+  smog:     { exp: 1.25, sat: 0.8, warm: 0.16, teal: 0.0, con: 1.0, vig: 0.8, mul: [1.04, 1.0, 0.92], rim: '#f0e0c0', hemi: ['#d0c8b0', '#7a6a50', 1.4], key: ['#f4e4c4', 1.6], fog: ['#b8a888', 8, 120], sky: [[0.74, 0.68, 0.56], [0.66, 0.62, 0.54]], sun: [-0.45, 0.75, 0.5] },
+  clear:    { exp: 1.28, sat: 1.2, warm: 0.06, teal: 0.04, con: 1.06, vig: 0.8, mul: [1.0, 1.0, 1.02], rim: '#ffffff', hemi: ['#d8e6f8', '#7a6a50', 1.45], key: ['#fff6e8', 2.2], fog: ['#c8dcf0', 300, 2400], sky: [[0.7, 0.84, 0.96], [0.2, 0.46, 0.9]], sun: [-0.3, 0.8, 0.5] },
+  rural:    { exp: 1.38, sat: 1.16, warm: 0.24, teal: 0.08, con: 1.07, vig: 0.7, mul: [1.05, 0.99, 0.94], rim: '#ffb070', hemi: ['#a8a0c0', '#6a4a30', 1.2], key: ['#ffb070', 1.8], fog: ['#d8a880', 60, 380], sky: [[0.98, 0.66, 0.42], [0.36, 0.42, 0.74]], sun: [-0.8, 0.25, 0.55] },
+});
+const INDS = { fac: [], shops: [], signs: [] };
+{ const G = new THREE.Group(); G.position.copy(IND); scene.add(G); IND.g = G;
+  const gnd = new THREE.Mesh(new THREE.PlaneGeometry(400, 400), D.surf('concrete', '#a89a86', 80, 80, { bump: 0.8 })); gnd.rotation.x = -Math.PI / 2; gnd.position.y = -0.02; gnd.receiveShadow = true; G.add(gnd);
+  D.street(G, 0, 0, 110, { w: 8 });
+  const COLS = ['#e8c86a', '#9ad0c0', '#e8a080', '#c8b4e0', '#f0e0bc', '#8cc0e0', '#e8b8c8', '#b8d890'];
+  const SIGN = [['CHAI', '#8a3a1a'], ['SWEETS', '#e88a10'], ['MOBILE REPAIR', '#1a4a9a'], ['TAILOR', '#6a2a8a'], ['BAKERY', '#b8401a'], ['MEDICAL STORE', '#1a7a3a'], ['KIRANA STORE', '#c41c1c'], ['GENERAL STORE', '#c8a010'], ['HARDWARE', '#2a5a6a'], ['PHOTO STUDIO', '#1a1a1a']];
+  const m = 512 / 7;   // canvas px per metre (building 7 m wide)
+  // facade above the shop: 3 upper floors; mode day | night (lit windows) | dark (power off)
+  const fac = (col, mode, seed) => canvasTex(512, 680, (g, W, H) => { const r = rng(seed); g.fillStyle = col; g.fillRect(0, 0, W, H);
+    for (let i = 0; i < 220; i++) { g.fillStyle = `rgba(${i % 3 ? '90,70,50' : '255,250,235'},0.05)`; g.beginPath(); g.arc(r() * W, r() * H, 8 + r() * 36, 0, 7); g.fill(); }
+    for (let i = 0; i < 14; i++) { g.fillStyle = 'rgba(70,60,50,0.12)'; const x = r() * W; g.fillRect(x, r() * H * 0.6, 3 + r() * 5, 40 + r() * 140); }   // rain streaks
+    const fy = (f) => H - f * 3.1 * m;
+    g.fillStyle = 'rgba(255,255,255,0.55)'; for (let f = 0; f < 3; f++) g.fillRect(0, fy(f) - 5, W, 9); g.fillRect(0, 0, W, 12);
+    for (let f = 0; f < 3; f++) for (const cx of [1.25, 3.5, 5.75]) { const door = cx === 3.5, x = cx * m, top = fy(f) - (door ? 2.35 : 2.0) * m, bot = fy(f) - (door ? 0.02 : 0.7) * m, ww = (door ? 0.95 : 1.15) * m;
+      const lit = mode === 'night' ? r() < 0.8 : false; g.fillStyle = 'rgba(255,255,255,0.7)'; g.fillRect(x - ww / 2 - 6, top - 8, ww + 12, bot - top + 12);
+      g.fillStyle = lit ? ['#ffd888', '#ffe8b0', '#f8c070', '#e8f0ff'][(r() * 4) | 0] : mode === 'day' ? (door ? '#4a3a2e' : '#5a7088') : '#141a28'; g.fillRect(x - ww / 2, top, ww, bot - top);
+      if (!door && mode === 'day') { g.fillStyle = 'rgba(255,255,255,0.14)'; g.beginPath(); g.moveTo(x - ww / 2, bot); g.lineTo(x, top); g.lineTo(x + ww / 2 - 8, top); g.lineTo(x - 10, bot); g.fill(); }
+      if (lit && r() < 0.5) { g.fillStyle = 'rgba(120,40,30,0.55)'; g.fillRect(x - ww / 2, top, ww * 0.32, bot - top); }
+      if (!door) { g.strokeStyle = 'rgba(30,30,34,0.9)'; g.lineWidth = 4; for (let k = 1; k < 6; k++) { g.beginPath(); g.moveTo(x - ww / 2 + k * ww / 6, top); g.lineTo(x - ww / 2 + k * ww / 6, bot); g.stroke(); } for (let k = 1; k < 4; k++) { g.beginPath(); g.moveTo(x - ww / 2, top + k * (bot - top) / 4); g.lineTo(x + ww / 2, top + k * (bot - top) / 4); g.stroke(); }
+        g.fillStyle = 'rgba(0,0,0,0.25)'; g.fillRect(x - ww / 2 - 10, top - 18, ww + 20, 12);   // sunshade
+        if (r() < 0.45) { g.fillStyle = '#e8e8e4'; g.fillRect(x + ww / 2 + 8, bot - 0.55 * m, 0.7 * m, 0.45 * m); g.fillStyle = '#9a9a98'; for (let k = 0; k < 5; k++) g.fillRect(x + ww / 2 + 14, bot - 0.5 * m + k * 6, 0.6 * m, 2); } }   // AC unit
+      else { g.fillStyle = 'rgba(255,255,255,0.1)'; g.fillRect(x - 3, top, 6, bot - top); } }
+    g.strokeStyle = 'rgba(40,40,40,0.5)'; g.lineWidth = 3; g.beginPath(); g.moveTo(W - 30, 0); g.lineTo(W - 30, H); g.stroke(); });   // drain pipe
+  // ground-floor shop front: shutter down (default) or open (lit shelves)
+  const shopT = (name, sc, open) => canvasTex(512, 256, (g, W, H) => { g.fillStyle = '#d8d4cc'; g.fillRect(0, 0, W, H);
+    g.fillStyle = sc; g.fillRect(14, 8, W - 28, 64); g.strokeStyle = '#fff'; g.lineWidth = 4; g.strokeRect(20, 14, W - 40, 52); g.fillStyle = '#fff'; g.font = '46px Anton'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(name, W / 2, 42);
+    if (open) { g.fillStyle = '#fff2c8'; g.fillRect(40, 84, W - 80, H - 84); const r = rng(name.length * 7); for (let s = 0; s < 4; s++) { g.fillStyle = '#8a6040'; g.fillRect(40, 110 + s * 38, W - 80, 5); for (let x = 50; x < W - 60; x += 14 + r() * 10) { g.fillStyle = ['#c41c1c', '#1a6ab0', '#f0c020', '#2a9a4a', '#f4f4f0', '#e86a20'][(r() * 6) | 0]; g.fillRect(x, 82 + s * 38, 10 + r() * 6, 26 + r() * 2); } }
+      g.fillStyle = 'rgba(255,240,200,0.25)'; g.fillRect(40, 84, W - 80, H - 84); }
+    else { g.fillStyle = '#8a8c90'; g.fillRect(40, 84, W - 80, H - 84); for (let y = 84; y < H; y += 8) { g.fillStyle = 'rgba(30,30,34,0.35)'; g.fillRect(40, y, W - 80, 3); g.fillStyle = 'rgba(255,255,255,0.12)'; g.fillRect(40, y + 3, W - 80, 2); }
+      g.fillStyle = '#5a5c60'; g.fillRect(40, H - 14, W - 80, 14); g.fillStyle = '#c8a030'; g.fillRect(W / 2 - 12, H - 36, 24, 20); }
+    g.fillStyle = '#6a6460'; g.fillRect(0, 76, 40, H); g.fillRect(W - 40, 76, 40, H); });
+  const tank = D.batch({ r: 0.6 }), par = D.batch({ r: 0.8 }), bal = D.batch({ r: 0.6 }), rail = D.batch({ r: 0.4, m: 0.6 }); let k = 0;
+  for (const side of [-1, 1]) for (let x = -36; x <= 36; x += 7.2, k++) { const h = 12.7, d = 8, cz = side * (7 + d / 2), col = COLS[k % 8], sideM = D.surf('plaster', col, 2, 4);
+    const T3 = { day: fac(col, 'day', 11 + k), night: fac(col, 'night', 11 + k), dark: fac(col, 'dark', 11 + k) };
+    const fm = new THREE.MeshStandardMaterial({ map: T3.day, roughness: 0.95, emissive: new THREE.Color('#ffffff'), emissiveMap: T3.night, emissiveIntensity: 0 }); fm.T3 = T3; INDS.fac.push(fm);
+    // the box face starts above the shop (y 3.4); shop front is its own plane
+    const b = new THREE.Mesh(new THREE.BoxGeometry(7, h - 3.4, d), [sideM, sideM, std('#8a8478'), std('#3a3a3e'), fm, sideM]); b.position.set(x, 3.4 + (h - 3.4) / 2, cz); b.rotation.y = side < 0 ? 0 : Math.PI; b.castShadow = b.receiveShadow = true; G.add(b);
+    const lo = new THREE.Mesh(new THREE.BoxGeometry(7, 3.4, d - 0.3), sideM); lo.position.set(x, 1.7, cz + side * 0.15); lo.receiveShadow = true; G.add(lo);
+    const [nm, sc] = SIGN[k % SIGN.length]; const TS = { down: shopT(nm, sc, false), open: shopT(nm, sc, true) };
+    const sp = new THREE.Mesh(new THREE.PlaneGeometry(6.6, 3.3), new THREE.MeshStandardMaterial({ map: TS.down, roughness: 0.8, emissive: new THREE.Color('#ffffff'), emissiveMap: TS.open, emissiveIntensity: 0 })); sp.position.set(x, 1.65, side * 7.28); sp.rotation.y = side < 0 ? 0 : Math.PI; G.add(sp); sp.TS = TS; sp.name2 = nm; INDS.shops.push(sp);
+    const fz = side * 7;
+    par.box(7.1, 0.8, 0.18, '#d8d0c0', x, h + 0.4, fz - side * 0.09); par.box(0.18, 0.8, d, '#d8d0c0', x - 3.5, h + 0.4, cz); par.box(7.1, 0.12, d, '#bab2a2', x, h + 0.02, cz);
+    tank.add(new THREE.CylinderGeometry(0.62, 0.62, 1.2, 18), '#1e1e22', x + (k % 3 - 1) * 1.8, h + 0.62, cz + side * 1.5); tank.add(new THREE.CylinderGeometry(0.25, 0.25, 0.1, 12), '#2a2a2e', x + (k % 3 - 1) * 1.8, h + 1.26, cz + side * 1.5);
+    if (k % 2) tank.box(0.06, 1.6, 0.06, '#5a5a5e', x + 2.4, h + 0.8, cz);   // dish pole
+    for (let f = 0; f < 3; f++) { const y = 3.4 + f * 3.1, oz = fz - side * 0.45; bal.box(2.0, 0.14, 0.9, '#e8e2d4', x, y, oz);
+      rail.box(2.0, 0.06, 0.06, '#2a2a30', x, y + 1.0, fz - side * 0.88); for (const sx of [-0.98, 0.98]) { rail.box(0.06, 0.06, 0.9, '#2a2a30', x + sx, y + 1.0, oz); rail.box(0.04, 1.0, 0.04, '#2a2a30', x + sx, y + 0.5, fz - side * 0.88); for (let j = 1; j < 4; j++) rail.box(0.02, 0.94, 0.02, '#2a2a30', x + sx, y + 0.53, fz - side * (0.88 - j * 0.22)); }
+      for (let i = 1; i < 12; i++) rail.box(0.02, 0.94, 0.02, '#2a2a30', x - 0.98 + i * 0.163, y + 0.53, fz - side * 0.88);
+      rail.box(2.0, 0.04, 0.04, '#2a2a30', x, y + 0.5, fz - side * 0.88);
+      if (side < 0) INB.push(V(IND.x + x, y + 0.07, IND.z + fz + 0.42)); } }
+  G.add(tank.mesh()); G.add(par.mesh()); G.add(bal.mesh()); G.add(rail.mesh());
+  // clothes lines + potted plants on a few balconies
+  const cl = D.batch({ r: 0.9 }); INB.forEach((p, i) => { if (i % 3 === 1) for (let j = 0; j < 4; j++) cl.box(0.32, 0.4 + (j % 2) * 0.15, 0.01, ['#c41c1c', '#f0c020', '#1a6ab0', '#f4f4f0', '#2a9a4a'][(i + j) % 5], p.x - IND.x - 0.7 + j * 0.42, p.y + 2.0 - (j % 2) * 0.08, p.z - IND.z - 0.35);
+    if (i % 4 === 0) { cl.add(new THREE.CylinderGeometry(0.16, 0.12, 0.26, 10), '#b8602a', p.x - IND.x + 0.75, p.y + 0.2, p.z - IND.z + 0.2); cl.add(new THREE.IcosahedronGeometry(0.22, 1), '#3a7a2a', p.x - IND.x + 0.75, p.y + 0.5, p.z - IND.z + 0.2); } }); G.add(cl.mesh());
+  for (const x of [-34, -20, 14, 28]) { D.powerLine(G, x, -5.2, x + 6, 5.2, { h: 8 }); }
+  for (let x = -33; x <= 33; x += 22) { D.tree(G, x, -5.4, 6.5, { greens: ['#3a6a2a', '#4a7a30', '#2f5a24', '#5a8a3a'] }); D.tree(G, x + 11, 5.4, 6, { greens: ['#3a6a2a', '#4a7a30', '#2f5a24'] }); }
+  for (let x = -42; x <= 40; x += 13) for (const s of [-1, 1]) D.streetLamp(G, x + (s > 0 ? 6 : 0), s * 4.7, { ry: s > 0 ? Math.PI / 2 : -Math.PI / 2, power: 18 });
+  IND.sky = [D.skyline(G, 0, 0, 150, { n: 50, a0: -Math.PI, arc: Math.PI }), D.skyline(G, 0, 0, 160, { n: 40, a0: 0, arc: Math.PI })];
+}
+// auto-rickshaw (green body, yellow canopy), parked or moving
+function makeAuto() { const g = new THREE.Group(), b = D.batch({ r: 0.45, m: 0.2 });
+  b.box(2.2, 0.5, 1.3, '#2a7a3a', 0, 0.55, 0); b.box(0.5, 0.9, 1.2, '#2a7a3a', 0.95, 1.0, 0); b.box(1.6, 0.08, 1.36, '#f0c020', -0.15, 1.85, 0); b.box(0.06, 1.1, 1.3, '#141414', -0.95, 1.3, 0);
+  for (const sz of [-0.62, 0.62]) b.box(0.05, 1.05, 0.05, '#141414', 0.7, 1.33, sz); b.box(0.04, 0.6, 1.1, '#2a3a4a', 1.21, 1.3, 0); b.box(1.2, 0.3, 1.1, '#141414', -0.4, 0.95, 0);
+  b.box(1.65, 0.7, 0.02, '#f0c020', -0.15, 1.5, 0.68); b.box(1.65, 0.7, 0.02, '#f0c020', -0.15, 1.5, -0.68);
+  for (const [x, z] of [[1.0, 0], [-0.8, 0.6], [-0.8, -0.6]]) b.add(new THREE.CylinderGeometry(0.26, 0.26, 0.16, 14), '#141414', x, 0.26, z, Math.PI / 2, 0, 0);
+  b.add(new THREE.SphereGeometry(0.09, 10, 8), '#fff4d0', 1.23, 0.85, 0); g.add(b.mesh()); scene.add(g); g.traverse(o => { if (o.isMesh) o.castShadow = true; }); return g; }
+const AUTOS = [makeAuto(), makeAuto(), makeAuto()];
+// police barricade (yellow + black) and social-distance circles
+const BARR = new THREE.Group(); { const b = D.batch({ r: 0.6 }); for (let i = 0; i < 6; i++) b.box(0.45, 0.32, 0.08, i % 2 ? '#141414' : '#f0c020', -1.12 + i * 0.45, 0.85, 0); for (let i = 0; i < 6; i++) b.box(0.45, 0.18, 0.08, i % 2 ? '#f0c020' : '#141414', -1.12 + i * 0.45, 0.45, 0);
+  for (const x of [-1.25, 1.25]) { b.box(0.08, 1.05, 0.08, '#5a5a5e', x, 0.52, 0); b.box(0.5, 0.06, 0.5, '#5a5a5e', x, 0.03, 0); } BARR.add(b.mesh()); BARR.traverse(o => { if (o.isMesh) o.castShadow = true; }); scene.add(BARR); }
+const BARR2 = BARR.clone(); scene.add(BARR2);
+const CIRCLES = new THREE.Group(); { for (let i = 0; i < 5; i++) { const r2 = new THREE.Mesh(new THREE.RingGeometry(0.36, 0.44, 32), new THREE.MeshStandardMaterial({ color: '#f4f4f0', roughness: 0.8 })); r2.rotation.x = -Math.PI / 2; r2.position.set(i * 1.6, 0.17, 0); r2.receiveShadow = true; CIRCLES.add(r2); } scene.add(CIRCLES); }
+// steel plates + spoons, bells, clay lamps (diyas), broom, lathi, head bundles
+const steel = new THREE.MeshStandardMaterial({ color: '#e0e4e8', roughness: 0.22, metalness: 0.9 });
+const PLATES = [0, 1, 2, 3].map(() => { const g = new THREE.Group(); const p = new THREE.Mesh(new THREE.CylinderGeometry(0.15, 0.13, 0.015, 28), steel); p.rotation.x = Math.PI / 2; g.add(p); const rim = new THREE.Mesh(new THREE.TorusGeometry(0.145, 0.008, 6, 28), steel); g.add(rim); scene.add(g); return g; });
+const SPOONS = [0, 1, 2, 3].map(() => { const s = new THREE.Mesh(new THREE.CylinderGeometry(0.008, 0.008, 0.2, 6), steel); scene.add(s); return s; });
+const BELLS = [0, 1].map(() => { const g = new THREE.Group(); const b = new THREE.Mesh(new THREE.ConeGeometry(0.06, 0.09, 16, 1, true), new THREE.MeshStandardMaterial({ color: '#d8a830', roughness: 0.3, metalness: 0.9, side: THREE.DoubleSide })); b.position.y = -0.05; g.add(b); const h = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.012, 0.08, 6), std('#8a5a2a')); h.position.y = 0.02; g.add(h); scene.add(g); return g; });
+const DIYAS = [0, 1, 2, 3, 4, 5, 6, 7].map((i) => { const g = new THREE.Group(); const bowl = new THREE.Mesh(new THREE.SphereGeometry(0.06, 14, 8, 0, 6.3, Math.PI / 2, Math.PI / 2), std('#b8582a', 0.8)); bowl.scale.y = 0.6; g.add(bowl);
+  const f = new THREE.Mesh(new THREE.SphereGeometry(0.018, 8, 8), glow('#ffb040', 5)); f.scale.y = 2.0; f.position.y = 0.04; g.add(f); g.flame = f; if (i < 4) { const L2 = new THREE.PointLight('#ffa040', 1.6, 2.4, 1.6); L2.position.y = 0.1; g.add(L2); } scene.add(g); return g; });
+const BROOM = new THREE.Group(); { const s = new THREE.Mesh(new THREE.CylinderGeometry(0.015, 0.015, 1.1, 6), std('#c8a060')); s.position.y = 0.55; BROOM.add(s); const br = new THREE.Mesh(new THREE.ConeGeometry(0.16, 0.45, 12), std('#d8c080', 0.9)); br.position.y = -0.1; br.rotation.x = Math.PI; BROOM.add(br); scene.add(BROOM); }
+const LATHI = new THREE.Mesh(new THREE.CylinderGeometry(0.014, 0.014, 1.1, 6), std('#7a4a22')); scene.add(LATHI);
+const BUNDLES = [0, 1, 2, 3, 4].map(i => { const m = new THREE.Mesh(new THREE.SphereGeometry(0.26, 14, 10), SR.toon(['#c84a3a', '#3a6aa8', '#d8b040', '#6a8a3a', '#a85a9a'][i], { rim: 0.3 })); m.scale.set(1.2, 0.62, 1.0); scene.add(m); return m; });
+// snowy Himalaya ridge on the horizon (only visible on the 'clear' rooftop shots)
+const MTN = new THREE.Group(); { const b = D.batch({ r: 0.95 }), r = rng(88);
+  for (let i = 0; i < 70; i++) { const x = -1100 + i * 32 + (r() - 0.5) * 20, hgt = 120 + r() * 200 + Math.sin(i * 0.4) * 50, rad = 70 + r() * 60, z = -900 - r() * 160;
+    b.add(new THREE.ConeGeometry(rad, hgt, 7), ['#6a7a98', '#7484a2', '#5e6e8c'][i % 3], x, hgt / 2 - 10, z, 0, r() * 3, 0); const sh = hgt * 0.34; b.add(new THREE.ConeGeometry(rad * 0.345, sh, 7), '#f4f6fa', x, hgt - sh / 2 - 10 + 0.5, z, 0, r() * 3, 0); }
+  for (let i = 0; i < 40; i++) { const x = -1000 + i * 52, hgt = 50 + r() * 50; b.add(new THREE.ConeGeometry(110, hgt, 6), '#4a6a5a', x, hgt / 2 - 10, -700 - r() * 60); }
+  MTN.add(b.mesh()); MTN.position.copy(IND); scene.add(MTN); }
+
 // ---------- faces ----------
 const IK = '#17141a', WH = '#fbf7ef', PU = '#17141a', EX = 82;
 const ringEyes = (g, pr = 22) => { for (const sd of [-1, 1]) { g.fillStyle = WH; g.strokeStyle = IK; g.lineWidth = 20; g.beginPath(); g.ellipse(sd * EX, -6, 68, 82, 0, 0, 7); g.fill(); g.stroke(); g.fillStyle = PU; g.beginPath(); g.arc(sd * EX, 0, pr, 0, 7); g.fill(); } };
@@ -532,6 +633,16 @@ WALK.forEach(w => { mask(w, ['#e8eef2', '#9fd0e4', '#2a2a30'][w.phase * 10 % 3 |
 const kid = B({ jacket: '#f0c030', jacket2: '#e0b020', details: ['collar'], collarCol: '#ffffff', bodyW: 0.86 }); kid.root.scale.setScalar(0.52); kid.phase = 5.1; kid.root.rotation.order = 'YXZ'; ALL.push(kid); D.dressChar(kid, { hair: { style: 'bun', col: '#4a2a18' } });
 const BACKPACK = new THREE.Group(); { const m = SR.toon('#3a4a7a', { rim: 0.4 }); const b = new THREE.Mesh(new THREE.BoxGeometry(0.28, 0.34, 0.14), m); addInk(b, 1.05); BACKPACK.add(b); student.torso.add(BACKPACK); BACKPACK.position.set(0, 0.3, -0.24); }
 const SUITCASE = new THREE.Group(); { const b = new THREE.Mesh(new THREE.BoxGeometry(0.32, 0.44, 0.18), SR.toon('#c8a030', { rim: 0.3 })); b.position.y = -0.3; addInk(b, 1.04); SUITCASE.add(b); const h = new THREE.Mesh(new THREE.CylinderGeometry(0.01, 0.01, 0.5, 6), std('#2a2a2a')); h.position.y = 0.05; SUITCASE.add(h); scene.add(SUITCASE); }
+
+// ---------- episode 4 + 5 cast: Indian police (khaki), a sanitation worker (orange), a grandmother ----------
+const copI = B({ jacket: '#b89a5a', jacket2: '#a88a4a', details: ['collar', 'buttons', 'belt'], collarCol: '#b89a5a', btn: '#d8b860', beltCol: '#3a2414' });
+const sweeper = B({ jacket: '#f07a20', jacket2: '#e06a10', details: ['collar'], collarCol: '#f4d020' });
+const nani = B({ jacket: '#e8e0f0', jacket2: '#d8cce4', bodyW: 0.88, details: ['collar'], collarCol: '#8a3a6a' });
+const EP4 = [copI, sweeper, nani]; EP4.forEach((c, i) => { c.root.scale.setScalar(0.8); c.phase = 7 + i * 0.53; c.root.rotation.order = 'YXZ'; ALL.push(c); });
+D.dressChar(copI, { hair: { style: 'short', col: '#141214' }, badge: 'POLICE' }); cap(copI, '#9a7a3a'); mask(copI, '#e8eef2');
+D.dressChar(sweeper, { hair: { style: 'short', col: '#1a1412' } }); mask(sweeper, '#e8eef2');
+D.dressChar(nani, { hair: { style: 'bun', col: '#d8d4d0' }, scarf: '#8a3a6a' });
+BUNDLES.forEach(m => addInk(m, 1.05));
 
 // ---------- pose helpers ----------
 const ROTF = c => V(0, 0, 1).applyQuaternion(c.root.quaternion).normalize(), ROTL = c => V(1, 0, 0).applyQuaternion(c.root.quaternion).normalize();
@@ -887,7 +998,227 @@ shot(L(NEXT), (t) => { const u = u01(t, L(NEXT), L(CTA)); earth(1, lerp(3.3, 3.8
     g.lineWidth = 12; g.beginPath(); g.moveTo(0, 0); g.lineTo(Math.sin(5 / 12 * 6.283) * 44, -Math.cos(5 / 12 * 6.283) * 44); g.stroke(); g.lineWidth = 9; g.beginPath(); g.moveTo(0, 0); g.lineTo(0, -66); g.stroke(); g.fillStyle = '#e8141c'; g.beginPath(); g.arc(0, 0, 9, 0, 7); g.fill();
     g.font = '64px Anton'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.lineWidth = 12; g.strokeStyle = 'rgba(0,0,0,0.85)'; g.strokeText('5 PM', 0, 140); g.fillStyle = '#ffd400'; g.fillText('5 PM', 0, 140); g.restore(); }); }, { look: 'virus' });
 }
-//__EP4__
+// ================= EPISODE 4 + 5 helpers (India, March–May 2020) =================
+const ID = (x, y, z) => V(IND.x + x, y, IND.z + z), AD4 = (x, y, z) => V(APT.x + x, y, APT.z + z), SD4 = (x, y, z) => V(STA.x + x, y, STA.z + z), WD4 = (x, y, z) => V(WARD.x + x, y, WARD.z + z), BD4 = (x, y, z) => V(BOR.x + x, y, BOR.z + z);
+PROPS.push(...AUTOS, BARR, BARR2, CIRCLES, ...PLATES, ...SPOONS, ...BELLS, ...DIYAS, BROOM, LATHI, ...BUNDLES, MTN);
+const WTi = (i, k) => FL[i].words[Math.min(k, FL[i].words.length - 1)].t;
+const toScr4 = (P) => { const p = P.clone().project(camera); return [(p.x + 1) / 2 * WW, (1 - p.y) / 2 * HH]; };
+function indSet(mode = 'day', open = []) { INDS.fac.forEach(m => { m.map = m.T3[mode]; m.emissiveIntensity = mode === 'night' ? 0.6 : 0; });
+  INDS.shops.forEach(s => { const o = open.includes(s.name2); s.material.map = o ? s.TS.open : s.TS.down; s.material.emissiveIntensity = o ? 0.3 : 0; }); }
+const INL = [[ID(-40, 0.15, -5.3), ID(40, 0.15, -5.3)], [ID(40, 0.15, -6.1), ID(-40, 0.15, -6.1)], [ID(-40, 0.15, 5.3), ID(40, 0.15, 5.3)], [ID(40, 0.15, 6.1), ID(-40, 0.15, 6.1)]];
+function indWalk(t, n = 8, o = {}) { WALK.slice(0, n).forEach((w, i) => { const s = 30 + (i * 5.3) % 14 + (i > 3 ? -9 : 0) + (o.off || 0) + t * 1.1; walkAlong(w, INL[i % 4], s); face(w, i % 3 ? 'calm' : 'smile'); maskVis(w, !!o.mask && i % 3 !== 2); }); }
+function autos(t, n = 3, sp = 1) { AUTOS.slice(0, n).forEach((a, i) => { a.visible = true; const dir = i % 2 ? -1 : 1, x = (((i * 23 + t * 7 * sp * dir) % 80) + 120) % 80 - 40; a.position.copy(ID(x, 0, dir * 2)); a.rotation.set(0, dir > 0 ? 0 : Math.PI, 0); }); }
+function parkAuto(i, x, z, ry) { const a = AUTOS[i]; a.visible = true; a.position.copy(ID(x, 0, z)); a.rotation.set(0, ry, 0); }
+// poses
+function clap(c, t) { c.root.updateMatrixWorld(true); const F = ROTF(c), R = ROTL(c), ch = chestP(c).addScaledVector(F, 0.3).add(V(0, 0.12, 0)), o = 0.025 + 0.07 * Math.abs(Math.sin(t * 8 + c.phase * 3)); arm(c, 'Right', ch.clone().addScaledVector(R, -o)); arm(c, 'Left', ch.clone().addScaledVector(R, o)); }
+function plate(c, t, i) { c.root.updateMatrixWorld(true); const F = ROTF(c), R = ROTL(c), pp = chestP(c).addScaledVector(F, 0.32).add(V(0, 0.1, 0)).addScaledVector(R, 0.1); arm(c, 'Left', pp);
+  const hit = Math.abs(Math.sin(t * 7 + c.phase * 3)), sp = pp.clone().addScaledVector(R, -0.1 - 0.1 * hit).addScaledVector(F, 0.07).add(V(0, 0.03, 0)); arm(c, 'Right', sp);
+  const P = PLATES[i]; P.visible = true; P.position.copy(pp).addScaledVector(F, 0.05); P.rotation.set(0, c.root.rotation.y, 0); const S = SPOONS[i]; S.visible = true; S.position.copy(sp).addScaledVector(F, 0.02); S.rotation.set(0, c.root.rotation.y, 1.1); }
+function bell(c, t, i) { c.root.updateMatrixWorld(true); const F = ROTF(c), R = ROTL(c), p = headC(c).addScaledVector(R, -0.3).addScaledVector(F, 0.18).add(V(0, 0.12 + Math.sin(t * 14) * 0.04, 0)); arm(c, 'Right', p); const b = BELLS[i]; b.visible = true; b.position.copy(p).add(V(0, 0.02, 0)); b.rotation.set(0, 0, Math.sin(t * 20 + i) * 0.4); }
+function diya(c, t, i) { c.root.updateMatrixWorld(true); const F = ROTF(c), R = ROTL(c), ch = chestP(c).addScaledVector(F, 0.3).add(V(0, -0.02, 0)); arm(c, 'Right', ch.clone().addScaledVector(R, -0.07)); arm(c, 'Left', ch.clone().addScaledVector(R, 0.07));
+  const d = DIYAS[i]; d.visible = true; d.position.copy(ch).add(V(0, 0.04, 0)).addScaledVector(F, 0.02); const f = 1 + Math.sin(t * 13 + i * 2) * 0.1 + Math.sin(t * 7.3 + i) * 0.07; d.flame.scale.set(f, 2 * f, f); }
+function pointAt(c, P) { c.root.updateMatrixWorld(true); const s = SR.wp(c.bone('RightShoulder')), d = P.clone().sub(s).normalize(); arm(c, 'Right', s.clone().addScaledVector(d, 0.62)); headLook(c, P, 0.8); }
+function salute(c) { c.root.updateMatrixWorld(true); arm(c, 'Right', headC(c).addScaledVector(ROTL(c), -0.12).addScaledVector(ROTF(c), 0.14).add(V(0, 0.06, 0)), ROTL(c).negate().add(V(0, 0.2, 0)).normalize()); }
+function heartHand(c) { c.root.updateMatrixWorld(true); arm(c, 'Right', chestP(c).addScaledVector(ROTF(c), 0.18).addScaledVector(ROTL(c), 0.06).add(V(0, 0.05, 0))); }
+function sweep(c, t, gy = 0) { lean(c, 0.28); c.root.updateMatrixWorld(true); const F = ROTF(c), R = ROTL(c), G = c.root.position.clone().addScaledVector(F, 0.75).addScaledVector(R, Math.sin(t * 2.6) * 0.35).setY(gy + 0.05), T = chestP(c).addScaledVector(F, 0.22).add(V(0, 0.02, 0));
+  const dir = T.clone().sub(G).normalize(); arm(c, 'Left', vl(G, T, 0.92)); arm(c, 'Right', vl(G, T, 0.6)); BROOM.visible = true; BROOM.position.copy(G).addScaledVector(dir, 0.3); BROOM.quaternion.setFromUnitVectors(UP, dir); }
+function lathi(c) { c.root.updateMatrixWorld(true); const F = ROTF(c), R = ROTL(c), h = SR.wp(c.bone('Hips')).addScaledVector(R, -0.26).addScaledVector(F, 0.12).add(V(0, -0.02, 0)); arm(c, 'Right', h); LATHI.visible = true; LATHI.position.copy(h).addScaledVector(F, 0.12).add(V(0, -0.3, 0)); LATHI.rotation.set(0, c.root.rotation.y, 0); LATHI.rotateX(0.35); }
+function bundle(c, i) { c.root.updateMatrixWorld(true); const R = ROTL(c), hc = headC(c); arm(c, 'Right', hc.clone().add(V(0, 0.3, 0)).addScaledVector(R, -0.14)); const b = BUNDLES[i]; b.visible = true; b.position.copy(hc).add(V(0, 0.36, 0)); b.rotation.set(0, c.root.rotation.y, 0); }
+// 2D overlays
+function popOV(text, t0, t1, x, y, size, col, bg) { return (g, t) => { if (t < t0 || t > t1) return; const S = S2(), a = clamp((t - t0) / 0.15) * clamp((t1 - t) / 0.2), pop = 1 + 0.3 * (1 - ease((t - t0) / 0.2)); g.save(); g.globalAlpha = a; g.translate(WW * x, HH * y); g.scale(pop * S, pop * S); g.font = `${size}px Anton`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.lineJoin = 'round';
+  if (bg) { const w = g.measureText(text).width + 70; g.fillStyle = bg; g.strokeStyle = '#141216'; g.lineWidth = 10; g.beginPath(); g.roundRect(-w / 2, -size * 0.72, w, size * 1.44, size * 0.4); g.fill(); g.stroke(); g.fillStyle = col; g.fillText(text, 0, 4); }
+  else { g.lineWidth = 14; g.strokeStyle = 'rgba(0,0,0,0.85)'; g.strokeText(text, 0, 0); g.fillStyle = col; g.fillText(text, 0, 0); } g.restore(); }; }
+function clockOV(t0, t1, y, hh, mm, label) { return (g, tt) => { if (tt < t0 || tt > t1) return; const S = S2(), a = clamp((tt - t0) / 0.25) * clamp((t1 - tt) / 0.25), pop = 0.7 + 0.3 * ease((tt - t0) / 0.3); g.save(); g.globalAlpha = a; g.translate(WW / 2, HH * y); g.scale(pop * S, pop * S);
+  g.fillStyle = '#ffffff'; g.strokeStyle = '#141216'; g.lineWidth = 14; g.beginPath(); g.arc(0, 0, 90, 0, 7); g.fill(); g.stroke(); g.lineCap = 'round'; for (let i = 0; i < 12; i++) { const an = i / 12 * 6.283; g.lineWidth = 6; g.beginPath(); g.moveTo(Math.sin(an) * 72, -Math.cos(an) * 72); g.lineTo(Math.sin(an) * 82, -Math.cos(an) * 82); g.stroke(); }
+  const ha = (hh % 12 + mm / 60) / 12 * 6.283, ma = mm / 60 * 6.283; g.lineWidth = 12; g.beginPath(); g.moveTo(0, 0); g.lineTo(Math.sin(ha) * 44, -Math.cos(ha) * 44); g.stroke(); g.lineWidth = 9; g.beginPath(); g.moveTo(0, 0); g.lineTo(Math.sin(ma) * 66, -Math.cos(ma) * 66); g.stroke(); g.fillStyle = '#e8141c'; g.beginPath(); g.arc(0, 0, 9, 0, 7); g.fill();
+  if (label) { g.font = '64px Anton'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.lineWidth = 12; g.strokeStyle = 'rgba(0,0,0,0.85)'; g.strokeText(label, 0, 140); g.fillStyle = '#ffd400'; g.fillText(label, 0, 140); } g.restore(); }; }
+function stampOV(lines, t0, t1, y, col = '#e8141c') { return (g, tt) => { if (tt < t0 || tt > t1) return; const S = S2(), k = ease((tt - t0) / 0.18), sc = 1.8 - 0.8 * k; g.save(); g.globalAlpha = clamp((tt - t0) / 0.1) * clamp((t1 - tt) / 0.2); g.translate(WW / 2, HH * y); g.rotate(-0.12); g.scale(sc * S, sc * S);
+  const hh = 120 + (lines.length - 1) * 120; g.strokeStyle = col; g.lineWidth = 16; g.strokeRect(-360, -hh / 2 - 20, 720, hh + 40); g.lineWidth = 5; g.strokeRect(-336, -hh / 2 + 4, 672, hh - 8); g.fillStyle = col; g.font = '130px Anton'; g.textAlign = 'center'; g.textBaseline = 'middle'; lines.forEach((s, i) => g.fillText(s, 0, -hh / 2 + 66 + i * 120)); g.restore(); }; }
+const countOV = (v1, t0, fmt, y, size, col, label, ly, v0 = 0, dur = 0.9) => (g, t) => { if (t < t0) return; const S = S2(), k = ease(clamp((t - t0) / dur)), a = clamp((t - t0) / 0.2); g.save(); g.globalAlpha = a; g.textAlign = 'center'; g.textBaseline = 'middle'; g.lineJoin = 'round';
+  const s = fmt(Math.round(lerp(v0, v1, k)), k); g.font = `${size * S}px Anton`; g.lineWidth = 16 * S; g.strokeStyle = 'rgba(0,0,0,0.85)'; g.strokeText(s, WW / 2, HH * y); g.fillStyle = col; g.fillText(s, WW / 2, HH * y);
+  if (label) { g.font = `${60 * S}px Anton`; g.lineWidth = 12 * S; g.strokeText(label, WW / 2, HH * ly); g.fillStyle = '#ffffff'; g.fillText(label, WW / 2, HH * ly); } g.restore(); };
+function tvOV(tex, t0, t1, y = 0.2) { return (g, tt) => { if (tt < t0 || tt > t1) return; const S = S2(), a = clamp((tt - t0) / 0.25) * clamp((t1 - tt) / 0.2), pw = WW * 0.9, ph = pw * 576 / 1024, x = (WW - pw) / 2, yy = HH * y + (1 - ease((tt - t0) / 0.3)) * 80 * S; g.save(); g.globalAlpha = 0.5 * a; g.fillStyle = '#000'; g.fillRect(0, 0, WW, HH); g.globalAlpha = a;
+  g.fillStyle = '#141416'; g.beginPath(); g.roundRect(x - 24 * S, yy - 24 * S, pw + 48 * S, ph + 48 * S, 22 * S); g.fill(); g.drawImage(tex.image, x, yy, pw, ph); g.fillStyle = 'rgba(255,255,255,0.05)'; g.fillRect(x, yy, pw, ph * 0.45); g.restore(); }; }
+function ringsOV(t0, t1, heads, col = '#ffd400') { return (g, t) => { if (t < t0 || t > t1) return; const S = S2(), A = clamp((t - t0) / 0.3) * clamp((t1 - t) / 0.3); heads.forEach(([x, y], j) => { for (let i = 0; i < 2; i++) { const k = ((t - t0) * 1.3 + i * 0.5 + j * 0.17) % 1; g.save(); g.globalAlpha = A * (1 - k) * 0.9; g.strokeStyle = j % 2 ? '#ffffff' : col; g.lineWidth = 6 * S; g.lineCap = 'round';
+  for (const sd of [-1, 1]) { g.beginPath(); g.arc(x, y, (40 + k * 90) * S, sd > 0 ? -0.6 : Math.PI - 0.6 + 0.0, sd > 0 ? 0.6 : Math.PI + 0.6); g.stroke(); } g.restore(); } }); }; }
+// textures: TV addresses, Ramayan, New Delhi departures board
+const flagDraw = (g, x, y, w) => { const h = w * 2 / 3; g.fillStyle = '#ff9933'; g.fillRect(x, y, w, h / 3); g.fillStyle = '#ffffff'; g.fillRect(x, y + h / 3, w, h / 3); g.fillStyle = '#138808'; g.fillRect(x, y + 2 * h / 3, w, h / 3);
+  g.strokeStyle = '#000080'; g.lineWidth = Math.max(2, w * 0.01); const cx = x + w / 2, cy = y + h / 2, r = h / 6 * 0.92; g.beginPath(); g.arc(cx, cy, r, 0, 7); g.stroke(); for (let i = 0; i < 24; i++) { const an = i / 24 * 6.283; g.beginPath(); g.moveTo(cx, cy); g.lineTo(cx + Math.cos(an) * r, cy + Math.sin(an) * r); g.stroke(); } };
+const tvAddr = (l3, tick) => canvasTex(1024, 576, (g, w, h) => { const gr = g.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, '#24345a'); gr.addColorStop(1, '#101a30'); g.fillStyle = gr; g.fillRect(0, 0, w, h);
+  for (const x of [90, w - 330]) { g.fillStyle = '#5a4a3a'; g.fillRect(x + 118, 70, 6, 250); flagDraw(g, x, 70, 240); }
+  g.fillStyle = '#141a2c'; g.beginPath(); g.ellipse(w / 2, 200, 70, 78, 0, 0, 7); g.fill(); g.beginPath(); g.ellipse(w / 2, 400, 170, 130, 0, Math.PI, 0); g.fill();   // speaker silhouette
+  g.fillStyle = '#6a4a2a'; g.beginPath(); g.moveTo(w / 2 - 150, 300); g.lineTo(w / 2 + 150, 300); g.lineTo(w / 2 + 120, 430); g.lineTo(w / 2 - 120, 430); g.closePath(); g.fill(); g.fillStyle = '#c8a040'; g.beginPath(); g.arc(w / 2, 360, 26, 0, 7); g.fill();
+  g.strokeStyle = '#1a1a1a'; g.lineWidth = 5; g.beginPath(); g.moveTo(w / 2, 300); g.lineTo(w / 2 + 10, 250); g.stroke();
+  g.fillStyle = '#d81c1c'; g.fillRect(24, 24, 96, 44); g.fillStyle = '#fff'; g.font = '34px Anton'; g.fillText('LIVE', 40, 58); g.fillStyle = '#fff'; g.font = '30px InterB'; g.textAlign = 'right'; g.fillText('ADDRESS TO THE NATION', w - 30, 56); g.textAlign = 'left';
+  g.fillStyle = '#b3141c'; g.fillRect(0, h - 146, w, 86); g.fillStyle = '#fff'; g.font = '52px Anton'; g.fillText(l3, 30, h - 84); g.fillStyle = '#f0c040'; g.fillRect(0, h - 60, w, 60); g.fillStyle = '#1a1a1a'; g.font = '32px InterB'; g.fillText(tick, 30, h - 19); });
+const TV_CURFEW = tvAddr('PM CALLS FOR "JANATA CURFEW"', 'SUNDAY, 22 MARCH  ·  7 AM TO 9 PM  ·  STAY AT HOME');
+const TV_LOCK = tvAddr('NATIONWIDE LOCKDOWN FROM MIDNIGHT', '21 DAYS  ·  STAY WHERE YOU ARE  ·  24 MARCH 2020');
+const TV_RAM = canvasTex(1024, 576, (g, w, h) => { const gr = g.createRadialGradient(w / 2, h * 0.45, 40, w / 2, h / 2, w * 0.6); gr.addColorStop(0, '#c8401a'); gr.addColorStop(1, '#4a0a0a'); g.fillStyle = gr; g.fillRect(0, 0, w, h);
+  g.strokeStyle = '#e8b840'; g.lineWidth = 10; g.strokeRect(26, 26, w - 52, h - 52); g.lineWidth = 3; g.strokeRect(44, 44, w - 88, h - 88); for (const [x, y] of [[26, 26], [w - 26, 26], [26, h - 26], [w - 26, h - 26]]) { g.fillStyle = '#e8b840'; g.beginPath(); g.arc(x, y, 18, 0, 7); g.fill(); }
+  g.fillStyle = 'rgba(255,210,120,0.35)'; g.beginPath(); g.arc(w / 2, 190, 120, 0, 7); g.fill(); for (let i = 0; i < 24; i++) { const an = i / 24 * 6.283; g.strokeStyle = 'rgba(255,210,120,0.3)'; g.lineWidth = 6; g.beginPath(); g.moveTo(w / 2 + Math.cos(an) * 140, 190 + Math.sin(an) * 140); g.lineTo(w / 2 + Math.cos(an) * 190, 190 + Math.sin(an) * 190); g.stroke(); }
+  g.strokeStyle = '#2a1208'; g.lineWidth = 10; g.beginPath(); g.arc(w / 2 - 130, 190, 150, -1.05, 1.05); g.stroke(); g.lineWidth = 3; g.beginPath(); g.moveTo(w / 2 - 130 + Math.cos(-1.05) * 150, 190 + Math.sin(-1.05) * 150); g.lineTo(w / 2 - 130 + Math.cos(1.05) * 150, 190 + Math.sin(1.05) * 150); g.stroke();   // bow
+  g.lineWidth = 5; g.beginPath(); g.moveTo(w / 2 - 70, 190); g.lineTo(w / 2 + 150, 190); g.stroke(); g.fillStyle = '#2a1208'; g.beginPath(); g.moveTo(w / 2 + 170, 190); g.lineTo(w / 2 + 140, 176); g.lineTo(w / 2 + 140, 204); g.fill();   // arrow
+  g.fillStyle = '#ffd860'; g.strokeStyle = '#3a0a04'; g.lineWidth = 10; g.font = '150px Anton'; g.textAlign = 'center'; g.strokeText('RAMAYAN', w / 2, 450); g.fillText('RAMAYAN', w / 2, 450);
+  g.font = '30px InterB'; g.fillStyle = '#fff0c8'; g.fillText('DD NATIONAL  ·  9 AM & 9 PM', w / 2, 505);
+  g.fillStyle = '#ffffff'; g.beginPath(); g.arc(w - 100, 96, 38, 0, 7); g.fill(); g.fillStyle = '#c41c1c'; g.font = '40px Anton'; g.fillText('DD', w - 100, 111); });
+const INBOARD = canvasTex(1536, 640, (g, w, h, k = 1) => { g.fillStyle = '#0a0c10'; g.fillRect(0, 0, w, h); g.fillStyle = '#ffb020'; g.font = '56px Anton'; g.fillText('DEPARTURES · NEW DELHI RAILWAY STATION', 30, 70);
+  [['06:00', 'BHOPAL'], ['07:55', 'AMRITSAR'], ['16:10', 'MUMBAI CENTRAL'], ['16:55', 'HOWRAH'], ['20:00', 'BENGALURU'], ['22:30', 'CHENNAI CENTRAL']].forEach(([tm, d], i) => { const y = 160 + i * 78; g.fillStyle = '#ffd860'; g.font = '50px InterB'; g.fillText(tm, 30, y); g.fillText(d, 230, y); if (i < k * 6.5) { g.fillStyle = '#ff2a20'; g.fillText('CANCELLED', 1100, y); } else { g.fillStyle = '#5ad87a'; g.fillText('ON TIME', 1100, y); } }); });
+const stationTV = { after: () => { STR.notice.visible = true; STR.board.material.map = boardTex; } };
+const aptTV = (tex) => ({ after: () => { AR.tv.material.map = SCR.tv; } });
+function family(t, mood = 'look', kidMood = 'look') { for (const [c, z, m] of [[famA, 0.45, mood], [famB, 1.2, mood]]) { place(c, AD4(-0.62, 0, z), -Math.PI / 2); sit(c, t, 0.42, 0, { legF: 0.35 }); face(c, m); headLook(c, AR.tv.getWorldPosition(V()), 0.6); }
+  place(kid, AD4(-1.55, 0, 1.25), -Math.PI / 2 - 0.3); sit(kid, t, 0.1, 0, { legF: 0.25, lean: 0.0 }); face(kid, kidMood); headLook(kid, AR.tv.getWorldPosition(V()), 0.6);
+  stand(nani, AD4(0.15, 0, 0.0), -Math.PI / 2 + 0.4, t, mood === 'wide' ? 'worry' : mood); headLook(nani, AR.tv.getWorldPosition(V()), 0.7); }
+const familyCam = (u, t) => lookM(AD4(3.0, 2.35, 2.0), AD4(2.7, 2.25, 1.8), AD4(-2.9, 0.75, 0.7), AD4(-2.9, 0.8, 0.75), u, 46, 42, t, 0.3);
+const reactCam = (u, t) => lookM(AD4(-2.5, 1.3, 0.55), AD4(-2.35, 1.28, 0.7), AD4(-0.5, 1.42, 0.75), AD4(-0.5, 1.42, 0.8), u, 50, 46, t, 0.3);
+const baseCards = (n, place, date) => both(cardOV(SERIES, 0.1, L(1) - 0.05, 0.1, 64, '#ffffff'), cardOV(`EPISODE ${n}`, 0.1, L(1) - 0.05, 0.145, 54, '#ffd400'), cardOV(place, L(0) + 0.9, L(1) - 0.05, 0.24, 110), cardOV(date, L(0) + 1.3, L(1) - 0.05, 0.3, 80, '#ffd400'));
+function wardStaff(t, docMood = 'worry') { pats.forEach((p, i) => { inBed(p, BEDS[i], t, { lean: 0.2 }); face(p, i === 1 ? 'sleep' : 'sick'); }); heartTex.redraw(t); MONS.forEach(m => (m.material.map = heartTex)); }
+
+if (EP === '04') {
+// 0. March 19th, 2020. India had fewer than 200 cases of the virus. : a busy Indian street by day, autos, walkers
+shot(0, (t) => { const u = u01(t, 0, L(1)); indSet('day'); indWalk(t, 8); autos(t); lookM(ID(-26, 10, 9), ID(-19, 3.4, 7.5), ID(2, 4.5, -4), ID(3, 3.4, -4), u, 46, 44, t, 0.4); shadowR = 24;
+  OV = both(baseCards(4, 'INDIA', 'MARCH 19, 2020'), cardOV('FEWER THAN 200 CASES', WTi(0, 6), L(1) - 0.05, 0.37, 72, '#ffffff')); }, { look: 'indday' });
+// 1. That evening, the Prime Minister spoke to the nation on television. : the family in front of the TV
+shot(L(1), (t) => { const u = u01(t, L(1), L(2)); AR.tv.material.map = TV_CURFEW; family(t, 'look'); familyCam(u, t); shadowR = 7;
+  OV = both(cardOV('8 PM', L(1) + 0.2, L(2) - 0.05, 0.13, 110, '#ffd400'), cardOV('ADDRESS TO THE NATION', WTi(1, 5), L(2) - 0.05, 0.2, 76, '#ffffff')); }, { look: 'night', ...aptTV() });
+// 2. He asked for something new: a Janata Curfew. A curfew by the people, for the people. : the TV, big; the family listens
+shot(L(2), (t) => { const u = u01(t, L(2), L(3)); AR.tv.material.map = TV_CURFEW; family(t, u > 0.4 ? 'wide' : 'look', 'smile'); reactCam(u, t); shadowR = 7;
+  OV = both(tvOV(TV_CURFEW, L(2) + 0.05, WTi(2, 6) + 1.2, 0.3), cardOV('JANATA CURFEW', WTi(2, 6) - 0.1, L(3) - 0.05, 0.14, 120, '#ffd400'), cardOV('"BY THE PEOPLE, FOR THE PEOPLE"', WTi(2, 8), L(3) - 0.05, 0.22, 58, '#ffffff')); }, { look: 'night', ...aptTV() });
+// 3. On Sunday, March 22nd, from 7 in the morning to 9 at night, everyone would stay home. : early morning, grandma on her balcony goes in
+shot(L(3), (t) => { const u = u01(t, L(3), L(4)); indSet('day'); const p = INB[16]; stand(nani, p.clone().add(V(-0.2, 0, -0.05 - 0.25 * ease(u01(t, L(3) + 3.2, L(4))))), 0, t, 'calm'); parkAuto(0, -6, 2.2, 0.2);
+  lookM(ID(4, 1.7, 5.4), ID(3, 2.0, 4.8), ID(0, 6.5, -6.6), ID(0, 6.9, -6.6), u, 46, 44, t, 0.3); shadowR = 14;
+  OV = both(cardOV('SUNDAY, MARCH 22', L(3) + 0.1, L(4) - 0.05, 0.13, 92, '#ffd400'), cardOV('7 AM  →  9 PM', WTi(3, 5) - 0.1, L(4) - 0.05, 0.21, 110, '#ffffff'), cardOV('STAY HOME', WTi(3, 13), L(4) - 0.05, 0.29, 96, '#ff5a4a')); }, { look: 'indmorn' });
+// 4. And at 5 o'clock, everyone would thank the people keeping the country running. : the ward, doctor and nurse at work
+shot(L(4), (t) => { const u = u01(t, L(4), L(5)); wardStaff(t); stand(doc, WD4(-0.9, 0, -0.9), -Math.PI / 2 - 0.4, t, 'focus'); headLook(doc, BEDS[1].getWorldPosition(V()).add(V(0, 0.9, 0)), 0.8); stand(nurse, WD4(2.2, 0, -1.0), Math.PI * 0.75, t, 'focus'); arm(nurse, 'Right', MONS[2].getWorldPosition(V()).add(V(0.0, -0.05, 0.12)));
+  lookM(WD4(-1.8, 2.4, 6.4), WD4(-1.2, 2.0, 5.6), WD4(0, 1.0, -1.2), WD4(0, 1.0, -1.4), u, 44, 42, t, 0.5); shadowR = 10;
+  OV = both(clockOV(L(4) + 0.1, L(5) - 0.05, 0.17, 5, 0, '5 PM'), cardOV('SAY THANK YOU', WTi(4, 6), L(5) - 0.05, 0.36, 92, '#ffd400')); }, { look: 'ward' });
+// 5. That Sunday, India's busiest streets fell silent. : the street, empty, crane down
+shot(L(5), (t) => { const u = u01(t, L(5), L(6)); indSet('day'); lookM(ID(-30, 16, 4), ID(-22, 4.2, 2), ID(6, 3, -1), ID(8, 2.4, -1), u, 46, 44, t, 0.3); shadowR = 28;
+  OV = both(cardOV('JANATA CURFEW', L(5) + 0.1, L(6) - 0.05, 0.13, 100, '#ffd400'), cardOV('STREETS FALL SILENT', WTi(5, 4), L(6) - 0.05, 0.2, 80, '#ffffff')); }, { look: 'indday' });
+// 6. Shops were shuttered. Buses and trains stood still. : dolly along the shutters; then the departures board, all cancelled
+const T6 = WTi(6, 3) - 0.1;
+shot(L(6), (t) => { const u = u01(t, L(6), T6); indSet('day'); lookM(ID(-6, 1.3, 1.2), ID(2, 1.4, 1.0), ID(-3, 1.5, -7), ID(5, 1.5, -7), u, 44, 44, t, 0.2); shadowR = 12;
+  OV = cardOV('SHUTTERED', L(6) + 0.2, T6, 0.15, 120, '#ffd400'); }, { look: 'indday' });
+shot(T6, (t) => { const u = u01(t, T6, L(7)); STR.notice.visible = false; STR.board.material.map = INBOARD; INBOARD.redraw(clamp((t - T6) / 0.6));
+  lookM(SD4(-1.0, 1.9, 6.6), SD4(-0.6, 1.85, 6.0), SD4(0.2, 2.4, -3.5), SD4(0.3, 2.4, -3.5), u, 48, 46, t, 0.3); shadowR = 12;
+  OV = cardOV('TRAINS CANCELLED', T6 + 0.1, L(7) - 0.05, 0.15, 100, '#ff5a4a'); }, { look: 'station', ...stationTV });
+// 7. Then, at exactly 5, a sound rose across the country. : golden light on the empty street, tilt up to the balconies, a clock at five
+shot(L(7), (t) => { const u = u01(t, L(7), L(8)); indSet('day'); [[WALK[0], 15], [famA, 17]].forEach(([c, b], i) => { const k = ease(u01(t, WTi(7, 5) + i * 0.3, L(8))); stand(c, INB[b].clone().add(V(0, 0, -0.9 + 0.85 * k)), 0, t, 'look'); });
+  lookM(ID(2, 1.5, 4.6), ID(2, 1.7, 4.4), ID(0, 2.2, -6), ID(0, 6.0, -6.6), u, 46, 46, t, 0.3); shadowR = 14;
+  OV = both(clockOV(WTi(7, 3) - 0.15, L(8) - 0.05, 0.16, 5, 0, '5:00 PM'), ringsOV(WTi(7, 5), L(8), [[WW * 0.3, HH * 0.42], [WW * 0.7, HH * 0.5]])); }, { look: 'indeve' });
+// 8. People stepped onto their balconies, and clapped, rang bells, and banged steel plates. : the whole block joins in
+const BAL = [[WALK[0], 15, 'clap'], [famA, 17, 'plate', 0], [WALK[1], 12, 'bell', 0], [famB, 13, 'clap'], [nani, 16, 'bell', 1], [WALK[2], 18, 'plate', 1], [WALK[3], 19, 'clap'], [kid, 14, 'plate', 2], [WALK[4], 20, 'clap'], [WALK[5], 9, 'plate', 3], [WALK[6], 22, 'clap'], [WALK[7], 10, 'clap']];
+function balconies(t, n = 12) { BAL.slice(0, n).forEach(([c, b, act, i], j) => { const p = INB[b]; stand(c, c === kid ? p.clone().add(V(0.3, 0.3, 0.05)) : p.clone().add(V(j % 2 ? 0.3 : -0.3, 0, -0.05)), 0, t, Math.sin(t * 3 + j) > -0.3 ? 'smile' : 'talk');
+  if (act === 'clap') clap(c, t); else if (act === 'plate') plate(c, t, i); else bell(c, t, i); }); }
+shot(L(8), (t) => { const u = u01(t, L(8), L(9)); indSet('day'); balconies(t); lookM(ID(-13, 1.8, 5.6), ID(-10.5, 2.0, 5.4), ID(0, 6.4, -6.6), ID(1, 6.2, -6.6), u, 46, 44, t, 0.4); shadowR = 18; camera.updateMatrixWorld(true);
+  const H = BAL.slice(0, 9).map(([c]) => toScr4(headC(c)));
+  OV = both(ringsOV(L(8), L(9), H), popOV('CLAP!', WTi(8, 6), L(9), 0.25, 0.14, 110, '#ffffff', '#1a6ab0'), popOV('RING!', WTi(8, 7), L(9), 0.5, 0.22, 110, '#141216', '#ffd400'), popOV('CLANG!', WTi(8, 10), L(9), 0.74, 0.14, 110, '#ffffff', '#e8141c')); }, { look: 'indeve' });
+// 9. It was for the doctors, the nurses, the police, and the sanitation workers. : four quick portraits, each one smiles
+const T9 = [L(9), WTi(9, 6) - 0.1, WTi(9, 8) - 0.1, WTi(9, 11) - 0.1, L(10)];
+shot(T9[0], (t) => { const u = u01(t, T9[0], T9[1]); wardStaff(t); stand(doc, WD4(-1.0, 0, 0.6), 0.35, t, u > 0.35 ? 'smile' : 'look'); headTurn(doc, 0, -0.2); if (u > 0.35) heartHand(doc);
+  lookM(WD4(-0.2, 1.3, 2.6), WD4(-0.35, 1.3, 2.3), WD4(-1.0, 1.15, 0.6), WD4(-1.0, 1.2, 0.6), u, 40, 37, t, 0.3); shadowR = 6;
+  OV = popOV('DOCTORS', WTi(9, 4), T9[1], 0.5, 0.15, 120, '#ffd400'); }, { look: 'ward' });
+shot(T9[1], (t) => { const u = u01(t, T9[1], T9[2]); wardStaff(t); stand(nurse, WD4(2.2, 0, -0.6), -0.4, t, 'smile'); heartHand(nurse); headTurn(nurse, 0, -0.15);
+  lookM(WD4(1.4, 1.3, 1.5), WD4(1.5, 1.3, 1.2), WD4(2.2, 1.15, -0.6), WD4(2.2, 1.2, -0.6), u, 40, 37, t, 0.3); shadowR = 6;
+  OV = popOV('NURSES', T9[1] + 0.05, T9[2], 0.5, 0.15, 120, '#ffd400'); }, { look: 'ward' });
+shot(T9[2], (t) => { const u = u01(t, T9[2], T9[3]); indSet('day'); stand(copI, ID(1, 0.15, -5.4), 0.25, t, 'smile'); if (u > 0.25) salute(copI); BARR.visible = true; BARR.position.copy(ID(3.5, 0, -2)); BARR.rotation.set(0, 0.1, 0);
+  lookM(ID(-0.4, 1.4, -2.2), ID(-0.2, 1.35, -2.5), ID(1, 1.2, -5.4), ID(1, 1.25, -5.4), u, 40, 37, t, 0.3); shadowR = 8;
+  OV = popOV('POLICE', T9[2] + 0.05, T9[3], 0.5, 0.15, 120, '#ffd400'); }, { look: 'indeve' });
+shot(T9[3], (t) => { const u = u01(t, T9[3], T9[4]); indSet('day'); stand(sweeper, ID(-3, 0, -3.3), 0.4, t, u > 0.45 ? 'smile' : 'focus'); if (u < 0.45) sweep(sweeper, t); else { headTurn(sweeper, -0.2, -0.1); BROOM.visible = true; BROOM.position.copy(ID(-2.7, 0.55, -2.8)); BROOM.rotation.set(0.15, 0, 0.1); arm(sweeper, 'Right', ID(-2.72, 1.0, -2.75)); }
+  lookM(ID(-1.6, 1.3, -0.6), ID(-1.8, 1.3, -1.0), ID(-3, 1.0, -3.3), ID(-3, 1.05, -3.3), u, 42, 38, t, 0.3); shadowR = 8;
+  OV = popOV('SANITATION WORKERS', WTi(9, 11), T9[4], 0.5, 0.15, 96, '#ffd400'); }, { look: 'indeve' });
+// 10. But the virus kept spreading. By March 24th, cases had passed 500. : the virus void, a counter
+shot(L(10), (t) => { const u = u01(t, L(10), L(11)); virusTick(t); lookM(V(VOID.x + 4, VOID.y + 2, VOID.z + 16), V(VOID.x + 2, VOID.y + 0.8, VOID.z + 10), V(VOID.x, VOID.y, VOID.z), V(VOID.x, VOID.y, VOID.z), u, 40, 38, t, 0.2); shadowR = 12;
+  OV = both(cardOV('MARCH 24, 2020', WTi(10, 5) - 0.1, L(11) - 0.05, 0.13, 92, '#ffd400'), countOV(500, WTi(10, 8), (n, k) => n + (k >= 1 ? '+' : ''), 0.26, 170, '#ff5a4a', 'CASES IN INDIA', 0.34, 170)); }, { look: 'virus' });
+// 11. At 8 that evening, the Prime Minister spoke again. : the family, worried now
+shot(L(11), (t) => { const u = u01(t, L(11), L(12)); AR.tv.material.map = TV_LOCK; family(t, 'worry', 'look'); familyCam(u, t); shadowR = 7;
+  OV = both(cardOV('MARCH 24  ·  8 PM', L(11) + 0.1, L(12) - 0.05, 0.13, 96, '#ffd400'), cardOV('A SECOND ADDRESS', WTi(11, 4), L(12) - 0.05, 0.2, 76, '#ffffff')); }, { look: 'night', ...aptTV() });
+// 12. From midnight, the whole country would lock down, for 21 days. : the TV, the stamp
+shot(L(12), (t) => { const u = u01(t, L(12), L(13)); AR.tv.material.map = TV_LOCK; family(t, 'wide', 'worry'); reactCam(u, t); shadowR = 7;
+  OV = both(tvOV(TV_LOCK, L(12) + 0.05, L(13), 0.14), cardOV('FROM MIDNIGHT', L(12) + 0.1, L(13) - 0.05, 0.1, 80, '#ffffff'), stampOV(['LOCKDOWN', '21 DAYS'], WTi(12, 9) - 0.05, L(13), 0.56)); }, { look: 'night', ...aptTV() });
+// 13. 1.3 billion people, told to stay inside their homes. : crane up over the night street, every window lit
+shot(L(13), (t) => { const u = u01(t, L(13), L(14)); indSet('night'); lookM(ID(-4, 1.8, 5), ID(-14, 22, 18), ID(0, 6, -7), ID(4, 2, -4), u, 46, 50, t, 0.3); shadowR = 26;
+  OV = both(countOV(13, L(13) + 0.05, (n) => (n / 10).toFixed(1) + ' BILLION', 0.14, 140, '#ffd400', 'PEOPLE', 0.215, 0, 0.8), cardOV('STAY HOME', WTi(13, 4), L(14) - 0.05, 0.3, 110, '#ff5a4a')); }, { look: 'indnight' });
+// 14. Nobody knew yet that 21 days was only the beginning... : grandma at her window-balcony at night; next-episode card
+shot(L(NEXT), (t) => { const u = u01(t, L(NEXT), L(CTA)); indSet('night'); const p = INB[16]; stand(nani, p.clone().add(V(-0.1, 0, -0.1)), 0, t, 'worry'); headTurn(nani, 0.3, -0.1);
+  lookM(ID(-1.2, 5.2, 0.5), ID(-0.6, 6.0, -2.6), ID(0, 6.9, -6.6), ID(0, 7.2, -6.6), u, 42, 40, t, 0.2); shadowR = 8;
+  OV = both(cardOV('NEXT EPISODE', L(NEXT) + 0.3, L(CTA), 0.13, 60, '#ffffff'), cardOV(NEXT_TITLE, L(NEXT) + 0.5, L(CTA), 0.19, 96, '#ffd400')); }, { look: 'indnight' });
+}
+
+if (EP === '05') {
+// 0. March 25th, 2020. Day 1 of India's lockdown. : the empty street, a barricade, a police officer
+shot(0, (t) => { const u = u01(t, 0, L(1)); indSet('day'); BARR.visible = true; BARR.position.copy(ID(0, 0, -1.6)); BARR.rotation.set(0, 0, 0); BARR2.visible = true; BARR2.position.copy(ID(0.4, 0, 1.6)); BARR2.rotation.set(0, 0.15, 0);
+  stand(copI, ID(1.4, 0, 0.2), -Math.PI / 2 + 0.3, t, 'stern'); lathi(copI);
+  lookM(ID(-24, 9, 5), ID(-14, 2.6, 3), ID(2, 3, -1), ID(1, 1.4, 0), u, 46, 42, t, 0.3); shadowR = 20;
+  OV = both(baseCards(5, 'INDIA', 'MARCH 25, 2020'), popOV('LOCKDOWN: DAY 1', WTi(0, 3), L(1) - 0.05, 0.5, 0.39, 96, '#ffffff', '#e8141c')); }, { look: 'indday' });
+// 1. The roads were empty. Shops, offices, and schools all shut. : low along the empty road, shutters
+shot(L(1), (t) => { const u = u01(t, L(1), L(2)); indSet('day'); lookM(ID(-20, 0.7, 0.5), ID(-12, 0.9, 0.4), ID(10, 2.0, -1.5), ID(14, 2.2, -1.5), u, 46, 44, t, 0.3); shadowR = 20;
+  OV = both(cardOV('EMPTY ROADS', L(1) + 0.1, WTi(1, 4) - 0.1, 0.14, 110, '#ffd400'), cardOV('SHOPS · OFFICES · SCHOOLS', WTi(1, 4), L(2) - 0.05, 0.14, 70, '#ffffff'), cardOV('SHUT', WTi(1, 9) - 0.1, L(2) - 0.05, 0.22, 130, '#ff5a4a')); }, { look: 'indday' });
+// 2. For the first time in its history, Indian Railways stopped its passenger trains.
+shot(L(2), (t) => { const u = u01(t, L(2), L(3)); STR.notice.visible = false; STR.board.material.map = INBOARD; INBOARD.redraw(1);
+  lookM(SD4(4.0, 1.5, 4.4), SD4(2.6, 1.5, 4.0), SD4(-1.0, 1.8, -3.0), SD4(-0.6, 2.2, -3.5), u, 48, 46, t, 0.3); shadowR = 12;
+  OV = both(cardOV('INDIAN RAILWAYS', WTi(2, 7) - 0.1, L(3) - 0.05, 0.13, 100, '#ffd400'), cardOV('PASSENGER TRAINS STOPPED', WTi(2, 9), L(3) - 0.05, 0.2, 70, '#ffffff'), cardOV('A FIRST IN ITS HISTORY', WTi(2, 9) + 0.6, L(3) - 0.05, 0.26, 62, '#ff5a4a')); }, { look: 'station', ...stationTV });
+// 3. Only hospitals, pharmacies, and grocery shops stayed open. : the medical store and the kirana store, open; masked shoppers in circles
+shot(L(3), (t) => { const u = u01(t, L(3), L(4)); indSet('day', ['MEDICAL STORE', 'KIRANA STORE']); CIRCLES.visible = true; CIRCLES.position.copy(ID(4.6, 0, -5.6));
+  WALK.slice(0, 4).forEach((w, i) => { stand(w, ID(4.6 + i * 1.6, 0.15, -5.6), Math.PI / 2 + (i % 2 ? 0.2 : -0.1), t, i % 2 ? 'calm' : 'look'); maskVis(w, true); });
+  lookM(ID(13, 1.5, 0.2), ID(11.5, 1.6, 0.0), ID(4.5, 1.4, -6.2), ID(4, 1.5, -6.2), u, 46, 44, t, 0.3); shadowR = 12;
+  OV = both(cardOV('ESSENTIALS ONLY', L(3) + 0.1, L(4) - 0.05, 0.13, 110, '#ffd400'), cardOV('HOSPITALS · PHARMACIES · GROCERIES', WTi(3, 1), L(4) - 0.05, 0.2, 54, '#ffffff')); }, { look: 'indday' });
+// 4. Police patrolled the streets, sending people back home. : the officer waves a walker back; he turns around
+shot(L(4), (t) => { const u = u01(t, L(4), L(5)); indSet('day'); const tt = t - L(4), turn = WTi(4, 4) - L(4);
+  stand(copI, ID(-1.0, 0.15, -5.7), Math.PI / 2, t, 'sternt'); copI.root.updateMatrixWorld(true); lathi(copI); arm(copI, 'Left', headC(copI).addScaledVector(ROTF(copI), 0.4).addScaledVector(ROTL(copI), 0.25 + Math.sin(tt * 6) * 0.1).add(V(0, 0.05, 0)));
+  const w = WALK[4]; maskVis(w, true); if (tt < turn) { walkAlong(w, [ID(5, 0.15, -5.7), ID(-1, 0.15, -5.7)], tt * 1.1); face(w, 'look'); } else { const s = (tt - turn) * 1.2; walkAlong(w, [ID(5 - turn * 1.1 + 0.0, 0.15, -5.7), ID(30, 0.15, -5.7)], s); face(w, 'worry'); }
+  lookM(ID(6.8, 1.6, -3.3), ID(6.2, 1.55, -3.5), ID(0, 1.1, -5.7), ID(0.5, 1.1, -5.7), u, 46, 44, t, 0.3); shadowR = 10;
+  OV = both(cardOV('POLICE PATROLS', L(4) + 0.1, L(5) - 0.05, 0.13, 100, '#ffd400'), cardOV('"GO BACK HOME"', WTi(4, 4), L(5) - 0.05, 0.2, 80, '#ffffff')); }, { look: 'indday' });
+// 5. Stuck indoors, families gathered around the TV again. : the family, the TV
+shot(L(5), (t) => { const u = u01(t, L(5), L(6)); AR.tv.material.map = TV_RAM; family(t, 'smile', 'smile'); familyCam(u, t); shadowR = 7;
+  OV = cardOV('STUCK AT HOME', L(5) + 0.1, L(6) - 0.05, 0.14, 100, '#ffd400'); }, { look: 'night', ...aptTV() });
+// 6. The 1980s Ramayan returned to Doordarshan, and drew record audiences. : the TV, big
+shot(L(6), (t) => { const u = u01(t, L(6), L(7)); AR.tv.material.map = TV_RAM; family(t, 'smile', 'wide'); reactCam(u, t); shadowR = 7;
+  OV = both(tvOV(TV_RAM, L(6) + 0.05, L(7), 0.26), cardOV('BACK ON TV', L(6) + 0.1, WTi(6, 8) - 0.1, 0.14, 100, '#ffd400'), cardOV('RECORD AUDIENCES', WTi(6, 8) - 0.1, L(7) - 0.05, 0.14, 100, '#ffd400')); }, { look: 'night', ...aptTV() });
+// 7. On April 5th, at 9 PM, families lit lamps for 9 minutes. : lights off, the block lit only by diyas
+const LAMP = [[WALK[0], 15], [famA, 17], [WALK[1], 12], [famB, 13], [nani, 16], [WALK[2], 18], [kid, 14], [WALK[3], 19]];
+shot(L(7), (t) => { const u = u01(t, L(7), L(8)); indSet('dark'); LAMP.forEach(([c, b], i) => { const p = INB[b]; stand(c, c === kid ? p.clone().add(V(0.3, 0.3, 0.05)) : p.clone().add(V(i % 2 ? 0.3 : -0.3, 0, -0.05)), 0, t, 'smile'); diya(c, t, i); });
+  lookM(ID(-13, 1.8, 5.6), ID(-10.5, 2.0, 5.4), ID(0, 6.4, -6.6), ID(1, 6.2, -6.6), u, 46, 44, t, 0.3); shadowR = 18;
+  OV = both(cardOV('APRIL 5  ·  9 PM', L(7) + 0.1, L(8) - 0.05, 0.13, 100, '#ffd400'), cardOV('9 MINUTES OF LIGHT', WTi(7, 8), L(8) - 0.05, 0.2, 80, '#ffffff')); }, { look: 'inddark' });
+// 8. With traffic gone, the air turned clean. : the haze lifts over the street
+const SM = LOOKS.smog, CL = LOOKS.clear;
+shot(L(8), (t) => { const u = u01(t, L(8), L(9)), k = ease(u01(t, L(8) + 0.3, L(9) - 0.2)); indSet('day');
+  scene.fog.color.set(SM.fog[0]).lerp(new THREE.Color(CL.fog[0]), k); scene.fog.near = lerp(SM.fog[1], 120, k); scene.fog.far = lerp(SM.fog[2], 900, k); SKY_U.lo.value.set(...SM.sky[0]).lerp(V(...CL.sky[0]), k); SKY_U.hi.value.set(...SM.sky[1]).lerp(V(...CL.sky[1]), k); U.uSat.value = lerp(SM.sat, CL.sat, k);
+  lookM(ID(-34, 14, 0), ID(-30, 13, 0), ID(20, 4, 0), ID(20, 6, 0), u, 50, 50, t, 0.2); shadowR = 30;
+  OV = cardOV('CLEANER AIR', WTi(8, 4), L(9) - 0.05, 0.14, 120, '#ffd400'); }, { look: 'clear' });
+// 9. From Jalandhar in Punjab, people could see the Himalayas for the first time in decades. : a rooftop, the snow peaks on the horizon
+shot(L(9), (t) => { const u = u01(t, L(9), L(10)); indSet('day'); MTN.visible = true; const P = ID(0, 4000, -900);
+  IND.sky.forEach(s => (s.visible = false)); stand(WALK[2], ID(-2.5, 12.82, 9.0), Math.PI + 0.05, t, 'wide'); const tp = WTi(9, 8) - 0.2; if (t > tp) pointAt(WALK[2], ID(-60, 200, -900));
+  stand(kid, ID(-1.6, 12.82, 9.3), Math.PI - 0.1, t, 'wide'); headLook(kid, ID(0, 150, -900), 0.8);
+  lookM(ID(-1.8, 14.1, 12.6), ID(-1.9, 14.0, 12.2), ID(-2.5, 17, -40), ID(-3, 20, -60), u, 48, 46, t, 0.2); shadowR = 10;
+  OV = both(cardOV('JALANDHAR, PUNJAB', L(9) + 0.1, L(10) - 0.05, 0.13, 92, '#ffffff'), cardOV('THE HIMALAYAS', WTi(9, 8) - 0.1, L(10) - 0.05, 0.2, 110, '#ffd400'), cardOV('VISIBLE AGAIN, AFTER DECADES', WTi(9, 11), L(10) - 0.05, 0.27, 60, '#ffffff')); }, { look: 'clear', after: () => IND.sky.forEach(s => (s.visible = true)) });
+// 10–11. But cases kept rising... extended to May 3rd. Then to May 17th. Then to May 31st. : the lockdown timeline grows
+const PH = [['LOCKDOWN 1', 'MAR 25 – APR 14', 21, L(10) + 0.2], ['LOCKDOWN 2', 'TO MAY 3', 40, WTi(10, 12) - 0.15], ['LOCKDOWN 3', 'TO MAY 17', 54, WTi(11, 2) - 0.15], ['LOCKDOWN 4', 'TO MAY 31', 68, WTi(11, 6) - 0.15]];
+const timeline = (g, t) => { const S = S2(), a0 = clamp((t - L(10)) / 0.3); g.save(); g.globalAlpha = 0.45 * a0; g.fillStyle = '#05070f'; g.fillRect(0, 0, WW, HH); g.restore();
+  const x0 = WW * 0.08, bw = WW * 0.84; PH.forEach(([nm, dt, d, t0], i) => { if (t < t0) return; const a = clamp((t - t0) / 0.2), k = ease(clamp((t - t0) / 0.6)), y = HH * (0.2 + i * 0.085); g.save(); g.globalAlpha = a * a0; g.textBaseline = 'middle'; g.lineJoin = 'round';
+    g.fillStyle = 'rgba(255,255,255,0.15)'; g.fillRect(x0, y + 26 * S, bw, 30 * S); g.fillStyle = ['#ffd400', '#ffa020', '#ff6a2a', '#e8141c'][i]; const prev = i ? PH[i - 1][2] : 0; g.fillRect(x0, y + 26 * S, bw * lerp(prev, d, k) / 68, 30 * S);
+    g.font = `${58 * S}px Anton`; g.textAlign = 'left'; g.lineWidth = 12 * S; g.strokeStyle = 'rgba(0,0,0,0.85)'; g.strokeText(nm, x0, y - 16 * S); g.fillStyle = '#ffffff'; g.fillText(nm, x0, y - 16 * S);
+    g.textAlign = 'right'; g.strokeText(dt, x0 + bw, y - 16 * S); g.fillStyle = '#ffd400'; g.fillText(dt, x0 + bw, y - 16 * S); g.restore(); });
+  const cur = PH.filter(p => t >= p[3]).pop(); if (cur) { const i = PH.indexOf(cur), k = ease(clamp((t - cur[3]) / 0.6)), n = Math.round(lerp(i ? PH[i - 1][2] : 0, cur[2], k)); g.save(); g.globalAlpha = a0; g.font = `${150 * S}px Anton`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.lineWidth = 18 * S; g.strokeStyle = 'rgba(0,0,0,0.85)';
+    const s = `${n} DAYS`; g.strokeText(s, WW / 2, HH * 0.6); g.fillStyle = n > 21 ? '#ff5a4a' : '#ffd400'; g.fillText(s, WW / 2, HH * 0.6); g.restore(); } };
+const tlShot = (t) => { const u = u01(t, L(10), L(12)); indSet('day'); lookM(ID(-8, 2.2, 3), ID(8, 2.2, 3), ID(-2, 3, -7), ID(14, 3, -7), u, 46, 46, t, 0.2); shadowR = 14;
+  OV = both(timeline, cardOV('CASES KEEP RISING', L(10) + 0.1, WTi(10, 5) - 0.1, 0.1, 80, '#ff5a4a'), cardOV('LOCKDOWN EXTENDED', WTi(10, 5) - 0.1, L(12) - 0.05, 0.1, 80, '#ffffff')); };
+shot(L(10), tlShot, { look: 'indmorn' }); shot(L(11), tlShot, { look: 'indmorn' });
+// 12. The country was split into red, orange, and green zones. : a few autos back on the road, three zone badges
+shot(L(12), (t) => { const u = u01(t, L(12), L(13)); indSet('day', ['MEDICAL STORE', 'KIRANA STORE', 'GENERAL STORE', 'SWEETS']); autos(t, 2, 0.6); indWalk(t, 4, { mask: true, off: 6 });
+  lookM(ID(-24, 15, 3), ID(-17, 11, 2.5), ID(4, 2, -2), ID(6, 2, -2), u, 46, 46, t, 0.3); shadowR = 26;
+  OV = both(cardOV('ZONES', L(12) + 0.1, L(13) - 0.05, 0.12, 110, '#ffffff'), popOV('RED ZONE', WTi(12, 5) - 0.05, L(13), 0.5, 0.22, 96, '#ffffff', '#d81c1c'), popOV('ORANGE ZONE', WTi(12, 6) - 0.05, L(13), 0.5, 0.31, 96, '#ffffff', '#f08a10'), popOV('GREEN ZONE', WTi(12, 8) - 0.05, L(13), 0.5, 0.4, 96, '#ffffff', '#2a9a3a')); }, { look: 'indday' });
+// 13. 21 days had become 68. And India now had more than 180,000 cases. : the virus void, two counters
+shot(L(13), (t) => { const u = u01(t, L(13), L(14)); virusTick(t); lookM(V(VOID.x + 4, VOID.y + 2, VOID.z + 16), V(VOID.x + 2, VOID.y + 0.8, VOID.z + 10), V(VOID.x, VOID.y, VOID.z), V(VOID.x, VOID.y, VOID.z), u, 40, 38, t, 0.2); shadowR = 12;
+  OV = both(countOV(68, WTi(13, 3), (n) => n + ' DAYS', 0.13, 150, '#ffd400', 'NOT 21', 0.2, 21, 0.7), countOV(180000, WTi(13, 9), (n, k) => n.toLocaleString('en-US') + (k >= 1 ? '+' : ''), 0.3, 150, '#ff5a4a', 'CASES IN INDIA', 0.37, 0, 1.0)); }, { look: 'virus' });
+// 14. But for millions of migrant workers, lockdown meant no work, and no way home... : a highway at dusk, workers walking with bundles on their heads
+const MIG = [WALK[0], WALK[2], WALK[4], WALK[6], WALK[5]];
+shot(L(NEXT), (t) => { const u = u01(t, L(NEXT), L(CTA)); const tt = t - L(NEXT);
+  MIG.forEach((w, i) => { const x = [-1.9, -2.6, -1.6, -2.4, -2.0][i], z0 = -78 + i * 2.3; walkAlong(w, [BD4(x, 0, z0), BD4(x, 0, z0 - 60)], tt * 0.95, { k: 0.95 }); face(w, i % 2 ? 'sad' : 'worry'); maskVis(w, i % 2 === 0); bundle(w, i); });
+  walkAlong(kid, [BD4(-1.2, 0, -76.5), BD4(-1.2, 0, -136.5)], tt * 0.95, { k: 1.35 }); face(kid, 'sad');
+  lookM(BD4(1.2, 1.4, -92), BD4(0.8, 1.6, -94), BD4(-2, 1.2, -80), BD4(-2, 1.4, -84), u, 44, 40, t, 0.4); shadowR = 14;
+  OV = both(cardOV('NEXT EPISODE', L(NEXT) + 0.3, L(CTA), 0.13, 60, '#ffffff'), cardOV(NEXT_TITLE, L(NEXT) + 0.5, L(CTA), 0.19, 104, '#ffd400')); }, { look: 'rural' });
+}
+//__EP6__
 // end card (every episode): like + subscribe over the dimmed virus scene, then fade
 shot(L(CTA), (t) => { const u = u01(t, L(CTA), DUR); virusTick(t); lookM(V(VOID.x + 3, VOID.y + 1.0, VOID.z + 13), V(VOID.x + 3.5, VOID.y + 1.2, VOID.z + 15), V(VOID.x, VOID.y, VOID.z), V(VOID.x, VOID.y, VOID.z), u, 40, 40, t, 0.2); shadowR = 12; U.uFade.value = clamp((t - (DUR - 0.5)) / 0.45);
   OV = (g, tt) => { const S = S2(), k = ease((tt - L(CTA)) / 0.35); g.save(); g.globalAlpha = 0.7 * k; g.fillStyle = '#05070f'; g.fillRect(0, 0, WW, HH); g.restore();

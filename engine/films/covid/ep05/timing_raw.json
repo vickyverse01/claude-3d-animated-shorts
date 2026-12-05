@@ -1,0 +1,801 @@
+{
+ "duration": 70.142,
+ "lines": [
+  {
+   "id": "l00",
+   "text": "March 25th, 2020. Day 1 of India's lockdown.",
+   "start": 0.3,
+   "end": 4.429,
+   "words": [
+    {
+     "w": "March",
+     "t": 0.3
+    },
+    {
+     "w": "25th,",
+     "t": 0.766
+    },
+    {
+     "w": "2020.",
+     "t": 1.432
+    },
+    {
+     "w": "Day",
+     "t": 2.098
+    },
+    {
+     "w": "1",
+     "t": 2.431
+    },
+    {
+     "w": "of",
+     "t": 2.631
+    },
+    {
+     "w": "India's",
+     "t": 2.897
+    },
+    {
+     "w": "lockdown.",
+     "t": 3.497
+    }
+   ]
+  },
+  {
+   "id": "l01",
+   "text": "The roads were empty. Shops, offices, and schools all shut.",
+   "start": 4.779,
+   "end": 8.304,
+   "words": [
+    {
+     "w": "The",
+     "t": 4.779
+    },
+    {
+     "w": "roads",
+     "t": 4.994
+    },
+    {
+     "w": "were",
+     "t": 5.295
+    },
+    {
+     "w": "empty.",
+     "t": 5.553
+    },
+    {
+     "w": "Shops,",
+     "t": 6.026
+    },
+    {
+     "w": "offices,",
+     "t": 6.498
+    },
+    {
+     "w": "and",
+     "t": 7.057
+    },
+    {
+     "w": "schools",
+     "t": 7.272
+    },
+    {
+     "w": "all",
+     "t": 7.659
+    },
+    {
+     "w": "shut.",
+     "t": 7.874
+    }
+   ]
+  },
+  {
+   "id": "l02",
+   "text": "For the first time in its history, Indian Railways stopped its passenger trains.",
+   "start": 8.654,
+   "end": 13.078,
+   "words": [
+    {
+     "w": "For",
+     "t": 8.654
+    },
+    {
+     "w": "the",
+     "t": 8.875
+    },
+    {
+     "w": "first",
+     "t": 9.096
+    },
+    {
+     "w": "time",
+     "t": 9.406
+    },
+    {
+     "w": "in",
+     "t": 9.671
+    },
+    {
+     "w": "its",
+     "t": 9.848
+    },
+    {
+     "w": "history,",
+     "t": 10.069
+    },
+    {
+     "w": "Indian",
+     "t": 10.645
+    },
+    {
+     "w": "Railways",
+     "t": 10.999
+    },
+    {
+     "w": "stopped",
+     "t": 11.441
+    },
+    {
+     "w": "its",
+     "t": 11.839
+    },
+    {
+     "w": "passenger",
+     "t": 12.06
+    },
+    {
+     "w": "trains.",
+     "t": 12.547
+    }
+   ]
+  },
+  {
+   "id": "l03",
+   "text": "Only hospitals, pharmacies, and grocery shops stayed open.",
+   "start": 13.428,
+   "end": 16.981,
+   "words": [
+    {
+     "w": "Only",
+     "t": 13.428
+    },
+    {
+     "w": "hospitals,",
+     "t": 13.709
+    },
+    {
+     "w": "pharmacies,",
+     "t": 14.41
+    },
+    {
+     "w": "and",
+     "t": 15.158
+    },
+    {
+     "w": "grocery",
+     "t": 15.392
+    },
+    {
+     "w": "shops",
+     "t": 15.812
+    },
+    {
+     "w": "stayed",
+     "t": 16.14
+    },
+    {
+     "w": "open.",
+     "t": 16.514
+    }
+   ]
+  },
+  {
+   "id": "l04",
+   "text": "Police patrolled the streets, sending people back home.",
+   "start": 17.331,
+   "end": 20.407,
+   "words": [
+    {
+     "w": "Police",
+     "t": 17.331
+    },
+    {
+     "w": "patrolled",
+     "t": 17.683
+    },
+    {
+     "w": "the",
+     "t": 18.166
+    },
+    {
+     "w": "streets,",
+     "t": 18.386
+    },
+    {
+     "w": "sending",
+     "t": 18.957
+    },
+    {
+     "w": "people",
+     "t": 19.353
+    },
+    {
+     "w": "back",
+     "t": 19.704
+    },
+    {
+     "w": "home.",
+     "t": 19.968
+    }
+   ]
+  },
+  {
+   "id": "l05",
+   "text": "Stuck indoors, families gathered around the TV again.",
+   "start": 20.757,
+   "end": 23.937,
+   "words": [
+    {
+     "w": "Stuck",
+     "t": 20.757
+    },
+    {
+     "w": "indoors,",
+     "t": 21.085
+    },
+    {
+     "w": "families",
+     "t": 21.693
+    },
+    {
+     "w": "gathered",
+     "t": 22.16
+    },
+    {
+     "w": "around",
+     "t": 22.628
+    },
+    {
+     "w": "the",
+     "t": 23.002
+    },
+    {
+     "w": "TV",
+     "t": 23.236
+    },
+    {
+     "w": "again.",
+     "t": 23.423
+    }
+   ]
+  },
+  {
+   "id": "l06",
+   "text": "The 1980s Ramayan returned to Doordarshan, and drew record audiences.",
+   "start": 24.287,
+   "end": 29.204,
+   "words": [
+    {
+     "w": "The",
+     "t": 24.287
+    },
+    {
+     "w": "1980s",
+     "t": 24.573
+    },
+    {
+     "w": "Ramayan",
+     "t": 24.973
+    },
+    {
+     "w": "returned",
+     "t": 25.488
+    },
+    {
+     "w": "to",
+     "t": 26.06
+    },
+    {
+     "w": "Doordarshan,",
+     "t": 26.288
+    },
+    {
+     "w": "and",
+     "t": 27.26
+    },
+    {
+     "w": "drew",
+     "t": 27.546
+    },
+    {
+     "w": "record",
+     "t": 27.889
+    },
+    {
+     "w": "audiences.",
+     "t": 28.347
+    }
+   ]
+  },
+  {
+   "id": "l07",
+   "text": "On April 5th, at 9 PM, families lit lamps for 9 minutes.",
+   "start": 29.554,
+   "end": 33.911,
+   "words": [
+    {
+     "w": "On",
+     "t": 29.554
+    },
+    {
+     "w": "April",
+     "t": 29.778
+    },
+    {
+     "w": "5th,",
+     "t": 30.169
+    },
+    {
+     "w": "at",
+     "t": 30.671
+    },
+    {
+     "w": "9",
+     "t": 30.895
+    },
+    {
+     "w": "PM,",
+     "t": 31.062
+    },
+    {
+     "w": "families",
+     "t": 31.509
+    },
+    {
+     "w": "lit",
+     "t": 32.068
+    },
+    {
+     "w": "lamps",
+     "t": 32.347
+    },
+    {
+     "w": "for",
+     "t": 32.738
+    },
+    {
+     "w": "9",
+     "t": 33.018
+    },
+    {
+     "w": "minutes.",
+     "t": 33.185
+    }
+   ]
+  },
+  {
+   "id": "l08",
+   "text": "With traffic gone, the air turned clean.",
+   "start": 34.261,
+   "end": 36.44,
+   "words": [
+    {
+     "w": "With",
+     "t": 34.261
+    },
+    {
+     "w": "traffic",
+     "t": 34.503
+    },
+    {
+     "w": "gone,",
+     "t": 34.867
+    },
+    {
+     "w": "the",
+     "t": 35.27
+    },
+    {
+     "w": "air",
+     "t": 35.472
+    },
+    {
+     "w": "turned",
+     "t": 35.674
+    },
+    {
+     "w": "clean.",
+     "t": 35.996
+    }
+   ]
+  },
+  {
+   "id": "l09",
+   "text": "From Jalandhar in Punjab, people could see the Himalayas for the first time in decades.",
+   "start": 36.79,
+   "end": 42.476,
+   "words": [
+    {
+     "w": "From",
+     "t": 36.79
+    },
+    {
+     "w": "Jalandhar",
+     "t": 37.103
+    },
+    {
+     "w": "in",
+     "t": 37.677
+    },
+    {
+     "w": "Punjab,",
+     "t": 37.886
+    },
+    {
+     "w": "people",
+     "t": 38.512
+    },
+    {
+     "w": "could",
+     "t": 38.929
+    },
+    {
+     "w": "see",
+     "t": 39.294
+    },
+    {
+     "w": "the",
+     "t": 39.555
+    },
+    {
+     "w": "Himalayas",
+     "t": 39.816
+    },
+    {
+     "w": "for",
+     "t": 40.39
+    },
+    {
+     "w": "the",
+     "t": 40.65
+    },
+    {
+     "w": "first",
+     "t": 40.911
+    },
+    {
+     "w": "time",
+     "t": 41.276
+    },
+    {
+     "w": "in",
+     "t": 41.589
+    },
+    {
+     "w": "decades.",
+     "t": 41.798
+    }
+   ]
+  },
+  {
+   "id": "l10",
+   "text": "But cases kept rising. On April 14th, the lockdown was extended to May 3rd.",
+   "start": 42.826,
+   "end": 48.211,
+   "words": [
+    {
+     "w": "But",
+     "t": 42.826
+    },
+    {
+     "w": "cases",
+     "t": 43.098
+    },
+    {
+     "w": "kept",
+     "t": 43.479
+    },
+    {
+     "w": "rising.",
+     "t": 43.805
+    },
+    {
+     "w": "On",
+     "t": 44.458
+    },
+    {
+     "w": "April",
+     "t": 44.676
+    },
+    {
+     "w": "14th,",
+     "t": 45.056
+    },
+    {
+     "w": "the",
+     "t": 45.6
+    },
+    {
+     "w": "lockdown",
+     "t": 45.872
+    },
+    {
+     "w": "was",
+     "t": 46.416
+    },
+    {
+     "w": "extended",
+     "t": 46.688
+    },
+    {
+     "w": "to",
+     "t": 47.232
+    },
+    {
+     "w": "May",
+     "t": 47.45
+    },
+    {
+     "w": "3rd.",
+     "t": 47.722
+    }
+   ]
+  },
+  {
+   "id": "l11",
+   "text": "Then to May 17th. Then to May 31st.",
+   "start": 48.561,
+   "end": 51.661,
+   "words": [
+    {
+     "w": "Then",
+     "t": 48.561
+    },
+    {
+     "w": "to",
+     "t": 48.933
+    },
+    {
+     "w": "May",
+     "t": 49.181
+    },
+    {
+     "w": "17th.",
+     "t": 49.491
+    },
+    {
+     "w": "Then",
+     "t": 50.111
+    },
+    {
+     "w": "to",
+     "t": 50.483
+    },
+    {
+     "w": "May",
+     "t": 50.731
+    },
+    {
+     "w": "31st.",
+     "t": 51.041
+    }
+   ]
+  },
+  {
+   "id": "l12",
+   "text": "The country was split into red, orange, and green zones.",
+   "start": 52.011,
+   "end": 55.273,
+   "words": [
+    {
+     "w": "The",
+     "t": 52.011
+    },
+    {
+     "w": "country",
+     "t": 52.226
+    },
+    {
+     "w": "was",
+     "t": 52.612
+    },
+    {
+     "w": "split",
+     "t": 52.827
+    },
+    {
+     "w": "into",
+     "t": 53.127
+    },
+    {
+     "w": "red,",
+     "t": 53.385
+    },
+    {
+     "w": "orange,",
+     "t": 53.771
+    },
+    {
+     "w": "and",
+     "t": 54.286
+    },
+    {
+     "w": "green",
+     "t": 54.501
+    },
+    {
+     "w": "zones.",
+     "t": 54.801
+    }
+   ]
+  },
+  {
+   "id": "l13",
+   "text": "21 days had become 68. And India now had more than 180,000 cases.",
+   "start": 55.623,
+   "end": 61.785,
+   "words": [
+    {
+     "w": "21",
+     "t": 55.623
+    },
+    {
+     "w": "days",
+     "t": 55.913
+    },
+    {
+     "w": "had",
+     "t": 56.348
+    },
+    {
+     "w": "become",
+     "t": 56.711
+    },
+    {
+     "w": "68.",
+     "t": 57.291
+    },
+    {
+     "w": "And",
+     "t": 57.871
+    },
+    {
+     "w": "India",
+     "t": 58.233
+    },
+    {
+     "w": "now",
+     "t": 58.741
+    },
+    {
+     "w": "had",
+     "t": 59.103
+    },
+    {
+     "w": "more",
+     "t": 59.465
+    },
+    {
+     "w": "than",
+     "t": 59.9
+    },
+    {
+     "w": "180,000",
+     "t": 60.335
+    },
+    {
+     "w": "cases.",
+     "t": 60.988
+    }
+   ]
+  },
+  {
+   "id": "l14",
+   "text": "But for millions of migrant workers, lockdown meant no work, and no way home...",
+   "start": 62.135,
+   "end": 66.678,
+   "words": [
+    {
+     "w": "But",
+     "t": 62.135
+    },
+    {
+     "w": "for",
+     "t": 62.356
+    },
+    {
+     "w": "millions",
+     "t": 62.576
+    },
+    {
+     "w": "of",
+     "t": 63.017
+    },
+    {
+     "w": "migrant",
+     "t": 63.194
+    },
+    {
+     "w": "workers,",
+     "t": 63.591
+    },
+    {
+     "w": "lockdown",
+     "t": 64.164
+    },
+    {
+     "w": "meant",
+     "t": 64.605
+    },
+    {
+     "w": "no",
+     "t": 64.914
+    },
+    {
+     "w": "work,",
+     "t": 65.09
+    },
+    {
+     "w": "and",
+     "t": 65.531
+    },
+    {
+     "w": "no",
+     "t": 65.752
+    },
+    {
+     "w": "way",
+     "t": 65.928
+    },
+    {
+     "w": "home...",
+     "t": 66.149
+    }
+   ]
+  },
+  {
+   "id": "l15",
+   "text": "Like and subscribe, so you don't miss part 6.",
+   "start": 67.028,
+   "end": 69.542,
+   "words": [
+    {
+     "w": "Like",
+     "t": 67.028
+    },
+    {
+     "w": "and",
+     "t": 67.275
+    },
+    {
+     "w": "subscribe,",
+     "t": 67.481
+    },
+    {
+     "w": "so",
+     "t": 68.099
+    },
+    {
+     "w": "you",
+     "t": 68.264
+    },
+    {
+     "w": "don't",
+     "t": 68.47
+    },
+    {
+     "w": "miss",
+     "t": 68.759
+    },
+    {
+     "w": "part",
+     "t": 69.006
+    },
+    {
+     "w": "6.",
+     "t": 69.253
+    }
+   ]
+  }
+ ]
+}

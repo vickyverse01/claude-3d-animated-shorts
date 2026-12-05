@@ -1,0 +1,855 @@
+{
+ "duration": 70.72,
+ "lines": [
+  {
+   "id": "l00",
+   "text": "March 19th, 2020. India had fewer than 200 cases of the virus.",
+   "start": 0.15,
+   "end": 5.579,
+   "words": [
+    {
+     "w": "March",
+     "t": 0.15
+    },
+    {
+     "w": "19th,",
+     "t": 0.602
+    },
+    {
+     "w": "2020.",
+     "t": 1.249
+    },
+    {
+     "w": "India",
+     "t": 1.895
+    },
+    {
+     "w": "had",
+     "t": 2.348
+    },
+    {
+     "w": "fewer",
+     "t": 2.671
+    },
+    {
+     "w": "than",
+     "t": 3.123
+    },
+    {
+     "w": "200",
+     "t": 3.511
+    },
+    {
+     "w": "cases",
+     "t": 3.834
+    },
+    {
+     "w": "of",
+     "t": 4.287
+    },
+    {
+     "w": "the",
+     "t": 4.545
+    },
+    {
+     "w": "virus.",
+     "t": 4.868
+    }
+   ]
+  },
+  {
+   "id": "l01",
+   "text": "That evening, the Prime Minister spoke to the nation on television.",
+   "start": 5.929,
+   "end": 9.438,
+   "words": [
+    {
+     "w": "That",
+     "t": 5.929
+    },
+    {
+     "w": "evening,",
+     "t": 6.177
+    },
+    {
+     "w": "the",
+     "t": 6.714
+    },
+    {
+     "w": "Prime",
+     "t": 6.92
+    },
+    {
+     "w": "Minister",
+     "t": 7.209
+    },
+    {
+     "w": "spoke",
+     "t": 7.622
+    },
+    {
+     "w": "to",
+     "t": 7.911
+    },
+    {
+     "w": "the",
+     "t": 8.076
+    },
+    {
+     "w": "nation",
+     "t": 8.282
+    },
+    {
+     "w": "on",
+     "t": 8.613
+    },
+    {
+     "w": "television.",
+     "t": 8.778
+    }
+   ]
+  },
+  {
+   "id": "l02",
+   "text": "He asked for something new: a Janata Curfew. A curfew by the people, for the people.",
+   "start": 9.788,
+   "end": 14.79,
+   "words": [
+    {
+     "w": "He",
+     "t": 9.788
+    },
+    {
+     "w": "asked",
+     "t": 9.965
+    },
+    {
+     "w": "for",
+     "t": 10.275
+    },
+    {
+     "w": "something",
+     "t": 10.497
+    },
+    {
+     "w": "new:",
+     "t": 10.983
+    },
+    {
+     "w": "a",
+     "t": 11.382
+    },
+    {
+     "w": "Janata",
+     "t": 11.515
+    },
+    {
+     "w": "Curfew.",
+     "t": 11.869
+    },
+    {
+     "w": "A",
+     "t": 12.4
+    },
+    {
+     "w": "curfew",
+     "t": 12.533
+    },
+    {
+     "w": "by",
+     "t": 12.887
+    },
+    {
+     "w": "the",
+     "t": 13.064
+    },
+    {
+     "w": "people,",
+     "t": 13.285
+    },
+    {
+     "w": "for",
+     "t": 13.816
+    },
+    {
+     "w": "the",
+     "t": 14.038
+    },
+    {
+     "w": "people.",
+     "t": 14.259
+    }
+   ]
+  },
+  {
+   "id": "l03",
+   "text": "On Sunday, March 22nd, from 7 in the morning to 9 at night, everyone would stay home.",
+   "start": 15.14,
+   "end": 20.994,
+   "words": [
+    {
+     "w": "On",
+     "t": 15.14
+    },
+    {
+     "w": "Sunday,",
+     "t": 15.344
+    },
+    {
+     "w": "March",
+     "t": 15.955
+    },
+    {
+     "w": "22nd,",
+     "t": 16.311
+    },
+    {
+     "w": "from",
+     "t": 16.82
+    },
+    {
+     "w": "7",
+     "t": 17.125
+    },
+    {
+     "w": "in",
+     "t": 17.278
+    },
+    {
+     "w": "the",
+     "t": 17.482
+    },
+    {
+     "w": "morning",
+     "t": 17.736
+    },
+    {
+     "w": "to",
+     "t": 18.194
+    },
+    {
+     "w": "9",
+     "t": 18.398
+    },
+    {
+     "w": "at",
+     "t": 18.551
+    },
+    {
+     "w": "night,",
+     "t": 18.754
+    },
+    {
+     "w": "everyone",
+     "t": 19.314
+    },
+    {
+     "w": "would",
+     "t": 19.823
+    },
+    {
+     "w": "stay",
+     "t": 20.18
+    },
+    {
+     "w": "home.",
+     "t": 20.485
+    }
+   ]
+  },
+  {
+   "id": "l04",
+   "text": "And at 5 o'clock, everyone would thank the people keeping the country running.",
+   "start": 21.344,
+   "end": 25.215,
+   "words": [
+    {
+     "w": "And",
+     "t": 21.344
+    },
+    {
+     "w": "at",
+     "t": 21.542
+    },
+    {
+     "w": "5",
+     "t": 21.7
+    },
+    {
+     "w": "o'clock,",
+     "t": 21.818
+    },
+    {
+     "w": "everyone",
+     "t": 22.332
+    },
+    {
+     "w": "would",
+     "t": 22.727
+    },
+    {
+     "w": "thank",
+     "t": 23.003
+    },
+    {
+     "w": "the",
+     "t": 23.28
+    },
+    {
+     "w": "people",
+     "t": 23.477
+    },
+    {
+     "w": "keeping",
+     "t": 23.793
+    },
+    {
+     "w": "the",
+     "t": 24.149
+    },
+    {
+     "w": "country",
+     "t": 24.346
+    },
+    {
+     "w": "running.",
+     "t": 24.702
+    }
+   ]
+  },
+  {
+   "id": "l05",
+   "text": "That Sunday, India's busiest streets fell silent.",
+   "start": 25.565,
+   "end": 28.432,
+   "words": [
+    {
+     "w": "That",
+     "t": 25.565
+    },
+    {
+     "w": "Sunday,",
+     "t": 25.838
+    },
+    {
+     "w": "India's",
+     "t": 26.384
+    },
+    {
+     "w": "busiest",
+     "t": 26.794
+    },
+    {
+     "w": "streets",
+     "t": 27.204
+    },
+    {
+     "w": "fell",
+     "t": 27.613
+    },
+    {
+     "w": "silent.",
+     "t": 27.886
+    }
+   ]
+  },
+  {
+   "id": "l06",
+   "text": "Shops were shuttered. Buses and trains stood still.",
+   "start": 28.782,
+   "end": 31.694,
+   "words": [
+    {
+     "w": "Shops",
+     "t": 28.782
+    },
+    {
+     "w": "were",
+     "t": 29.091
+    },
+    {
+     "w": "shuttered.",
+     "t": 29.356
+    },
+    {
+     "w": "Buses",
+     "t": 30.018
+    },
+    {
+     "w": "and",
+     "t": 30.327
+    },
+    {
+     "w": "trains",
+     "t": 30.547
+    },
+    {
+     "w": "stood",
+     "t": 30.9
+    },
+    {
+     "w": "still.",
+     "t": 31.209
+    }
+   ]
+  },
+  {
+   "id": "l07",
+   "text": "Then, at exactly 5, a sound rose across the country.",
+   "start": 32.044,
+   "end": 35.75,
+   "words": [
+    {
+     "w": "Then,",
+     "t": 32.044
+    },
+    {
+     "w": "at",
+     "t": 32.559
+    },
+    {
+     "w": "exactly",
+     "t": 32.765
+    },
+    {
+     "w": "5,",
+     "t": 33.228
+    },
+    {
+     "w": "a",
+     "t": 33.588
+    },
+    {
+     "w": "sound",
+     "t": 33.743
+    },
+    {
+     "w": "rose",
+     "t": 34.103
+    },
+    {
+     "w": "across",
+     "t": 34.412
+    },
+    {
+     "w": "the",
+     "t": 34.824
+    },
+    {
+     "w": "country.",
+     "t": 35.081
+    }
+   ]
+  },
+  {
+   "id": "l08",
+   "text": "People stepped onto their balconies, and clapped, rang bells, and banged steel plates.",
+   "start": 36.1,
+   "end": 40.923,
+   "words": [
+    {
+     "w": "People",
+     "t": 36.1
+    },
+    {
+     "w": "stepped",
+     "t": 36.445
+    },
+    {
+     "w": "onto",
+     "t": 36.832
+    },
+    {
+     "w": "their",
+     "t": 37.091
+    },
+    {
+     "w": "balconies,",
+     "t": 37.392
+    },
+    {
+     "w": "and",
+     "t": 38.038
+    },
+    {
+     "w": "clapped,",
+     "t": 38.253
+    },
+    {
+     "w": "rang",
+     "t": 38.813
+    },
+    {
+     "w": "bells,",
+     "t": 39.071
+    },
+    {
+     "w": "and",
+     "t": 39.545
+    },
+    {
+     "w": "banged",
+     "t": 39.76
+    },
+    {
+     "w": "steel",
+     "t": 40.105
+    },
+    {
+     "w": "plates.",
+     "t": 40.406
+    }
+   ]
+  },
+  {
+   "id": "l09",
+   "text": "It was for the doctors, the nurses, the police, and the sanitation workers.",
+   "start": 41.273,
+   "end": 45.564,
+   "words": [
+    {
+     "w": "It",
+     "t": 41.273
+    },
+    {
+     "w": "was",
+     "t": 41.443
+    },
+    {
+     "w": "for",
+     "t": 41.656
+    },
+    {
+     "w": "the",
+     "t": 41.868
+    },
+    {
+     "w": "doctors,",
+     "t": 42.08
+    },
+    {
+     "w": "the",
+     "t": 42.633
+    },
+    {
+     "w": "nurses,",
+     "t": 42.845
+    },
+    {
+     "w": "the",
+     "t": 43.355
+    },
+    {
+     "w": "police,",
+     "t": 43.567
+    },
+    {
+     "w": "and",
+     "t": 44.077
+    },
+    {
+     "w": "the",
+     "t": 44.29
+    },
+    {
+     "w": "sanitation",
+     "t": 44.502
+    },
+    {
+     "w": "workers.",
+     "t": 45.012
+    }
+   ]
+  },
+  {
+   "id": "l10",
+   "text": "But the virus kept spreading. By March 24th, cases had passed 500.",
+   "start": 45.914,
+   "end": 50.802,
+   "words": [
+    {
+     "w": "But",
+     "t": 45.914
+    },
+    {
+     "w": "the",
+     "t": 46.192
+    },
+    {
+     "w": "virus",
+     "t": 46.47
+    },
+    {
+     "w": "kept",
+     "t": 46.858
+    },
+    {
+     "w": "spreading.",
+     "t": 47.192
+    },
+    {
+     "w": "By",
+     "t": 48.025
+    },
+    {
+     "w": "March",
+     "t": 48.247
+    },
+    {
+     "w": "24th,",
+     "t": 48.636
+    },
+    {
+     "w": "cases",
+     "t": 49.191
+    },
+    {
+     "w": "had",
+     "t": 49.58
+    },
+    {
+     "w": "passed",
+     "t": 49.858
+    },
+    {
+     "w": "500.",
+     "t": 50.302
+    }
+   ]
+  },
+  {
+   "id": "l11",
+   "text": "At 8 that evening, the Prime Minister spoke again.",
+   "start": 51.152,
+   "end": 54.004,
+   "words": [
+    {
+     "w": "At",
+     "t": 51.152
+    },
+    {
+     "w": "8",
+     "t": 51.325
+    },
+    {
+     "w": "that",
+     "t": 51.454
+    },
+    {
+     "w": "evening,",
+     "t": 51.713
+    },
+    {
+     "w": "the",
+     "t": 52.275
+    },
+    {
+     "w": "Prime",
+     "t": 52.491
+    },
+    {
+     "w": "Minister",
+     "t": 52.794
+    },
+    {
+     "w": "spoke",
+     "t": 53.226
+    },
+    {
+     "w": "again.",
+     "t": 53.528
+    }
+   ]
+  },
+  {
+   "id": "l12",
+   "text": "From midnight, the whole country would lock down, for 21 days.",
+   "start": 54.354,
+   "end": 58.071,
+   "words": [
+    {
+     "w": "From",
+     "t": 54.354
+    },
+    {
+     "w": "midnight,",
+     "t": 54.622
+    },
+    {
+     "w": "the",
+     "t": 55.25
+    },
+    {
+     "w": "whole",
+     "t": 55.473
+    },
+    {
+     "w": "country",
+     "t": 55.787
+    },
+    {
+     "w": "would",
+     "t": 56.19
+    },
+    {
+     "w": "lock",
+     "t": 56.504
+    },
+    {
+     "w": "down,",
+     "t": 56.772
+    },
+    {
+     "w": "for",
+     "t": 57.22
+    },
+    {
+     "w": "21",
+     "t": 57.444
+    },
+    {
+     "w": "days.",
+     "t": 57.623
+    }
+   ]
+  },
+  {
+   "id": "l13",
+   "text": "1.3 billion people, told to stay inside their homes.",
+   "start": 58.421,
+   "end": 62.371,
+   "words": [
+    {
+     "w": "1.3",
+     "t": 58.421
+    },
+    {
+     "w": "billion",
+     "t": 58.712
+    },
+    {
+     "w": "people,",
+     "t": 59.235
+    },
+    {
+     "w": "told",
+     "t": 59.932
+    },
+    {
+     "w": "to",
+     "t": 60.28
+    },
+    {
+     "w": "stay",
+     "t": 60.512
+    },
+    {
+     "w": "inside",
+     "t": 60.861
+    },
+    {
+     "w": "their",
+     "t": 61.326
+    },
+    {
+     "w": "homes.",
+     "t": 61.732
+    }
+   ]
+  },
+  {
+   "id": "l14",
+   "text": "Nobody knew yet that 21 days was only the beginning...",
+   "start": 62.721,
+   "end": 66.113,
+   "words": [
+    {
+     "w": "Nobody",
+     "t": 62.721
+    },
+    {
+     "w": "knew",
+     "t": 63.12
+    },
+    {
+     "w": "yet",
+     "t": 63.42
+    },
+    {
+     "w": "that",
+     "t": 63.669
+    },
+    {
+     "w": "21",
+     "t": 63.968
+    },
+    {
+     "w": "days",
+     "t": 64.168
+    },
+    {
+     "w": "was",
+     "t": 64.467
+    },
+    {
+     "w": "only",
+     "t": 64.716
+    },
+    {
+     "w": "the",
+     "t": 65.015
+    },
+    {
+     "w": "beginning...",
+     "t": 65.265
+    }
+   ]
+  },
+  {
+   "id": "l15",
+   "text": "Like and subscribe, so you don't miss part 5.",
+   "start": 67.663,
+   "end": 70.215,
+   "words": [
+    {
+     "w": "Like",
+     "t": 67.663
+    },
+    {
+     "w": "and",
+     "t": 67.914
+    },
+    {
+     "w": "subscribe,",
+     "t": 68.123
+    },
+    {
+     "w": "so",
+     "t": 68.751
+    },
+    {
+     "w": "you",
+     "t": 68.918
+    },
+    {
+     "w": "don't",
+     "t": 69.127
+    },
+    {
+     "w": "miss",
+     "t": 69.42
+    },
+    {
+     "w": "part",
+     "t": 69.671
+    },
+    {
+     "w": "5.",
+     "t": 69.922
+    }
+   ]
+  }
+ ],
+ "tempo": 1.0,
+ "gapBeforeEnd": 1.2
+}

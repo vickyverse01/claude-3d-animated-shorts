@@ -1085,7 +1085,7 @@ shot(L(2), (t) => { const u = u01(t, L(2), L(3)); AR.tv.material.map = TV_CURFEW
   OV = both(tvOV(TV_CURFEW, L(2) + 0.05, WTi(2, 6) + 1.2, 0.3), cardOV('JANATA CURFEW', WTi(2, 6) - 0.1, L(3) - 0.05, 0.14, 120, '#ffd400'), cardOV('"BY THE PEOPLE, FOR THE PEOPLE"', WTi(2, 8), L(3) - 0.05, 0.22, 58, '#ffffff')); }, { look: 'night', ...aptTV() });
 // 3. On Sunday, March 22nd, from 7 in the morning to 9 at night, everyone would stay home. : early morning, grandma on her balcony goes in
 shot(L(3), (t) => { const u = u01(t, L(3), L(4)); indSet('day'); const p = INB[16]; stand(nani, p.clone().add(V(-0.2, 0, -0.05 - 0.25 * ease(u01(t, L(3) + 3.2, L(4))))), 0, t, 'calm'); parkAuto(0, -6, 2.2, 0.2);
-  lookM(ID(4, 1.7, 5.4), ID(3, 2.0, 4.8), ID(0, 6.5, -6.6), ID(0, 6.9, -6.6), u, 46, 44, t, 0.3); shadowR = 14;
+  lookM(ID(1.4, 1.7, 3.4), ID(1.0, 2.0, 3.0), ID(0, 6.5, -6.6), ID(0, 6.9, -6.6), u, 46, 44, t, 0.3); shadowR = 14;
   OV = both(cardOV('SUNDAY, MARCH 22', L(3) + 0.1, L(4) - 0.05, 0.13, 92, '#ffd400'), cardOV('7 AM  →  9 PM', WTi(3, 5) - 0.1, L(4) - 0.05, 0.21, 110, '#ffffff'), cardOV('STAY HOME', WTi(3, 13), L(4) - 0.05, 0.29, 96, '#ff5a4a')); }, { look: 'indmorn' });
 // 4. And at 5 o'clock, everyone would thank the people keeping the country running. : the ward, doctor and nurse at work
 shot(L(4), (t) => { const u = u01(t, L(4), L(5)); wardStaff(t); stand(doc, WD4(-0.9, 0, -0.9), -Math.PI / 2 - 0.4, t, 'focus'); headLook(doc, BEDS[1].getWorldPosition(V()).add(V(0, 0.9, 0)), 0.8); stand(nurse, WD4(2.2, 0, -1.0), Math.PI * 0.75, t, 'focus'); arm(nurse, 'Right', MONS[2].getWorldPosition(V()).add(V(0.0, -0.05, 0.12)));
@@ -1254,6 +1254,6 @@ function renderShot(S, t) { if (lastAfter) { lastAfter(); lastAfter = null; } re
   post.bokeh.enabled = false;
   U.uTime.value = t; post.render(); }
 function frame(t) { let i = 0; for (let k = 0; k < SHOTS.length; k++) if (t >= SHOTS[k].t0) i = k; const S = SHOTS[i];
-  og.clearRect(0, 0, WW, HH); renderShot(S, t); og.drawImage(canvas, 0, 0); if (OV) OV(og, t);
+  og.clearRect(0, 0, WW, HH); renderShot(S, t); og.drawImage(canvas, 0, 0); if (OV && !Q.has('noov')) OV(og, t);   // ?noov=1: no cards (thumbnail frames)
   return out2.toDataURL('image/jpeg', 0.96); }
 window.__SR = SR; window.__cam = camera; window.__T = THREE; window.__scene = scene; window.SHOTT = SHOTS.map(s => s.t0); window.DUR = Math.min(DUR, +(Q.get('dur') || 1e9)); window.frame = frame; window.FL = FL; window.ready = true;

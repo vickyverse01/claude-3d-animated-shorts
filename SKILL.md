@@ -1,11 +1,34 @@
 ---
 name: claude-3d-animated-shorts
-description: Make vertical (9:16) animated story Shorts with real 3D cartoon characters in three.js, in the style of the RicksClips YouTube channel. White deadpan heads, pear bodies, noodle limbs, lit 3D sets (office, home, rail), a cinematic darker grade, word-by-word captions and the story-first explainer formula. Use when asked for a 3D animated short, a RicksClips-style video, or to extend this engine.
+description: Make vertical (9:16) animated story Shorts with real 3D cartoon characters in three.js. Two looks - the storybook style (big expressive faces, robe/tube bodies, hats and hair, detailed bright sets, action FX, word-pop captions, dissolves) and the original RicksClips-style office look (deadpan heads, pear bodies, darker grade). Story-first explainer formula. Use when asked for a 3D animated short, a story Short, or to extend this engine.
 ---
 
 # Claude 3D Animated Shorts
 
 The workflow comes from mromidev/claude-animated-shorts (see `upstream-2d/SKILL-2d.md`): topic, then script, then voice, then shot plan, then stills, then renders. Everything here runs in **true 3D**. Characters are rigged models built by `engine/stickrig.js`, not billboards. The look and story formula follow the RicksClips YouTube channel.
+
+## 0. Storybook style (default for new shorts, 2026-12-06)
+Built from a frame-by-frame study of two reference Shorts (`references/STYLE-STUDY-2026-12.md`: numbers, story beats, camera, captions, sound). Demo: `engine/story.html` ("The Royal Taster", 14.6 s). Render it with `PAGE=story.html node engine/render.cjs out/story.mp4 1080 1920 30`. Use `story.html?lineup=1&mood=laugh` to review the cast.
+
+| Piece | File | Use |
+|---|---|---|
+| Faces | `engine/toon/faces.js` | `F.set(c, mood, { look: [x, y] })`. Moods: neutral, smug, savor, happy, shock, scream, laugh, cry_laugh, angry, stern, worried, dazed, sleepy, wink, sad, hot. `F.flush(c, k)` turns the head red (spicy, angry, embarrassed). Options on the character: `moust`, `stubble`. |
+| Bodies, hair, hats | `engine/stickrig.js` | `body: 'tube'` (slim shirt) or `'robe'` (long, hides thighs). `hair: 'bowl' \| 'bun' \| 'quiff' \| 'tuft'` with `hairCol`. New hats: `tophat`, `crown`, `scholar`, `helmet` (+`plume`), `chef`. Use `headR 0.34`, `headLift 0.62`, `headFwd 0.12` with these bodies. All of it is opt-in, so the old cast is unchanged. |
+| Acting | `engine/toon/act.js` | `A.place(c, x, y, z, yaw, pitch)`, `base`, `sit(seatY)`, `laugh(t, { pound })`, `armsUp`, `cheeks`, `toMouth`, `point`, `kick`, `flail`, `lean`, `head`. Seek-safe: pose from scratch every frame. |
+| FX | `engine/toon/fx.js` | `speedLines`, `motionLines`, `burst`, `puffs`, `steam`, `sweat`, `sparkle`, `pop('!')`, `flash`, `caption` (word pop at y 0.70), and `shake(t, t0, amp)` for the camera. Drawn in 2D over the GL frame and pure functions of time. |
+| Set | `engine/toon/sets.js` | `greatHall(scene)`: a stone hall with columns, arches, windows, banners, rose window, a throne on a dais, curtains, candelabras, braziers, a feast table with food and benches, and a chandelier. All painted procedurally, nothing to download. `H.spots`, `H.table`, `H.update(t)`. |
+| Ink pass | `engine/post.js` | `post.addInk({ px, thr, amt, far })`: depth-crease outlines so the world reads as illustrated. |
+| Sound | `tools/sfx.py` | `python3 tools/sfx.py cues.json out.wav [dur]`: whoosh, thud, pop, sparkle, slide, sizzle, boing, ding, laugh walla, gasp, scream, plus a plucked music bed. Example: `engine/film/story-cues.json`. |
+| Captions | `tools/captions.py` | Defaults are now the reference style: y 0.70, size 66, pop-in, soft shadow. `CAP_Y=0.56 CAP_SIZE=122 CAP_POP=0` gives the old look. |
+
+**Rules from the study (use them on every short):**
+- **Tempo:** about 3.3 words/s. Change the picture (a cut or a big move) every 1.2–3 s. Never leave silence: the music bed and SFX fill every gap. Put one SFX hit on each action.
+- **Literal pictures:** every noun and verb in the line gets its own shot or insert. If the line says "face goes red", the face goes red.
+- **Faces change with the words** about every 0.5–1 s (neutral → shock on the key word). Laughs are full-body: lean back, pound the table, tears.
+- **Camera:** always moving. Use 0.25–0.35 s dissolves (`shot(t0, fn, { xf: 0.3 })`) for most changes and hard cuts (`xf: 0`) on punchlines and impacts. Rotate wide → medium → ECU → insert. Characters lean toward the lens. Do a shake plus flash on impacts.
+- **Sets are full:** props in the foreground (goblets, food), people in the midground, a lit background (fire, windows). Grade it bright and saturated: exposure 1.15, sat 1.22, con 1.08, warm 0.08.
+- **Ending:** cut mid-sentence on a turn ("Then the king tried it…") so the short loops.
+- Our cast and sets are original. Learn the techniques; do not copy any channel's characters, art or stories.
 
 ## 1. Story (RicksClips formula)
 Story-first explainers did 9–33 M views on the channel. Pure question-hook explainers got 0.1–0.3 M.
@@ -40,7 +63,7 @@ Review the cast on `viewer.html` before any render. You can orbit, zoom, change 
   - `RoomEnvironment` at 0.55, n8ao ambient occlusion.
   - Use `&light=bright` for the old bright look.
 - **Outdoor rail world** (`world.js`): track, telegraph poles, a day or dusk sky, a train. `?chase=1` adds a desert recolour, mesas, saguaros, a steam train and galloping horses (test only).
-- **Avoid:** fast physical action such as riding, fighting, precise hand grips, or animals as leads. Keep it to 2–4 people in one place, around one object or phenomenon.
+- **Avoid:** riding, fighting, precise hand grips, or animals as leads. (Broad slapstick such as falls, launches and laughing fits now works with `toon/act.js` + `toon/fx.js`.) Keep it to 2–4 people in one place, around one object or phenomenon.
 - **Horses** (`engine/horse.js`, 2026-12-01): a cartoon horse rig in the house style (toon + rim + ink hulls), so a horse can be a lead. `makeHorse({ SR, col, burns })` → `H.pose(t, { gait: 'walk'|'trot'|'gallop', phase, rear, buck, lie, neck, head, yaw, eye: 'calm'|'fear'|'soft'|'closed', ears, tail, saddle })`; `H.seat()` for a rider (see `ride()` in `western.js`), `H.chin()/forehead()` for ropes and nuzzles. Planar leg IK keeps hooves on the ground. `western.js` (The Cowboy and the Wild Horse) is the reference film: ranch, cabin, corral, plains, blizzard, cemetery.
 - **Vertical frames are narrow:** at 9:16 a 40° vertical fov is only ~23° across. Hand-placed `look()` shots miss people standing a few metres apart; use `CAMK.frame` or the `two()` helper in `western.js`.
 

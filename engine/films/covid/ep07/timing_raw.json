@@ -1,0 +1,801 @@
+{
+ "duration": 65.79,
+ "lines": [
+  {
+   "id": "l00",
+   "text": "April 2020. For most of India, home had become the whole world.",
+   "start": 0.3,
+   "end": 4.628,
+   "words": [
+    {
+     "w": "April",
+     "t": 0.3
+    },
+    {
+     "w": "2020.",
+     "t": 0.656
+    },
+    {
+     "w": "For",
+     "t": 1.166
+    },
+    {
+     "w": "most",
+     "t": 1.42
+    },
+    {
+     "w": "of",
+     "t": 1.726
+    },
+    {
+     "w": "India,",
+     "t": 1.929
+    },
+    {
+     "w": "home",
+     "t": 2.489
+    },
+    {
+     "w": "had",
+     "t": 2.795
+    },
+    {
+     "w": "become",
+     "t": 3.05
+    },
+    {
+     "w": "the",
+     "t": 3.457
+    },
+    {
+     "w": "whole",
+     "t": 3.711
+    },
+    {
+     "w": "world.",
+     "t": 4.068
+    }
+   ]
+  },
+  {
+   "id": "l01",
+   "text": "Offices moved to kitchen tables. Work from home became normal.",
+   "start": 4.978,
+   "end": 8.987,
+   "words": [
+    {
+     "w": "Offices",
+     "t": 4.978
+    },
+    {
+     "w": "moved",
+     "t": 5.435
+    },
+    {
+     "w": "to",
+     "t": 5.79
+    },
+    {
+     "w": "kitchen",
+     "t": 5.993
+    },
+    {
+     "w": "tables.",
+     "t": 6.45
+    },
+    {
+     "w": "Work",
+     "t": 7.059
+    },
+    {
+     "w": "from",
+     "t": 7.363
+    },
+    {
+     "w": "home",
+     "t": 7.668
+    },
+    {
+     "w": "became",
+     "t": 7.972
+    },
+    {
+     "w": "normal.",
+     "t": 8.378
+    }
+   ]
+  },
+  {
+   "id": "l02",
+   "text": "Schools shut, and classes moved online, often on one family phone.",
+   "start": 9.337,
+   "end": 13.628,
+   "words": [
+    {
+     "w": "Schools",
+     "t": 9.337
+    },
+    {
+     "w": "shut,",
+     "t": 9.781
+    },
+    {
+     "w": "and",
+     "t": 10.274
+    },
+    {
+     "w": "classes",
+     "t": 10.521
+    },
+    {
+     "w": "moved",
+     "t": 10.965
+    },
+    {
+     "w": "online,",
+     "t": 11.31
+    },
+    {
+     "w": "often",
+     "t": 11.902
+    },
+    {
+     "w": "on",
+     "t": 12.247
+    },
+    {
+     "w": "one",
+     "t": 12.444
+    },
+    {
+     "w": "family",
+     "t": 12.691
+    },
+    {
+     "w": "phone.",
+     "t": 13.086
+    }
+   ]
+  },
+  {
+   "id": "l03",
+   "text": "But millions of children had no phone, and no internet at all.",
+   "start": 13.978,
+   "end": 17.622,
+   "words": [
+    {
+     "w": "But",
+     "t": 13.978
+    },
+    {
+     "w": "millions",
+     "t": 14.203
+    },
+    {
+     "w": "of",
+     "t": 14.653
+    },
+    {
+     "w": "children",
+     "t": 14.833
+    },
+    {
+     "w": "had",
+     "t": 15.283
+    },
+    {
+     "w": "no",
+     "t": 15.508
+    },
+    {
+     "w": "phone,",
+     "t": 15.688
+    },
+    {
+     "w": "and",
+     "t": 16.182
+    },
+    {
+     "w": "no",
+     "t": 16.407
+    },
+    {
+     "w": "internet",
+     "t": 16.587
+    },
+    {
+     "w": "at",
+     "t": 17.037
+    },
+    {
+     "w": "all.",
+     "t": 17.217
+    }
+   ]
+  },
+  {
+   "id": "l04",
+   "text": "Masks became part of every outfit.",
+   "start": 17.972,
+   "end": 20.018,
+   "words": [
+    {
+     "w": "Masks",
+     "t": 17.972
+    },
+    {
+     "w": "became",
+     "t": 18.297
+    },
+    {
+     "w": "part",
+     "t": 18.669
+    },
+    {
+     "w": "of",
+     "t": 18.948
+    },
+    {
+     "w": "every",
+     "t": 19.134
+    },
+    {
+     "w": "outfit.",
+     "t": 19.46
+    }
+   ]
+  },
+  {
+   "id": "l05",
+   "text": "Washing hands with soap, for 20 seconds, became a daily ritual.",
+   "start": 20.368,
+   "end": 24.27,
+   "words": [
+    {
+     "w": "Washing",
+     "t": 20.368
+    },
+    {
+     "w": "hands",
+     "t": 20.786
+    },
+    {
+     "w": "with",
+     "t": 21.111
+    },
+    {
+     "w": "soap,",
+     "t": 21.39
+    },
+    {
+     "w": "for",
+     "t": 21.854
+    },
+    {
+     "w": "20",
+     "t": 22.087
+    },
+    {
+     "w": "seconds,",
+     "t": 22.272
+    },
+    {
+     "w": "became",
+     "t": 22.876
+    },
+    {
+     "w": "a",
+     "t": 23.248
+    },
+    {
+     "w": "daily",
+     "t": 23.387
+    },
+    {
+     "w": "ritual.",
+     "t": 23.712
+    }
+   ]
+  },
+  {
+   "id": "l06",
+   "text": "With salons shut, families learned to cut each other's hair.",
+   "start": 24.62,
+   "end": 27.852,
+   "words": [
+    {
+     "w": "With",
+     "t": 24.62
+    },
+    {
+     "w": "salons",
+     "t": 24.872
+    },
+    {
+     "w": "shut,",
+     "t": 25.208
+    },
+    {
+     "w": "families",
+     "t": 25.627
+    },
+    {
+     "w": "learned",
+     "t": 26.047
+    },
+    {
+     "w": "to",
+     "t": 26.425
+    },
+    {
+     "w": "cut",
+     "t": 26.593
+    },
+    {
+     "w": "each",
+     "t": 26.803
+    },
+    {
+     "w": "other's",
+     "t": 27.055
+    },
+    {
+     "w": "hair.",
+     "t": 27.433
+    }
+   ]
+  },
+  {
+   "id": "l07",
+   "text": "Videos of whipped dalgona coffee went viral.",
+   "start": 28.202,
+   "end": 30.829,
+   "words": [
+    {
+     "w": "Videos",
+     "t": 28.202
+    },
+    {
+     "w": "of",
+     "t": 28.585
+    },
+    {
+     "w": "whipped",
+     "t": 28.776
+    },
+    {
+     "w": "dalgona",
+     "t": 29.205
+    },
+    {
+     "w": "coffee",
+     "t": 29.635
+    },
+    {
+     "w": "went",
+     "t": 30.017
+    },
+    {
+     "w": "viral.",
+     "t": 30.304
+    }
+   ]
+  },
+  {
+   "id": "l08",
+   "text": "Old games came back: ludo, carrom, and cards.",
+   "start": 31.179,
+   "end": 34.227,
+   "words": [
+    {
+     "w": "Old",
+     "t": 31.179
+    },
+    {
+     "w": "games",
+     "t": 31.41
+    },
+    {
+     "w": "came",
+     "t": 31.733
+    },
+    {
+     "w": "back:",
+     "t": 32.011
+    },
+    {
+     "w": "ludo,",
+     "t": 32.472
+    },
+    {
+     "w": "carrom,",
+     "t": 32.934
+    },
+    {
+     "w": "and",
+     "t": 33.488
+    },
+    {
+     "w": "cards.",
+     "t": 33.719
+    }
+   ]
+  },
+  {
+   "id": "l09",
+   "text": "Neighbours lowered baskets from balconies, and volunteers delivered food to the elderly.",
+   "start": 34.577,
+   "end": 39.781,
+   "words": [
+    {
+     "w": "Neighbours",
+     "t": 34.577
+    },
+    {
+     "w": "lowered",
+     "t": 35.16
+    },
+    {
+     "w": "baskets",
+     "t": 35.598
+    },
+    {
+     "w": "from",
+     "t": 36.036
+    },
+    {
+     "w": "balconies,",
+     "t": 36.328
+    },
+    {
+     "w": "and",
+     "t": 37.057
+    },
+    {
+     "w": "volunteers",
+     "t": 37.3
+    },
+    {
+     "w": "delivered",
+     "t": 37.884
+    },
+    {
+     "w": "food",
+     "t": 38.419
+    },
+    {
+     "w": "to",
+     "t": 38.711
+    },
+    {
+     "w": "the",
+     "t": 38.905
+    },
+    {
+     "w": "elderly.",
+     "t": 39.148
+    }
+   ]
+  },
+  {
+   "id": "l10",
+   "text": "But being shut in was hard. Many felt lonely, anxious, and afraid.",
+   "start": 40.131,
+   "end": 44.162,
+   "words": [
+    {
+     "w": "But",
+     "t": 40.131
+    },
+    {
+     "w": "being",
+     "t": 40.352
+    },
+    {
+     "w": "shut",
+     "t": 40.662
+    },
+    {
+     "w": "in",
+     "t": 40.928
+    },
+    {
+     "w": "was",
+     "t": 41.105
+    },
+    {
+     "w": "hard.",
+     "t": 41.327
+    },
+    {
+     "w": "Many",
+     "t": 41.77
+    },
+    {
+     "w": "felt",
+     "t": 42.036
+    },
+    {
+     "w": "lonely,",
+     "t": 42.301
+    },
+    {
+     "w": "anxious,",
+     "t": 42.833
+    },
+    {
+     "w": "and",
+     "t": 43.409
+    },
+    {
+     "w": "afraid.",
+     "t": 43.63
+    }
+   ]
+  },
+  {
+   "id": "l11",
+   "text": "Video calls became the only way to see grandparents.",
+   "start": 44.512,
+   "end": 47.614,
+   "words": [
+    {
+     "w": "Video",
+     "t": 44.512
+    },
+    {
+     "w": "calls",
+     "t": 44.846
+    },
+    {
+     "w": "became",
+     "t": 45.18
+    },
+    {
+     "w": "the",
+     "t": 45.562
+    },
+    {
+     "w": "only",
+     "t": 45.8
+    },
+    {
+     "w": "way",
+     "t": 46.087
+    },
+    {
+     "w": "to",
+     "t": 46.325
+    },
+    {
+     "w": "see",
+     "t": 46.516
+    },
+    {
+     "w": "grandparents.",
+     "t": 46.755
+    }
+   ]
+  },
+  {
+   "id": "l12",
+   "text": "The Aarogya Setu app, launched on April 2nd, was downloaded by 50 million people in under two weeks.",
+   "start": 47.964,
+   "end": 54.921,
+   "words": [
+    {
+     "w": "The",
+     "t": 47.964
+    },
+    {
+     "w": "Aarogya",
+     "t": 48.236
+    },
+    {
+     "w": "Setu",
+     "t": 48.725
+    },
+    {
+     "w": "app,",
+     "t": 49.051
+    },
+    {
+     "w": "launched",
+     "t": 49.54
+    },
+    {
+     "w": "on",
+     "t": 50.083
+    },
+    {
+     "w": "April",
+     "t": 50.301
+    },
+    {
+     "w": "2nd,",
+     "t": 50.681
+    },
+    {
+     "w": "was",
+     "t": 51.171
+    },
+    {
+     "w": "downloaded",
+     "t": 51.442
+    },
+    {
+     "w": "by",
+     "t": 52.094
+    },
+    {
+     "w": "50",
+     "t": 52.312
+    },
+    {
+     "w": "million",
+     "t": 52.529
+    },
+    {
+     "w": "people",
+     "t": 53.018
+    },
+    {
+     "w": "in",
+     "t": 53.453
+    },
+    {
+     "w": "under",
+     "t": 53.671
+    },
+    {
+     "w": "two",
+     "t": 54.051
+    },
+    {
+     "w": "weeks.",
+     "t": 54.323
+    }
+   ]
+  },
+  {
+   "id": "l13",
+   "text": "Some even said the lockdown brought families closer.",
+   "start": 55.271,
+   "end": 58.116,
+   "words": [
+    {
+     "w": "Some",
+     "t": 55.271
+    },
+    {
+     "w": "even",
+     "t": 55.538
+    },
+    {
+     "w": "said",
+     "t": 55.804
+    },
+    {
+     "w": "the",
+     "t": 56.071
+    },
+    {
+     "w": "lockdown",
+     "t": 56.293
+    },
+    {
+     "w": "brought",
+     "t": 56.738
+    },
+    {
+     "w": "families",
+     "t": 57.138
+    },
+    {
+     "w": "closer.",
+     "t": 57.583
+    }
+   ]
+  },
+  {
+   "id": "l14",
+   "text": "But one group could never stay home: the heroes in PPE kits...",
+   "start": 58.466,
+   "end": 62.395,
+   "words": [
+    {
+     "w": "But",
+     "t": 58.466
+    },
+    {
+     "w": "one",
+     "t": 58.709
+    },
+    {
+     "w": "group",
+     "t": 58.951
+    },
+    {
+     "w": "could",
+     "t": 59.291
+    },
+    {
+     "w": "never",
+     "t": 59.631
+    },
+    {
+     "w": "stay",
+     "t": 59.97
+    },
+    {
+     "w": "home:",
+     "t": 60.261
+    },
+    {
+     "w": "the",
+     "t": 60.746
+    },
+    {
+     "w": "heroes",
+     "t": 60.989
+    },
+    {
+     "w": "in",
+     "t": 61.377
+    },
+    {
+     "w": "PPE",
+     "t": 61.571
+    },
+    {
+     "w": "kits...",
+     "t": 61.813
+    }
+   ]
+  },
+  {
+   "id": "l15",
+   "text": "Like and subscribe, so you don't miss part 8.",
+   "start": 62.745,
+   "end": 65.19,
+   "words": [
+    {
+     "w": "Like",
+     "t": 62.745
+    },
+    {
+     "w": "and",
+     "t": 62.986
+    },
+    {
+     "w": "subscribe,",
+     "t": 63.186
+    },
+    {
+     "w": "so",
+     "t": 63.788
+    },
+    {
+     "w": "you",
+     "t": 63.948
+    },
+    {
+     "w": "don't",
+     "t": 64.148
+    },
+    {
+     "w": "miss",
+     "t": 64.429
+    },
+    {
+     "w": "part",
+     "t": 64.669
+    },
+    {
+     "w": "8.",
+     "t": 64.91
+    }
+   ]
+  }
+ ]
+}

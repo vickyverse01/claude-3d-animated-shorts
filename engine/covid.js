@@ -8,6 +8,8 @@ import * as THREE from 'three';
 import { makeStickRig } from './stickrig.js';
 import { makePost } from './post.js';
 import { makeDetail } from './detail.js';
+import { makeFaces } from './toon/faces.js';
+import { makeFX, shake } from './toon/fx.js';
 
 const Q = new URLSearchParams(location.search);
 const EP = String(Q.get('ep') || 1).padStart(2, '0');
@@ -40,6 +42,11 @@ const post = makePost({ renderer, scene, camera, W: WW, H: HH }); const U = post
 post.bloomPass.threshold = 0.9; post.bloomPass.strength = 0.5; post.bloomPass.radius = 0.7;
 const D = makeDetail({ scene, renderer, SR, seed: 23 });
 D.hq({ key, post, shadow: +(Q.get('shadow') || 2048) });
+// Episode 6 on (owner 2026-12-06, "refer latest updates"): the storybook upgrades from PR 4: big readable faces (toon/faces.js), world ink edges,
+// a brighter grade, 0.3 s dissolves between shots, 2D FX (sweat, pops, sparkles, speed lines), word-pop captions and an SFX + music bed (tools/sfx.py).
+const NEW = +EP >= 6 && !Q.has('old');
+const F = makeFaces(SR);
+if (NEW && !Q.has('noink')) post.addInk({ px: 1.6, thr: 0.03, amt: 0.75, far: 34 });
 const std = (c, r = 0.85, m = 0) => new THREE.MeshStandardMaterial({ color: c, roughness: r, metalness: m });
 const glow = (c, k = 1) => new THREE.MeshBasicMaterial({ color: new THREE.Color(c).multiplyScalar(k), fog: false, toneMapped: false });
 function box(w, h, d, mat, x, y, z, parent = scene, ry = 0) { const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat); m.position.set(x, y, z); m.rotation.y = ry; m.castShadow = m.receiveShadow = true; parent.add(m); return m; }
@@ -77,7 +84,7 @@ const LOOKS = {
   virus:     { exp: 1.45, sat: 1.2, warm: 0.04, teal: 0.2, con: 1.1, vig: 0.62, mul: [0.98, 1.0, 1.06], rim: '#8fd8ff', hemi: ['#6a8ac8', '#140e1c', 1.1], key: ['#ffd8c0', 2.0], fog: ['#060a1a', 6, 46], sky: [[0.03, 0.05, 0.12], [0.0, 0.01, 0.04]], sun: [0.5, 0.6, 0.6] },
 };
 let LOOK = LOOKS.citynight, KEYDIR = V(0, 1, 0);
-function setLook(n) { const l = LOOK = LOOKS[n]; renderer.toneMappingExposure = l.exp; U.uSat.value = l.sat; U.uWarm.value = l.warm; U.uTeal.value = l.teal; U.uCon.value = l.con; U.uVig.value = l.vig; U.uMul.value.set(...l.mul); SR.RIM.col.value.set(l.rim);
+function setLook(n) { const l = LOOK = LOOKS[n]; renderer.toneMappingExposure = l.exp * (NEW ? 1.08 : 1); U.uSat.value = l.sat * (NEW ? 1.07 : 1); U.uWarm.value = l.warm; U.uTeal.value = l.teal; U.uCon.value = l.con; U.uVig.value = l.vig; U.uMul.value.set(...l.mul); SR.RIM.col.value.set(l.rim);
   hemi.color.set(l.hemi[0]); hemi.groundColor.set(l.hemi[1]); hemi.intensity = l.hemi[2]; key.color.set(l.key[0]); key.intensity = l.key[1]; scene.fog.color.set(l.fog[0]); scene.fog.near = l.fog[1]; scene.fog.far = l.fog[2];
   SKY_U.lo.value.set(...l.sky[0]); SKY_U.hi.value.set(...l.sky[1]); STARS.visible = !!l.stars; KEYDIR = V(...l.sun).normalize(); }
 
@@ -554,6 +561,95 @@ const MTN = new THREE.Group(); { const b = D.batch({ r: 0.95 }), r = rng(88);
   for (let i = 0; i < 40; i++) { const x = -1000 + i * 52, hgt = 50 + r() * 50; b.add(new THREE.ConeGeometry(110, hgt, 6), '#4a6a5a', x, hgt / 2 - 10, -700 - r() * 60); }
   MTN.add(b.mesh()); MTN.position.copy(IND); scene.add(MTN); }
 
+// ================= EPISODE 6 SETS (the long walk home) =================
+Object.assign(LOOKS, {
+  hot:  { exp: 1.38, sat: 1.12, warm: 0.22, teal: 0.0, con: 1.05, vig: 0.74, mul: [1.06, 1.0, 0.9], rim: '#fff0c0', hemi: ['#f0e8d0', '#8a6a40', 1.5], key: ['#fff0c8', 2.6], fog: ['#e8d8b0', 60, 420], sky: [[0.96, 0.9, 0.76], [0.56, 0.66, 0.86]], sun: [-0.3, 0.9, 0.4] },
+  dawn: { exp: 1.36, sat: 0.95, warm: 0.08, teal: 0.12, con: 1.05, vig: 0.7, mul: [1.0, 0.99, 1.03], rim: '#ffc8b0', hemi: ['#b8bcd8', '#5a5048', 1.2], key: ['#ffc0a0', 1.3], fog: ['#a8a8b8', 40, 300], sky: [[0.9, 0.72, 0.66], [0.36, 0.44, 0.64]], sun: [0.85, 0.2, 0.5] },
+});
+const BUILD = [];   // ep 6 props that only show when a shot asks (hidden by resetScene)
+// ---------- construction site (CON) ----------
+const CON = V(1200, 0, 300);
+{ const G = new THREE.Group(); G.position.copy(CON); scene.add(G); CON.g = G;
+  const gnd = new THREE.Mesh(new THREE.PlaneGeometry(300, 300), D.surf('concrete', '#b09a78', 60, 60, { bump: 1.2 })); gnd.rotation.x = -Math.PI / 2; gnd.receiveShadow = true; G.add(gnd);
+  const b = D.batch({ r: 0.85 }), bam = D.batch({ r: 0.9 });
+  for (let f = 0; f < 4; f++) { b.box(14, 0.25, 9, f === 0 ? '#9a9488' : '#b8b2a6', 0, f * 3.2 + 0.12, -6); for (let i = 0; i < 5; i++) for (let j = 0; j < 3; j++) if (f < 3) b.box(0.45, 3.2, 0.45, '#a8a296', -6.5 + i * 3.25, f * 3.2 + 1.72, -10 + j * 4); }
+  for (let i = 0; i < 6; i++) for (let k = 0; k < 4; k++) b.box(1.0, 0.6, 0.4, '#a84a2a', -6 + i * 1.05 + (k % 2) * 0.5, 3.6 + k * 0.62, -10.2);   // brick infill on the first floor back wall
+  for (let x = -7.4; x <= 7.4; x += 1.85) { bam.add(new THREE.CylinderGeometry(0.05, 0.05, 13, 6), '#c8a060', x, 6.5, -1.2); bam.add(new THREE.CylinderGeometry(0.05, 0.05, 13, 6), '#c8a060', x, 6.5, -0.4); }
+  for (let y = 1.6; y < 13; y += 1.6) { bam.add(new THREE.CylinderGeometry(0.04, 0.04, 15, 6), '#b89050', 0, y, -1.2, 0, 0, Math.PI / 2); bam.add(new THREE.CylinderGeometry(0.04, 0.04, 15, 6), '#b89050', 0, y, -0.4, 0, 0, Math.PI / 2); bam.box(15, 0.05, 0.8, '#9a7a4a', 0, y + 0.03, -0.8); }
+  for (let k = 0; k < 8; k++) bam.add(new THREE.CylinderGeometry(0.04, 0.04, 2.3, 6), '#b89050', -7.4 + k * 1.85 + 0.9, 1.6 + (k % 6) * 1.6 + 0.8, -0.8, 0, 0, 0.9);
+  G.add(b.mesh()); G.add(bam.mesh());
+  const st = D.batch({ r: 0.9 }); for (let i = 0; i < 4; i++) for (let j = 0; j < 3; j++) for (let k = 0; k < 4; k++) st.box(0.22, 0.08, 0.11, '#b8542e', 6 + i * 0.24, 0.04 + k * 0.09, 3 + j * 0.12 + (k % 2) * 0.03);
+  st.add(new THREE.ConeGeometry(2.2, 1.4, 16), '#d8c49a', -6, 0.7, 4); st.add(new THREE.ConeGeometry(1.4, 0.9, 14), '#8a8a86', -2.8, 0.45, 5.2);
+  st.add(new THREE.CylinderGeometry(0.55, 0.42, 1.0, 14), '#e8a020', 3.4, 1.0, 5.2, 0, 0, 1.1); st.box(1.4, 0.6, 0.9, '#3a3a3e', 3.0, 0.3, 5.2);   // cement mixer
+  for (let i = 0; i < 3; i++) st.add(new THREE.CylinderGeometry(0.28, 0.2, 0.12, 14), '#5a5a5e', 1 + i * 0.7, 0.06, 6.5);   // pans
+  G.add(st.mesh());
+  const sgT = canvasTex(768, 256, (g, w, h) => { g.fillStyle = '#f0c020'; g.fillRect(0, 0, w, h); g.fillStyle = '#141414'; for (let i = -2; i < 14; i++) { g.beginPath(); g.moveTo(i * 60, 0); g.lineTo(i * 60 + 30, 0); g.lineTo(i * 60 - 30, 40); g.lineTo(i * 60 - 60, 40); g.fill(); } g.fillStyle = '#c41c1c'; g.font = '110px Anton'; g.textAlign = 'center'; g.fillText('SITE CLOSED', w / 2, 180); });
+  const fence = D.batch({ r: 0.7, m: 0.4 }); for (let x = -14; x <= 14; x += 2) { fence.box(1.9, 2.0, 0.05, '#4a7aa0', x, 1.0, 10); } G.add(fence.mesh()); CON.gate = screen(G, 3.0, 1.0, sgT, 0, 1.6, 10.04, 0, 1.0); CON.gate.visible = false;
+  for (let i = 0; i < 12; i++) D.tree(G, -30 + i * 6 + (i % 3), -26 - (i % 2) * 4, 6 + (i % 3), { greens: ['#4a7a30', '#3a6a2a', '#5a8a3a'] });
+  D.skyline(G, 0, 0, 120, { n: 40, a0: -Math.PI, arc: Math.PI }); }
+// hard hats and head pans (tasla)
+// ---------- a rented room (RM) ----------
+const RM = V(1200, 0, 600);
+const RR = D.room({ w: 3.6, d: 3.2, h: 2.7, wall: 'plaster', wallCol: '#b8c4b0', floor: 'concrete', floorCol: '#8a8478', lights: [[0, 0]], lightPower: 2.2, windows: [{ x: 0.6, y: 1.6, w: 0.8, h: 0.7, view: 'citynight' }] });
+RR.g.position.copy(RM);
+{ const G = RR.g, b = D.batch({ r: 0.6, m: 0.3 }); b.box(0.9, 0.5, 0.5, '#3a5a8a', -1.2, 0.25, -1.3); b.box(0.92, 0.04, 0.52, '#c8c8cc', -1.2, 0.51, -1.3);   // steel trunk
+  b.add(new THREE.CylinderGeometry(0.18, 0.18, 1.2, 14), '#c8503a', 1.2, 0.18, -1.3, 0, 0, Math.PI / 2); b.box(1.8, 0.04, 1.0, '#7a5a8a', 0.4, 0.02, 0.6);   // rolled mattress, floor mat
+  for (let i = 0; i < 3; i++) b.add(new THREE.CylinderGeometry(0.13, 0.11, 0.06, 16), '#d8dce0', -0.2 + i * 0.32, 0.05, 1.3); b.add(new THREE.CylinderGeometry(0.16, 0.14, 0.2, 16), '#d8dce0', 0.8, 0.12, 1.25);   // empty plates, pot
+  b.add(new THREE.CylinderGeometry(0.15, 0.15, 0.06, 16), '#2a2a2e', 1.4, 0.05, 1.0); G.add(b.mesh());
+  const cl = D.batch({ r: 0.9 }); for (let i = 0; i < 5; i++) cl.box(0.35, 0.5 + (i % 2) * 0.2, 0.02, ['#c41c1c', '#1a6ab0', '#f0c020', '#e8e4dc', '#2a9a4a'][i], -1.3 + i * 0.5, 1.95, -0.6); G.add(cl.mesh());
+  D.clock(G, 1.2, 2.0, -1.58, 0, { h: 9, m: 40 }); D.frame(G, -0.4, 1.7, -1.58, 0, {}); }
+// ---------- bus terminal (ISBT) ----------
+const ISBT = V(1500, 0, 0);
+function makeBus(col = '#c8302a') { const g = new THREE.Group(); const side = canvasTex(1024, 256, (gg, w, h) => { gg.fillStyle = '#f0ead8'; gg.fillRect(0, 0, w, h); gg.fillStyle = col; gg.fillRect(0, h * 0.62, w, h * 0.38); gg.fillStyle = '#2a3a4a'; for (let i = 0; i < 9; i++) gg.fillRect(40 + i * 108, 30, 92, 90); gg.fillStyle = col; gg.fillRect(0, 128, w, 14); });
+  const mat = new THREE.MeshStandardMaterial({ map: side, roughness: 0.6 }), plain = std('#f0ead8', 0.6); const body = new THREE.Mesh(new THREE.BoxGeometry(11, 2.6, 2.5), [plain, plain, plain, plain, mat, mat]); body.position.y = 1.75; g.add(body);
+  const b = D.batch({ r: 0.5 }); for (const [x, z] of [[3.6, 1.2], [3.6, -1.2], [-3.4, 1.2], [-3.4, -1.2]]) b.add(new THREE.CylinderGeometry(0.48, 0.48, 0.3, 16), '#141414', x, 0.48, z, Math.PI / 2, 0, 0);
+  b.box(0.05, 1.0, 2.2, '#2a3a4a', 5.51, 2.3, 0); b.box(0.06, 0.3, 1.6, '#141414', 5.52, 2.95, 0); g.add(b.mesh());
+  const dest = canvasTex(256, 48, (gg, w, h) => { gg.fillStyle = '#141414'; gg.fillRect(0, 0, w, h); gg.fillStyle = '#ffa020'; gg.font = '36px Anton'; gg.textAlign = 'center'; gg.fillText('LUCKNOW', w / 2, 38); });
+  const dm = screen(g, 1.5, 0.28, dest, 5.53, 2.95, 0, Math.PI / 2, 1.2); g.traverse(o => { if (o.isMesh) o.castShadow = true; }); return g; }
+{ const G = new THREE.Group(); G.position.copy(ISBT); scene.add(G); ISBT.g = G;
+  const gnd = new THREE.Mesh(new THREE.PlaneGeometry(300, 300), D.surf('asphalt', '#4a4a4c', 60, 60)); gnd.rotation.x = -Math.PI / 2; gnd.receiveShadow = true; G.add(gnd);
+  const b = D.batch({ r: 0.8 }); b.box(30, 0.35, 8, '#c8c0b0', 0, 5.2, -8); for (let x = -14; x <= 14; x += 4) b.box(0.5, 5.2, 0.5, '#d8d0c0', x, 2.6, -4.5); b.box(30, 0.3, 4, '#a8a49a', 0, 0.15, -9.5);
+  G.add(b.mesh()); const sg = canvasTex(1024, 160, (g, w, h) => { g.fillStyle = '#1a4a8a'; g.fillRect(0, 0, w, h); g.fillStyle = '#fff'; g.font = '96px Anton'; g.textAlign = 'center'; g.fillText('ANAND VIHAR ISBT', w / 2, 116); });
+  screen(G, 9, 1.4, sg, 0, 6.2, -4.2, 0, 1.1); const bus1 = makeBus('#c8302a'); bus1.position.set(-6, 0, 1.5); G.add(bus1); const bus2 = makeBus('#2a7a4a'); bus2.position.set(8, 0, -1); bus2.rotation.y = 0.15; G.add(bus2);
+  for (let x = -12; x <= 12; x += 8) D.streetLamp(G, x, 6, { ry: Math.PI / 2, power: 20 }); D.skyline(G, 0, 0, 140, { n: 50, a0: -Math.PI, arc: Math.PI }); for (let i = 0; i < 6; i++) D.tree(G, -20 + i * 8, 12, 6); }
+// ---------- railway line + platform (RLY): Shramik special, the track at dawn ----------
+const RLY = V(1500, 0, 300);
+const TRAIN = new THREE.Group();
+{ const G = new THREE.Group(); G.position.copy(RLY); scene.add(G); RLY.g = G;
+  const gnd = new THREE.Mesh(new THREE.PlaneGeometry(500, 300), D.surf('grass', '#8a8a4a', 80, 60)); gnd.rotation.x = -Math.PI / 2; gnd.receiveShadow = true; G.add(gnd);
+  const bal = new THREE.Mesh(new THREE.PlaneGeometry(500, 4.2), D.surf('concrete', '#7a7066', 120, 2, { bump: 1.5 })); bal.rotation.x = -Math.PI / 2; bal.position.y = 0.02; bal.receiveShadow = true; G.add(bal);
+  const t = D.batch({ r: 0.5, m: 0.5 }); for (let x = -240; x <= 240; x += 0.7) t.box(0.22, 0.12, 2.6, '#6a5a4a', x, 0.08, 0); for (const z of [-0.72, 0.72]) t.box(480, 0.14, 0.08, '#8a8a90', 0, 0.2, z); G.add(t.mesh());
+  const pl = D.batch({ r: 0.8 }); pl.box(80, 0.9, 5, '#b8b0a0', 0, 0.45, -4.6); pl.box(80, 0.04, 0.4, '#f0c020', 0, 0.92, -2.3); for (let x = -36; x <= 36; x += 6) pl.box(0.25, 3.6, 0.25, '#4a5a7a', x, 2.7, -5.5); pl.box(80, 0.15, 4, '#8a2a2a', 0, 4.5, -5.0, 0, 0, 0); G.add(pl.mesh());
+  const ban = canvasTex(1024, 200, (g, w, h) => { g.fillStyle = '#f4f0e0'; g.fillRect(0, 0, w, h); g.strokeStyle = '#c41c1c'; g.lineWidth = 12; g.strokeRect(8, 8, w - 16, h - 16); g.fillStyle = '#c41c1c'; g.font = '110px Anton'; g.textAlign = 'center'; g.fillText('SHRAMIK SPECIAL', w / 2, 140); });
+  RLY.ban = screen(G, 7, 1.4, ban, 0, 3.6, -5.6, 0, 1.0);
+  for (let i = 0; i < 20; i++) D.tree(G, -100 + i * 11, 18 + (i % 3) * 6, 6 + (i % 4)); for (let i = 0; i < 14; i++) D.tree(G, -80 + i * 13, -18 - (i % 2) * 5, 5 + (i % 3));
+  // train: a red engine and blue coaches (along +x), group positioned per shot
+  const coachT = canvasTex(1024, 256, (g, w, h) => { g.fillStyle = '#2a4a8a'; g.fillRect(0, 0, w, h); g.fillStyle = '#e8dcb8'; g.fillRect(0, 70, w, 16); g.fillRect(0, 196, w, 10); g.fillStyle = '#141a24'; for (let i = 0; i < 11; i++) { g.fillRect(70 + i * 80, 96, 54, 66); g.fillStyle = '#5a6a7a'; for (let k = 1; k < 4; k++) g.fillRect(70 + i * 80, 96 + k * 16, 54, 3); g.fillStyle = '#141a24'; } g.fillStyle = '#1a2a4a'; g.fillRect(14, 70, 40, 150); g.fillRect(w - 54, 70, 40, 150); });
+  const cm = new THREE.MeshStandardMaterial({ map: coachT, roughness: 0.6 }), roof = std('#6a6a70', 0.6), ends = std('#2a4a8a', 0.6);
+  for (let i = 0; i < 6; i++) { const c = new THREE.Mesh(new THREE.BoxGeometry(14, 3.0, 2.9), [ends, ends, roof, roof, cm, cm]); c.position.set(-7.6 - i * 14.6, 1.95, 0); c.castShadow = true; TRAIN.add(c); const w = D.batch({ r: 0.5 }); for (const x of [-5, 5]) for (const z of [-0.72, 0.72]) w.add(new THREE.CylinderGeometry(0.42, 0.42, 0.15, 14), '#1a1a1a', x - 7.6 - i * 14.6, 0.5, z, Math.PI / 2, 0, 0); w.box(14, 0.3, 2.5, '#2a2a2e', -7.6 - i * 14.6, 0.55, 0); TRAIN.add(w.mesh()); }
+  const loco = D.batch({ r: 0.4, m: 0.3 }); loco.box(16, 2.8, 2.9, '#b8281e', 8.2, 2.0, 0); loco.box(16.1, 0.3, 2.95, '#f0e8d8', 8.2, 1.4, 0); loco.box(0.1, 0.9, 2.2, '#1a2a3a', 16.25, 2.6, 0); loco.box(16, 0.4, 2.5, '#2a2a2e', 8.2, 0.55, 0);
+  for (const x of [2, 4, 12, 14]) for (const z of [-0.72, 0.72]) loco.add(new THREE.CylinderGeometry(0.5, 0.5, 0.15, 14), '#1a1a1a', x, 0.55, z, Math.PI / 2, 0, 0); loco.add(new THREE.SphereGeometry(0.16, 10, 8), '#fff4c0', 16.3, 3.2, 0); TRAIN.add(loco.mesh());
+  scene.add(TRAIN); BUILD.push(TRAIN);
+  // rotis and a bundle left on the track (Aurangabad)
+  const ROTI = new THREE.Group(); const rb = D.batch({ r: 0.9 }); for (let i = 0; i < 9; i++) rb.add(new THREE.CylinderGeometry(0.11, 0.11, 0.012, 16), '#d8b070', -1.6 + i * 0.4 + (i % 2) * 0.1, 0.16 + (i % 3) * 0.004, -0.2 + (i % 3) * 0.28, 0.1 * (i % 3), 0, 0.08 * (i % 2)); rb.add(new THREE.SphereGeometry(0.3, 12, 8), '#a85a3a', 1.6, 0.3, 0.9, 0, 0, 0, 1.2, 0.6, 1); rb.box(0.25, 0.04, 0.12, '#3a3a3a', 0.2, 0.17, 0.95); rb.box(0.25, 0.04, 0.12, '#3a3a3a', 0.5, 0.17, 1.0);
+  ROTI.add(rb.mesh()); ROTI.position.copy(RLY); scene.add(ROTI); BUILD.push(ROTI); RLY.roti = ROTI; }
+// ---------- bicycle (Jyoti) ----------
+const BIKE = new THREE.Group(); BIKE.wheels = [];
+{ const fm = std('#c41c1c', 0.4, 0.4), dk = std('#1a1a1a', 0.6);
+  for (const x of [0.55, -0.55]) { const w = new THREE.Group(); w.position.set(x, 0.34, 0); const tyre = new THREE.Mesh(new THREE.TorusGeometry(0.32, 0.03, 8, 28), dk); w.add(tyre); for (let k = 0; k < 8; k++) { const s = new THREE.Mesh(new THREE.CylinderGeometry(0.006, 0.006, 0.62, 4), std('#c8ccd0', 0.3, 0.8)); s.rotation.z = k * Math.PI / 8; w.add(s); } BIKE.add(w); BIKE.wheels.push(w); }
+  const tube = (a, b, r = 0.022, m = fm) => { const d = b.clone().sub(a), me = new THREE.Mesh(new THREE.CylinderGeometry(r, r, d.length(), 8), m); me.position.copy(a).add(b).multiplyScalar(0.5); me.quaternion.setFromUnitVectors(V(0, 1, 0), d.normalize()); me.castShadow = true; BIKE.add(me); };
+  const BB = V(0, 0.34, 0), ST = V(-0.12, 0.88, 0), HT = V(0.42, 0.86, 0); tube(BB, ST); tube(ST, HT); tube(BB, HT); tube(BB, V(-0.55, 0.34, 0)); tube(ST, V(-0.55, 0.34, 0)); tube(HT, V(0.55, 0.34, 0)); tube(HT, V(0.4, 1.02, 0), 0.02, dk);
+  tube(V(0.4, 1.02, -0.26), V(0.4, 1.02, 0.26), 0.018, dk); const seat = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.05, 0.13), dk); seat.position.set(-0.13, 0.92, 0); BIKE.add(seat);
+  const car = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.03, 0.26), std('#3a3a3e', 0.5, 0.5)); car.position.set(-0.5, 0.74, 0); BIKE.add(car); tube(V(-0.32, 0.74, 0), V(-0.55, 0.34, 0), 0.012, dk);
+  scene.add(BIKE); BUILD.push(BIKE); }
+// ---------- a village hut (HUT) at the far end of the highway ----------
+const HUT = new THREE.Group();
+{ const b = D.batch({ r: 0.95 }); b.box(4.2, 2.4, 3.4, '#b8865a', 0, 1.2, 0); b.add(new THREE.ConeGeometry(3.4, 1.8, 4), '#c8a860', 0, 3.3, 0, 0, Math.PI / 4, 0); b.box(0.9, 1.7, 0.05, '#5a3a22', 0, 0.85, 1.72); b.box(0.6, 0.5, 0.05, '#2a1a10', 1.4, 1.4, 1.72);
+  b.box(1.8, 0.08, 0.9, '#b89058', -0.5, 0.45, 2.8); for (const [x, z] of [[-1.3, 2.4], [0.3, 2.4], [-1.3, 3.2], [0.3, 3.2]]) b.box(0.06, 0.45, 0.06, '#6a4a2a', x, 0.22, z);   // charpai
+  b.add(new THREE.CylinderGeometry(0.22, 0.16, 0.5, 12), '#a8582a', 1.6, 0.25, 2.4); HUT.add(b.mesh()); HUT.traverse(o => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } }); HUT.position.set(BOR.x + 7.5, 0, BOR.z - 120); HUT.rotation.y = -Math.PI / 2; scene.add(HUT); BUILD.push(HUT); }
+// cook's pot on a gas stove (street food stall)
+const COOK = new THREE.Group(); { const b = D.batch({ r: 0.5, m: 0.4 }); b.box(0.9, 0.7, 0.6, '#5a5a5e', 0, 0.35, 0); b.add(new THREE.CylinderGeometry(0.34, 0.3, 0.42, 18), '#c8ccd0', 0, 0.92, 0); b.add(new THREE.CylinderGeometry(0.36, 0.36, 0.03, 18), '#a8acb0', 0, 1.14, 0); b.box(1.6, 0.06, 0.8, '#8a6a4a', 0.9, 0.86, 0); COOK.add(b.mesh()); scene.add(COOK); BUILD.push(COOK); }
+
 // ---------- faces ----------
 const IK = '#17141a', WH = '#fbf7ef', PU = '#17141a', EX = 82;
 const ringEyes = (g, pr = 22) => { for (const sd of [-1, 1]) { g.fillStyle = WH; g.strokeStyle = IK; g.lineWidth = 20; g.beginPath(); g.ellipse(sd * EX, -6, 68, 82, 0, 0, 7); g.fill(); g.stroke(); g.fillStyle = PU; g.beginPath(); g.arc(sd * EX, 0, pr, 0, 7); g.fill(); } };
@@ -583,7 +679,8 @@ const FACES = {
 const big = f => g => { g.translate(0, -24); g.scale(1.42, 1.22); f(g); };
 const FSETS = {}; const mkSet = (name, extra) => { FSETS[name] = {}; for (const k in FACES) FSETS[name][k] = SR.faceTex(big(g => { FACES[k](g); if (extra) extra(g); }), false, true); };
 mkSet('plain');
-function face(c, mood) { const T = FSETS[c.fset || 'plain']; c.faceMesh.material.map = T[mood] || T.calm; }
+const NEWMOOD = { calm: 'neutral', talk: 'happy', soft: 'happy', sad: 'sad', worry: 'worried', wide: 'shock', pale: 'worried', stern: 'stern', sternt: 'angry', smile: 'happy', look: 'neutral', focus: 'stern', sick: 'dazed', cough: 'hot', sleep: 'sleepy' };
+function face(c, mood, o) { if (NEW) { F.set(c, F.MOODS[mood] ? mood : (NEWMOOD[mood] || 'neutral'), o); return; } const T = FSETS[c.fset || 'plain']; c.faceMesh.material.map = T[mood] || T.calm; }
 
 // ---------- cast ----------
 const base = { headCol: '#ffffff', headR: 0.3, bodyW: 0.82, headInk: 0.004, headInkClean: true, inkPx: 4.5, headLift: 0.78, headFwd: 0.55, flatHead: true, bodyInk: 0.02, headShape: 'rround', roundBottom: true, head: 'ball', face: () => {}, rick: true, armCol: '#17151a', legCol: '#17151a', shoeCol: '#141216', flatCloth: true, noodle: true, mitten: false, limbK: 0.5, style: 'tunic', civil: true };
@@ -643,6 +740,10 @@ D.dressChar(copI, { hair: { style: 'short', col: '#141214' }, badge: 'POLICE' })
 D.dressChar(sweeper, { hair: { style: 'short', col: '#1a1412' } }); mask(sweeper, '#e8eef2');
 D.dressChar(nani, { hair: { style: 'bun', col: '#d8d4d0' }, scarf: '#8a3a6a' });
 BUNDLES.forEach(m => addInk(m, 1.05));
+
+// ---------- episode 6 props that need ink hulls ----------
+const HATS = [0, 1, 2, 3].map(i => { const g = new THREE.Group(); const m = SR.toon(['#f0c020', '#f07a20', '#f4f4f0', '#f0c020'][i], { rim: 0.4 }); const d = new THREE.Mesh(new THREE.SphereGeometry(0.33, 20, 10, 0, 6.3, 0, Math.PI / 2), m); addInk(d, 1.04); g.add(d); const br = new THREE.Mesh(new THREE.CylinderGeometry(0.38, 0.38, 0.025, 20), m); g.add(br); scene.add(g); BUILD.push(g); return g; });
+const PANS = [0, 1, 2].map(() => { const g = new THREE.Group(); const p = new THREE.Mesh(new THREE.CylinderGeometry(0.3, 0.2, 0.12, 16, 1, true), new THREE.MeshStandardMaterial({ color: '#5a5a5e', roughness: 0.5, metalness: 0.6, side: THREE.DoubleSide })); g.add(p); const br = D.batch({ r: 0.9 }); for (let k = 0; k < 7; k++) br.box(0.16, 0.06, 0.08, '#b8542e', (k % 3 - 1) * 0.15, 0.06 + (k > 2 ? 0.06 : 0), ((k / 3 | 0) - 0.5) * 0.1); g.add(br.mesh()); scene.add(g); BUILD.push(g); return g; });
 
 // ---------- pose helpers ----------
 const ROTF = c => V(0, 0, 1).applyQuaternion(c.root.quaternion).normalize(), ROTL = c => V(1, 0, 0).applyQuaternion(c.root.quaternion).normalize();
@@ -1218,7 +1319,284 @@ shot(L(NEXT), (t) => { const u = u01(t, L(NEXT), L(CTA)); const tt = t - L(NEXT)
   lookM(BD4(1.2, 1.4, -92), BD4(0.8, 1.6, -94), BD4(-2, 1.2, -80), BD4(-2, 1.4, -84), u, 44, 40, t, 0.4); shadowR = 14;
   OV = both(cardOV('NEXT EPISODE', L(NEXT) + 0.3, L(CTA), 0.13, 60, '#ffffff'), cardOV(NEXT_TITLE, L(NEXT) + 0.5, L(CTA), 0.19, 104, '#ffd400')); }, { look: 'rural' });
 }
-//__EP6__
+// ================= EPISODE 6: THE LONG WALK HOME (March–June 2020) =================
+if (EP === '06') {
+PROPS.push(...BUILD); CON.gate.visible = false;
+const armsOut = (c, k) => { c.root.updateMatrixWorld(true); const F = ROTF(c), R = ROTL(c), s = chestP(c).add(V(0, 0.15, 0)); arm(c, 'Left', s.clone().addScaledVector(R, 0.3 + 0.25 * k).addScaledVector(F, 0.35).add(V(0, 0.15 * k, 0))); arm(c, 'Right', s.clone().addScaledVector(R, -0.3 - 0.25 * k).addScaledVector(F, 0.35).add(V(0, 0.15 * k, 0))); };
+const CD = (x, y, z) => V(CON.x + x, y, CON.z + z), RD = (x, y, z) => V(RM.x + x, y, RM.z + z), ISD = (x, y, z) => V(ISBT.x + x, y, ISBT.z + z), LD6 = (x, y, z) => V(RLY.x + x, y, RLY.z + z);
+const hat = (c, i) => { c.root.updateMatrixWorld(true); const h = HATS[i]; h.visible = true; h.scale.setScalar(0.8); h.position.copy(headC(c)).add(V(0, 0.04, 0)); h.quaternion.copy(c.head.getWorldQuaternion(new THREE.Quaternion())); };
+const pan = (c, i) => { c.root.updateMatrixWorld(true); const R = ROTL(c), hc = headC(c); arm(c, 'Right', hc.clone().add(V(0, 0.32, 0)).addScaledVector(R, -0.2)); const p = PANS[i]; p.visible = true; p.position.copy(hc).add(V(0, 0.3, 0)); p.rotation.set(0, c.root.rotation.y, 0); };
+function shoulderKid(f, k, t) { f.root.updateMatrixWorld(true); const F = ROTF(f), R = ROTL(f), nk = SR.wp(f.bone('Neck')).addScaledVector(F, -0.2).add(V(0, 0.2, 0));
+  place(k, f.root.position.clone(), f.root.rotation.y); idle(k, t); k.root.updateMatrixWorld(true); const hy = SR.wp(k.bone('Hips')).y - k.root.position.y; k.root.position.copy(nk).add(V(0, -hy, 0)); k.root.updateMatrixWorld(true);
+  const ch = chestP(f).addScaledVector(F, 0.2); leg(k, 'Left', ch.clone().addScaledVector(R, 0.2).add(V(0, -0.05, 0)), F.clone().add(V(0, 0.5, 0))); leg(k, 'Right', ch.clone().addScaledVector(R, -0.2).add(V(0, -0.05, 0)), F.clone().add(V(0, 0.5, 0)));
+  const top = headC(f).add(V(0, 0.2, 0)); arm(k, 'Left', top.clone().addScaledVector(R, 0.12)); arm(k, 'Right', top.clone().addScaledVector(R, -0.12));
+  arm(f, 'Left', SR.wp(k.bone('LeftLeg')).addScaledVector(F, 0.05)); arm(f, 'Right', SR.wp(k.bone('RightLeg')).addScaledVector(F, 0.05)); }
+function ride(c, pass, P, ry, t, speed) { BIKE.visible = true; BIKE.position.copy(P); BIKE.rotation.set(0, ry - Math.PI / 2, 0); BIKE.wheels.forEach(w => (w.rotation.z = -t * speed / 0.34)); BIKE.updateMatrixWorld(true);
+  const W = (x, y, z) => BIKE.localToWorld(V(x, y, z)); place(c, W(-0.13, 0, 0), ry); sit(c, t, 0.9, 0.0, { legF: 0.2, lean: 0.35, noArms: true }); c.root.updateMatrixWorld(true);
+  arm(c, 'Left', W(0.38, 1.02, -0.2)); arm(c, 'Right', W(0.38, 1.02, 0.2)); const a = t * speed / 0.34 * 0.6, F = ROTF(c), R = ROTL(c);
+  leg(c, 'Left', W(0 + Math.cos(a) * 0.17, 0.34 + Math.sin(a) * 0.17, -0.12), F.clone().add(V(0, 0.6, 0))); leg(c, 'Right', W(0 - Math.cos(a) * 0.17, 0.34 - Math.sin(a) * 0.17, 0.12), F.clone().add(V(0, 0.6, 0)));
+  if (pass) { place(pass, W(-0.5, 0, 0), ry - Math.PI / 2); sit(pass, t, 0.76, 0.12, { legF: 0.32, lean: 0.05 }); } }
+const hotHaze = (g, t) => { const S = S2(), gr = g.createRadialGradient(WW * 0.75, HH * 0.08, 10, WW * 0.75, HH * 0.08, WW * 0.9); gr.addColorStop(0, 'rgba(255,250,220,0.55)'); gr.addColorStop(0.3, 'rgba(255,230,170,0.18)'); gr.addColorStop(1, 'rgba(255,230,170,0)'); g.fillStyle = gr; g.fillRect(0, 0, WW, HH); };
+const fxSweat = (c, t) => (g, tt) => FXR.sweat(headC(c), tt);
+// workers at the site
+const WK = [[WALK[0], CD(-3, 0, 2.5), 0.4, 'carry'], [WALK[2], CD(2.4, 3.45, -4.5), Math.PI / 2, 'brick'], [WALK[4], CD(-1.2, 3.45, -5.2), Math.PI + 0.3, 'brick'], [WALK[6], CD(4.2, 0, 3.6), -0.6, 'carry'], [WALK[1], CD(-5.2, 0, 1.2), 0.9, 'stand']];
+function site(t, empty = false) { if (empty) return; WK.forEach(([c, P, ry, act], i) => { if (act === 'carry') { walkAlong(c, [P, P.clone().add(V(Math.sin(ry) * 9, 0, Math.cos(ry) * 9))], (t * 0.9 + i) % 9, { k: 0.9 }); pan(c, i % 3); }
+  else { stand(c, P, ry, t, 'stern'); lean(c, 0.35); c.root.updateMatrixWorld(true); arm(c, 'Right', c.root.position.clone().addScaledVector(ROTF(c), 0.45).add(V(0, 0.75 + Math.abs(Math.sin(t * 2 + i)) * 0.1, 0))); }
+  face(c, i % 2 ? 'stern' : 'neutral'); if (i < 3 || act === 'brick') hat(c, i % 4); }); }
+const T0b = WTi(0, 9) - 0.15;
+// 0. March 2020. India's cities ran on the work of millions of migrant workers.
+shot(0, (t) => { const u = u01(t, 0, T0b); site(t); lookM(CD(-16, 14, 18), CD(-10, 7, 13), CD(0, 4, -4), CD(0, 4, -5), u, 46, 44, t, 0.3); shadowR = 22;
+  OV = baseCards(6, 'INDIA', 'MARCH 2020'); }, { look: 'indday', xf: 0 });
+shot(T0b, (t) => { const u = u01(t, T0b, L(1)); site(t); lookM(CD(1.5, 1.5, 7.5), CD(0, 1.6, 6.6), CD(-3, 1.4, 3), CD(-2, 1.5, 3), u, 44, 42, t, 0.4); shadowR = 12;
+  OV = cardOV('MILLIONS OF MIGRANT WORKERS', T0b + 0.05, L(1) - 0.05, 0.13, 74, '#ffd400'); }, { look: 'indday' });
+// 1. Builders, drivers, cooks, and factory hands, far from their villages. : one picture per word
+const T1 = [L(1), WTi(1, 1) - 0.1, WTi(1, 2) - 0.1, WTi(1, 4) - 0.1, L(2)];
+shot(T1[0], (t) => { const u = u01(t, T1[0], T1[1]); site(t); lookM(CD(5.2, 4.6, -3.0), CD(4.8, 4.5, -3.3), CD(2.6, 4.1, -4.5), CD(2.6, 4.15, -4.5), u, 44, 40, t, 0.3); shadowR = 8; OV = popOV('BUILDERS', T1[0] + 0.1, T1[1], 0.5, 0.15, 110, '#ffd400'); }, { look: 'indday' });
+shot(T1[1], (t) => { const u = u01(t, T1[1], T1[2]); indSet('day'); const a = AUTOS[0]; a.visible = true; a.position.copy(ID(-8 + (t - T1[1]) * 4, 0, 2)); a.rotation.set(0, 0, 0); a.updateMatrixWorld(true);
+  place(WALK[3], a.localToWorld(V(0.75, 0.0, 0)), Math.PI / 2); sit(WALK[3], t, 0.95, 0.35, { legF: 0.3, noArms: true }); face(WALK[3], 'happy'); arm(WALK[3], 'Left', a.localToWorld(V(1.25, 1.3, -0.3))); arm(WALK[3], 'Right', a.localToWorld(V(1.25, 1.3, 0.3)));
+  lookM(ID(-3 + (t - T1[1]) * 4, 1.6, 6.5), ID(-2.4 + (t - T1[1]) * 4, 1.5, 5.8), ID(-6.5 + (t - T1[1]) * 4, 1.2, 2), ID(-6.5 + (t - T1[1]) * 4, 1.2, 2), u, 44, 40, t, 0.3); shadowR = 10; OV = popOV('DRIVERS', T1[1] + 0.05, T1[2], 0.5, 0.15, 110, '#ffd400'); }, { look: 'indday' });
+shot(T1[2], (t) => { const u = u01(t, T1[2], T1[3]); indSet('day'); COOK.visible = true; COOK.position.copy(ID(-3, 0.15, -5.6)); COOK.rotation.set(0, 0, 0); stand(vendor, ID(-3, 0.15, -6.3), 0, t, 'happy'); arm(vendor, 'Right', ID(-2.9, 1.25, -5.6).add(V(Math.sin(t * 5) * 0.08, 0, 0)));
+  lookM(ID(-1.6, 1.5, -2.6), ID(-1.9, 1.45, -2.9), ID(-3, 1.1, -5.8), ID(-3, 1.15, -5.8), u, 44, 40, t, 0.3); shadowR = 8;
+  OV = both((g, tt) => FXR.steam(ID(-3, 1.2, -5.6), tt), popOV('COOKS', T1[2] + 0.05, T1[3], 0.5, 0.15, 110, '#ffd400')); }, { look: 'indday' });
+shot(T1[3], (t) => { const u = u01(t, T1[3], T1[4]); site(t); lookM(CD(-12, 2, 12), CD(-8, 2.4, 10), CD(0, 3, -4), CD(0, 3.5, -5), u, 46, 44, t, 0.3); shadowR = 18;
+  OV = both(popOV('FACTORY HANDS', T1[3] + 0.05, WTi(1, 6) - 0.1, 0.5, 0.15, 96, '#ffd400'), cardOV('FAR FROM HOME', WTi(1, 6), L(2) - 0.05, 0.15, 100, '#ffffff')); }, { look: 'indday' });
+// 2. When the lockdown came, the work stopped overnight. So did the wages. : the gate shut; a worker with nothing
+const T2 = WTi(2, 8) - 0.15;
+shot(L(2), (t) => { const u = u01(t, L(2), T2); site(t, true); CON.gate.visible = true; stand(WALK[0], CD(0.8, 0, 11.4), Math.PI, t, 'worried'); stand(WALK[2], CD(-1.4, 0, 11.8), Math.PI + 0.3, t, 'sad');
+  lookM(CD(0.5, 1.6, 17), CD(0.3, 1.7, 15.5), CD(0, 1.5, 10), CD(0, 1.6, 10), u, 46, 42, t, 0.3); shadowR = 10;
+  OV = cardOV('WORK STOPPED', WTi(2, 5) - 0.1, T2, 0.13, 110, '#ff5a4a'); }, { look: 'indday', after: () => { CON.gate.visible = false; } });
+shot(T2, (t) => { const u = u01(t, T2, L(3)); site(t, true); CON.gate.visible = true; stand(WALK[0], CD(0.8, 0, 11.4), Math.PI - 0.4, t, 'sad'); WALK[0].root.updateMatrixWorld(true); const F = ROTF(WALK[0]), R = ROTL(WALK[0]);
+  arm(WALK[0], 'Right', chestP(WALK[0]).addScaledVector(F, 0.3).addScaledVector(R, -0.1).add(V(0, -0.15, 0))); arm(WALK[0], 'Left', chestP(WALK[0]).addScaledVector(F, 0.3).addScaledVector(R, 0.1).add(V(0, -0.15, 0)));
+  lookM(CD(-0.4, 1.35, 13.4), CD(-0.2, 1.35, 13.1), CD(0.8, 1.15, 11.4), CD(0.8, 1.2, 11.4), u, 40, 36, t, 0.3); shadowR = 6;
+  OV = both(fxSweat(WALK[0]), stampOV(['NO WAGES'], WTi(2, 11) - 0.1, L(3), 0.2)); }, { look: 'indday', after: () => { CON.gate.visible = false; } });
+// 3. With rent due and no food left, many decided to go home. : the rented room at night, then the bundle is tied
+const T3 = WTi(3, 7) - 0.1;
+function room(t, moods) { place(WALK[2], RD(-0.3, 0, 0.5), 0.2); sit(WALK[2], t, 0.1, 0, { legF: 0.35 }); place(WALK[1], RD(0.5, 0, 0.55), -0.3); sit(WALK[1], t, 0.1, 0, { legF: 0.3 }); place(kid, RD(0.15, 0, 0.95), Math.PI - 0.2); sit(kid, t, 0.08, 0, { legF: 0.2 });
+  face(WALK[2], moods[0]); face(WALK[1], moods[1]); face(kid, moods[2]); }
+shot(L(3), (t) => { const u = u01(t, L(3), T3); room(t, ['worried', 'sad', 'sad']); lookM(RD(1.5, 1.75, 1.45), RD(1.35, 1.65, 1.35), RD(-0.1, 0.55, 0.5), RD(-0.05, 0.5, 0.55), u, 56, 52, t, 0.2); shadowR = 5;
+  OV = both(cardOV('RENT DUE', WTi(3, 1) - 0.1, T3, 0.13, 110, '#ffffff'), cardOV('NO FOOD', WTi(3, 4) - 0.1, T3, 0.2, 110, '#ff5a4a')); }, { look: 'night' });
+shot(T3, (t) => { const u = u01(t, T3, L(4)); stand(WALK[2], RD(-0.2, 0, 0.4), 0.3, t, 'stern'); bundle(WALK[2], 0); stand(WALK[1], RD(0.6, 0, 0.5), -0.3, t, 'worried'); bundle(WALK[1], 1); stand(kid, RD(0.2, 0, 0.9), 0, t, 'worried');
+  lookM(RD(0.3, 1.3, 1.5), RD(0.25, 1.3, 1.45), RD(0.2, 1.0, 0.4), RD(0.2, 1.05, 0.4), u, 52, 50, t, 0.2); shadowR = 5;
+  OV = cardOV('GOING HOME', WTi(3, 9), L(4) - 0.05, 0.13, 110, '#ffd400'); }, { look: 'night' });
+// 4. But there were no trains, and no buses.
+shot(L(4), (t) => { const u = u01(t, L(4), L(5)); STR.notice.visible = false; STR.board.material.map = INBOARD; INBOARD.redraw(1);
+  lookM(SD4(-1.0, 1.9, 6.6), SD4(-0.6, 1.85, 6.0), SD4(0.2, 2.4, -3.5), SD4(0.3, 2.4, -3.5), u, 48, 46, t, 0.3); shadowR = 12;
+  OV = both(popOV('NO TRAINS', WTi(4, 4) - 0.1, L(5), 0.5, 0.14, 110, '#ffffff', '#e8141c'), popOV('NO BUSES', WTi(4, 7) - 0.1, L(5), 0.5, 0.23, 110, '#ffffff', '#e8141c')); }, { look: 'station', ...stationTV });
+// 5. On March 28th, thousands crowded Delhi's Anand Vihar bus terminal, hoping for a ride. : the crowd at the terminal
+const CROWD = [...WALK, famA, famB, vendor, student, nani, sweeper, ...pats];
+function crowd(t, push = 0) { CROWD.forEach((c, i) => { const row = i % 4, col = (i / 4) | 0, P = ISD(-9 + col * 1.15 + (row % 2) * 0.55 + push * 0.4, 0, 3.8 + row * 0.95);
+  stand(c, P, Math.PI + 0.15 * Math.sin(i * 2.1), t + i, i % 3 ? 'worried' : 'shock'); maskVis(c, i % 2 === 0); headLook(c, ISD(-6, 2.2, 1.5), 0.5);
+  if (i < 5) bundle(c, i); else if (i % 3 === 0) { c.root.updateMatrixWorld(true); arm(c, 'Right', headC(c).add(V(0, 0.35, 0)).addScaledVector(ROTF(c), 0.15)); } });
+  stand(kid, ISD(-5.2, 0, 7.6), Math.PI, t, 'worried'); stand(copI, ISD(-1.2, 0, 2.8), -Math.PI / 2 + 0.4, t, 'stern'); lathi(copI); }
+const T5 = WTi(5, 10) - 0.15;
+shot(L(5), (t) => { const u = u01(t, L(5), T5); crowd(t); lookM(ISD(6, 11, 18), ISD(3, 6.5, 14), ISD(-5, 1.6, 4), ISD(-5, 1.4, 4), u, 50, 48, t, 0.3); shadowR = 18;
+  OV = both(cardOV('MARCH 28, 2020', L(5) + 0.1, T5, 0.12, 92, '#ffd400'), cardOV('ANAND VIHAR, DELHI', WTi(5, 6) - 0.1, T5, 0.19, 84, '#ffffff'), cardOV('THOUSANDS', WTi(5, 3) - 0.1, T5, 0.26, 110, '#ff5a4a')); }, { look: 'indeve' });
+shot(T5, (t) => { const u = u01(t, T5, L(6)); crowd(t, u); lookM(ISD(-4, 1.7, 1.2), ISD(-4.4, 1.6, 1.6), ISD(-5, 1.5, 5), ISD(-5.5, 1.5, 5.5), u, 50, 46, t, 0.5); shadowR = 10;
+  OV = cardOV('HOPING FOR A BUS', T5 + 0.05, L(6) - 0.05, 0.13, 92, '#ffd400'); }, { look: 'indeve' });
+// 6. So they began to walk. Hundreds of kilometres, under a hot sun. : the highway
+const WALKERS = [WALK[0], WALK[2], WALK[4], WALK[6], WALK[5], WALK[1], WALK[3], WALK[7], famA, famB];
+function highway(t, z0 = -40, sp = 1.0, n = 10) { WALKERS.slice(0, n).forEach((w, i) => { const x = [-2.0, -2.7, -1.6, -2.4, -3.1, -1.9, -2.6, -3.3, -2.2, -1.5][i], zz = z0 + i * 3.1; walkAlong(w, [BD4(x, 0, zz), BD4(x, 0, zz - 80)], t * sp * 0.9, { k: 0.95 }); face(w, i % 3 ? 'worried' : 'sad'); maskVis(w, i % 2 === 0); if (i < 5) bundle(w, i); }); }
+const T6 = WTi(6, 5) - 0.15;
+shot(L(6), (t) => { const u = u01(t, L(6), T6); const tt = t - L(6); highway(tt); lookM(BD4(9, 9, -70), BD4(6, 5, -64), BD4(-2, 1, -44), BD4(-2, 1, -46), u, 46, 44, t, 0.3); shadowR = 20;
+  OV = cardOV('THEY BEGAN TO WALK', L(6) + 0.1, T6, 0.13, 92, '#ffd400'); }, { look: 'hot' });
+shot(T6, (t) => { const u = u01(t, T6, L(7)); const tt = t - L(6); highway(tt); const w = WALKERS[0]; w.root.updateMatrixWorld(true);
+  lookM(BD4(-0.6, 0.6, -45.5 - tt * 0.85), BD4(-0.8, 0.8, -46.5 - tt * 0.85), BD4(-2.0, 1.4, -40 - tt * 0.85), BD4(-2.0, 1.6, -40 - tt * 0.85), u, 50, 48, t, 0.4); shadowR = 10;
+  OV = both(hotHaze, fxSweat(w), cardOV('HUNDREDS OF KM', T6 + 0.05, L(7) - 0.05, 0.13, 110, '#ffd400'), cardOV('UNDER A HOT SUN', WTi(6, 8) - 0.1, L(7) - 0.05, 0.2, 80, '#ffffff')); }, { look: 'hot' });
+// 7. Fathers carried children on their shoulders, and mothers carried their homes on their heads.
+const T7 = WTi(7, 7) - 0.15;
+function family6(t) { const tt = t - L(7); walkAlong(WALK[2], [BD4(-2.2, 0, -50), BD4(-2.2, 0, -120)], tt * 0.8, { k: 0.85 }); face(WALK[2], 'stern'); shoulderKid(WALK[2], kid, t); face(kid, 'sleepy');
+  walkAlong(WALK[1], [BD4(-3.0, 0, -49.2), BD4(-3.0, 0, -119.2)], tt * 0.8, { k: 0.85 }); face(WALK[1], 'worried'); bundle(WALK[1], 1); maskVis(WALK[1], true); }
+shot(L(7), (t) => { const u = u01(t, L(7), T7); family6(t); const z = -50 - (t - L(7)) * 0.8; lookM(BD4(0.6, 1.5, z - 4.2), BD4(0.3, 1.6, z - 3.6), BD4(-2.4, 1.6, z), BD4(-2.4, 1.7, z), u, 46, 44, t, 0.4); shadowR = 8;
+  OV = both(hotHaze, cardOV('FATHERS CARRIED CHILDREN', L(7) + 0.1, T7, 0.13, 76, '#ffd400')); }, { look: 'hot' });
+shot(T7, (t) => { const u = u01(t, T7, L(8)); family6(t); const z = -50 - (t - L(7)) * 0.8 + 0.8; lookM(BD4(-4.6, 1.5, z - 2.6), BD4(-4.4, 1.6, z - 2.2), BD4(-3.0, 1.5, z), BD4(-3.0, 1.6, z), u, 44, 40, t, 0.4); shadowR = 8;
+  OV = both(hotHaze, fxSweat(WALK[1]), cardOV('MOTHERS CARRIED THEIR HOMES', T7 + 0.05, L(8) - 0.05, 0.13, 70, '#ffd400')); }, { look: 'hot' });
+// 8. On May 1st, special Shramik trains finally began carrying workers home. : the platform, a queue in circles, the banner
+function queue(t) { [WALK[0], WALK[2], WALK[4], WALK[6], WALK[1], WALK[3], famB, WALK[5]].forEach((c, i) => { stand(c, LD6(-1.6 + i * 1.3, 0.9, -3.0), -Math.PI / 2, t + i, i % 3 ? 'neutral' : 'happy'); maskVis(c, true); if (i < 5) bundle(c, i); }); stand(copI, LD6(-3.2, 0.9, -4.2), Math.PI / 2 + 0.6, t, 'stern'); }
+const T8 = WTi(8, 4) - 0.15;
+shot(L(8), (t) => { const u = u01(t, L(8), T8); queue(t); TRAIN.visible = true; TRAIN.position.copy(LD6(-1.2, 0, 0)); lookM(LD6(17, 4.2, -10), LD6(13, 3.2, -8.5), LD6(2, 1.8, -2.5), LD6(1, 1.8, -2.5), u, 48, 46, t, 0.3); shadowR = 16;
+  OV = cardOV('MAY 1, 2020', L(8) + 0.1, L(9) - 0.05, 0.12, 100, '#ffd400'); }, { look: 'indday' });
+shot(T8, (t) => { const u = u01(t, T8, L(9)); queue(t); TRAIN.visible = true; TRAIN.position.copy(LD6(-1.2, 0, 0)); lookM(LD6(7, 1.8, 1.6), LD6(6, 1.8, 1.3), LD6(-1, 2.2, -4), LD6(-0.5, 2.2, -4), u, 50, 48, t, 0.3); shadowR = 12;
+  OV = both(cardOV('MAY 1, 2020', L(8) + 0.1, L(9) - 0.05, 0.12, 100, '#ffd400'), cardOV('SHRAMIK SPECIAL TRAINS', T8 + 0.05, L(9) - 0.05, 0.19, 80, '#ffffff')); }, { look: 'indday' });
+// 9. But a week later, near Aurangabad, 16 exhausted workers asleep on a railway track were killed by a goods train. : the empty track at dawn, rotis on the sleepers
+const T9 = WTi(9, 6) - 0.15;
+shot(L(9), (t) => { const u = u01(t, L(9), T9); RLY.roti.visible = true; RLY.roti.position.copy(LD6(70, 0, 0)); lookM(LD6(52, 0.7, 0.2), LD6(56, 0.65, 0.15), LD6(80, 0.6, 0), LD6(80, 0.5, 0), u, 44, 42, t, 0.2); shadowR = 12;
+  OV = both(cardOV('MAY 8, 2020', L(9) + 0.1, L(10) - 0.05, 0.12, 100, '#ffffff'), cardOV('NEAR AURANGABAD', WTi(9, 4) - 0.1, L(10) - 0.05, 0.19, 84, '#ffd400')); }, { look: 'dawn' });
+shot(T9, (t) => { const u = u01(t, T9, L(10)); RLY.roti.visible = true; RLY.roti.position.copy(LD6(70, 0, 0)); lookM(LD6(68.4, 1.4, 2.4), LD6(68.8, 1.1, 2.0), LD6(70, 0.2, 0.2), LD6(70.1, 0.2, 0.3), u, 40, 38, t, 0.15); shadowR = 5;
+  OV = both(cardOV('MAY 8, 2020', L(9) + 0.1, L(10) - 0.05, 0.12, 100, '#ffffff'), cardOV('16 WORKERS KILLED', WTi(9, 14) - 0.2, L(10) - 0.05, 0.19, 96, '#ff5a4a')); }, { look: 'dawn' });
+// 10. And 15-year-old Jyoti Kumari cycled her injured father 1,200 kilometres, all the way home to Bihar.
+const T10 = [L(10), WTi(10, 4) - 0.15, WTi(10, 8) - 0.15, L(11)];
+const jyoti = WALK[5], dad = WALK[6];
+const bikeAt = (t) => { const s = (t - L(10)) * 3.2; return BD4(1.4, 0, -40 - s); };
+shot(T10[0], (t) => { const u = u01(t, T10[0], T10[1]); const P = bikeAt(t); ride(jyoti, dad, P, Math.PI, t, 3.2); face(jyoti, 'stern'); face(dad, 'worried');
+  lookM(P.clone().add(V(-3.2, 1.3, -2.4)), P.clone().add(V(-2.8, 1.25, -1.6)), P.clone().add(V(0, 0.9, 0)), P.clone().add(V(0, 0.95, 0)), u, 44, 42, t, 0.3); shadowR = 8;
+  OV = both(cardOV('JYOTI KUMARI', L(10) + 0.4, T10[1], 0.13, 110, '#ffd400'), cardOV('AGE 15', WTi(10, 1), T10[1], 0.2, 80, '#ffffff')); }, { look: 'hot' });
+shot(T10[1], (t) => { const u = u01(t, T10[1], T10[2]); const P = bikeAt(t); ride(jyoti, dad, P, Math.PI, t, 3.2); face(jyoti, 'stern'); face(dad, 'sad');
+  lookM(P.clone().add(V(0.6, 1.2, -4.6)), P.clone().add(V(0.4, 1.15, -3.8)), P.clone().add(V(0, 1.0, 0)), P.clone().add(V(0, 1.0, 0)), u, 44, 42, t, 0.3); shadowR = 8;
+  OV = both(hotHaze, fxSweat(jyoti), cardOV('HER INJURED FATHER', WTi(10, 5) - 0.1, T10[2], 0.13, 90, '#ffd400')); }, { look: 'hot' });
+shot(T10[2], (t) => { const u = u01(t, T10[2], T10[3]); const P = bikeAt(t); ride(jyoti, dad, P, Math.PI, t, 3.2); face(jyoti, 'happy'); face(dad, 'neutral');
+  lookM(P.clone().add(V(8, 7, 9)), P.clone().add(V(6, 5, 8)), P.clone().add(V(0, 0.8, -2)), P.clone().add(V(0, 0.8, -3)), u, 46, 44, t, 0.3); shadowR = 12;
+  OV = (g, tt) => FXR.mapCard(tt - T10[2], { life: T10[3] - T10[2] + 0.1, title: '1,200 KM', y: 0.33, pins: [{ x: 0.22, y: 0.42, label: 'GURUGRAM' }, { x: 0.8, y: 0.62, label: 'DARBHANGA, BIHAR' }], route: [0, 1] }); }, { look: 'hot' });
+// 11. The Shramik trains carried more than 6 million people. : the train runs through the fields
+shot(L(11), (t) => { const u = u01(t, L(11), L(12)); TRAIN.visible = true; TRAIN.position.copy(LD6(150 + (t - L(11)) * 9, 0, 0));
+  lookM(LD6(130, 5, 26), LD6(140, 4, 22), LD6(140, 2, 0), LD6(152, 2, 0), u, 46, 44, t, 0.3); shadowR = 24;
+  OV = countOV(6, WTi(11, 3), (n, k) => n + ' MILLION' + (k >= 1 ? '+' : ''), 0.14, 130, '#ffd400', 'CARRIED HOME', 0.21, 0, 0.8); }, { look: 'indday' });
+// 12. In all, over 10 million workers went back to their home states. : a village hut; grandmother runs to meet them
+shot(L(12), (t) => { const u = u01(t, L(12), L(13)); HUT.visible = true; const tt = t - L(12);
+  walkAlong(WALK[2], [BD4(0.5, 0, -116.5), BD4(4.2, 0, -118.6)], Math.min(tt * 1.0, 4.0)); face(WALK[2], 'happy'); bundle(WALK[2], 0); walkAlong(WALK[1], [BD4(0.2, 0, -118.5), BD4(3.8, 0, -119.8)], Math.min(tt * 1.0, 3.6)); face(WALK[1], 'happy');
+  walkAlong(kid, [BD4(0.8, 0, -119.4), BD4(4.6, 0, -120.2)], Math.min(tt * 1.3, 3.6), { k: 1.3 }); face(kid, 'laugh');
+  stand(nani, BD4(5.4, 0, -120.3), -Math.PI / 2, t, 'happy'); armsOut(nani, ease(clamp(tt / 0.8)));
+  lookM(BD4(-1.5, 1.6, -125), BD4(-1.0, 1.5, -124), BD4(4.5, 1.2, -119.5), BD4(4.8, 1.2, -119.8), u, 48, 46, t, 0.3); shadowR = 10;
+  OV = both(countOV(10, WTi(12, 2), (n, k) => n + ' MILLION' + (k >= 1 ? '+' : ''), 0.13, 130, '#ffd400', 'WENT HOME', 0.2, 0, 0.8), (g, tt2) => FXR.sparkle(headC(kid).add(V(0, 0.3, 0)), tt2 - L(12) - 1.6)); }, { look: 'rural' });
+// 13. Their long walk became one of the defining images of the pandemic. : a long line against the sunset, crane up
+shot(L(13), (t) => { const u = u01(t, L(13), L(14)); highway(t - L(13), -60, 0.9, 10); lookM(BD4(2, 0.8, -94), BD4(5, 6, -100), BD4(-2, 1.4, -66), BD4(-2, 2, -66), u, 44, 50, t, 0.3); shadowR = 20;
+  OV = cardOV('THE LONG WALK HOME', WTi(13, 1), L(14) - 0.05, 0.13, 100, '#ffd400'); }, { look: 'rural' });
+// 14. Back in the cities, everyone else was learning a whole new way to live... : the night street, every window lit; next-episode card
+shot(L(NEXT), (t) => { const u = u01(t, L(NEXT), L(CTA)); indSet('night'); lookM(ID(-6, 2, 5), ID(-12, 14, 14), ID(0, 6, -7), ID(2, 4, -5), u, 46, 50, t, 0.3); shadowR = 20;
+  OV = both(cardOV('NEXT EPISODE', L(NEXT) + 0.3, L(CTA), 0.13, 60, '#ffffff'), cardOV(NEXT_TITLE, L(NEXT) + 0.5, L(CTA), 0.19, 96, '#ffd400')); }, { look: 'indnight' });
+}
+
+// ================= EPISODE 7: LIFE INSIDE THE LOCKDOWN (April–May 2020) =================
+if (EP === '07') {
+PROPS.push(...BUILD);
+const KD7 = (x, y, z) => V(KER.x + x, y, KER.z + z), RD7 = (x, y, z) => V(RM.x + x, y, RM.z + z);
+// 2D stick face for screens
+const sface = (g, cx, cy, r, o = {}) => { g.save(); g.translate(cx, cy); g.fillStyle = o.bg || '#ffffff'; g.strokeStyle = '#141216'; g.lineWidth = r * 0.08; g.beginPath(); g.arc(0, 0, r, 0, 7); g.fill(); g.stroke();
+  if (o.hair) { g.fillStyle = o.hair; g.beginPath(); g.arc(0, -r * 0.1, r * 1.0, Math.PI * 1.05, Math.PI * 1.95); g.fill(); if (o.bun) { g.beginPath(); g.arc(0, -r * 1.05, r * 0.32, 0, 7); g.fill(); } }
+  g.fillStyle = '#141216'; for (const sd of [-1, 1]) { g.beginPath(); g.ellipse(sd * r * 0.32, -r * 0.05, r * 0.1, r * 0.14, 0, 0, 7); g.fill(); }
+  g.lineWidth = r * 0.09; g.lineCap = 'round'; g.beginPath(); if (o.open) { g.fillStyle = '#7a1a1a'; g.ellipse(0, r * 0.42, r * 0.22, r * 0.16, 0, 0, 7); g.fill(); } else { g.arc(0, r * 0.25, r * 0.3, 0.3, Math.PI - 0.3); g.stroke(); } g.restore(); };
+const phoneScreen = (draw) => canvasTex(360, 720, (g, w, h) => draw(g, w, h));
+const CLASS = phoneScreen((g, w, h) => { g.fillStyle = '#1e2024'; g.fillRect(0, 0, w, h); g.fillStyle = '#2a6ae0'; g.fillRect(0, 0, w, 64); g.fillStyle = '#fff'; g.font = '26px InterB'; g.fillText('ONLINE CLASS · MATHS', 16, 42);
+  g.fillStyle = '#e8eef4'; g.fillRect(12, 80, w - 24, 300); g.fillStyle = '#2a4a3a'; g.fillRect(150, 100, 190, 150); g.fillStyle = '#fff'; g.font = '40px Anton'; g.fillText('2 + 2 = ?', 168, 190); sface(g, 80, 220, 52, { hair: '#2a2420', open: true }); g.fillStyle = '#141216'; g.font = '20px InterB'; g.fillText('Teacher', 24, 360);
+  const N = ['Ravi', 'Priya', 'Arjun', 'Meena', 'Sam', 'Anu']; N.forEach((n, i) => { const x = 12 + (i % 2) * ((w - 36) / 2 + 12), y = 396 + (i / 2 | 0) * 98; g.fillStyle = ['#3a4a6a', '#5a3a4a', '#3a5a4a'][i % 3]; g.fillRect(x, y, (w - 36) / 2, 88); sface(g, x + 40, y + 46, 28, { hair: '#1a1412', bun: i % 2 === 1 }); g.fillStyle = '#fff'; g.font = '18px InterB'; g.fillText(n, x + 80, y + 52); });
+  g.fillStyle = '#d81c1c'; g.beginPath(); g.arc(w / 2, h - 34, 22, 0, 7); g.fill(); });
+const CALL = phoneScreen((g, w, h) => { const gr = g.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, '#d8c8a8'); gr.addColorStop(1, '#a88a68'); g.fillStyle = gr; g.fillRect(0, 0, w, h); g.fillStyle = '#e8d8c0'; g.fillRect(40, 60, 120, 160);
+  g.fillStyle = '#8a3a6a'; g.beginPath(); g.ellipse(w / 2, h * 0.86, 170, 150, 0, Math.PI, 0); g.fill(); sface(g, w / 2, h * 0.45, 120, { hair: '#d8d4d0', bun: true, open: true }); g.fillStyle = '#fff'; g.font = '26px InterB'; g.textAlign = 'center'; g.fillText('Paati · 00:42', w / 2, 40);
+  g.fillStyle = '#2a3a5a'; g.fillRect(w - 110, h - 210, 96, 140); sface(g, w - 62, h - 140, 30, { hair: '#4a2a18', bun: true }); g.fillStyle = '#d81c1c'; g.beginPath(); g.arc(w / 2, h - 40, 26, 0, 7); g.fill(); });
+const SETU = phoneScreen((g, w, h) => { g.fillStyle = '#f4f6f8'; g.fillRect(0, 0, w, h); g.fillStyle = '#1e5aa8'; g.fillRect(0, 0, w, 70); g.fillStyle = '#fff'; g.font = '30px Anton'; g.fillText('AAROGYA SETU', 18, 48);
+  g.save(); g.translate(w / 2, 220); g.fillStyle = '#2aa84a'; g.beginPath(); g.moveTo(0, -100); g.lineTo(80, -66); g.lineTo(72, 30); g.quadraticCurveTo(40, 90, 0, 110); g.quadraticCurveTo(-40, 90, -72, 30); g.lineTo(-80, -66); g.closePath(); g.fill();
+  g.strokeStyle = '#fff'; g.lineWidth = 16; g.lineCap = 'round'; g.beginPath(); g.moveTo(-34, 4); g.lineTo(-8, 34); g.lineTo(40, -26); g.stroke(); g.restore();
+  g.fillStyle = '#e4f6e8'; g.fillRect(20, 360, w - 40, 110); g.fillStyle = '#1a7a3a'; g.font = '40px Anton'; g.textAlign = 'center'; g.fillText('YOU ARE SAFE', w / 2, 420); g.font = '20px InterB'; g.fillText('No contact with a COVID-19 case', w / 2, 452);
+  g.fillStyle = '#1e5aa8'; g.fillRect(40, 520, w - 80, 56); g.fillRect(40, 594, w - 80, 56); g.fillStyle = '#fff'; g.font = '22px InterB'; g.fillText('SELF ASSESSMENT', w / 2, 556); g.fillText('STAY HOME · STAY SAFE', w / 2, 630); });
+const MEET = canvasTex(1024, 640, (g, w, h) => { g.fillStyle = '#1e2024'; g.fillRect(0, 0, w, h); ['Boss', 'Neha', 'Kiran', 'Rahul', 'Divya', 'You'].forEach((n, i) => { const x = 16 + (i % 3) * 336, y = 16 + (i / 3 | 0) * 290; g.fillStyle = ['#3a4a6a', '#5a3a4a', '#3a5a4a', '#5a4a3a', '#4a3a5a', '#2a5a6a'][i]; g.fillRect(x, y, 320, 274);
+  sface(g, x + 160, y + 130, 72, { hair: '#1a1412', bun: i % 2 === 1, open: i === 0 }); g.fillStyle = '#fff'; g.font = '24px InterB'; g.fillText(n, x + 12, y + 260); }); });
+const LAPTOP = new THREE.Group(); { box(0.42, 0.02, 0.3, std('#2a2a2e', 0.4, 0.5), 0, 0.01, 0, LAPTOP); const lid = new THREE.Group(); lid.position.set(0, 0.02, -0.15); lid.rotation.x = -0.25; LAPTOP.add(lid); box(0.42, 0.28, 0.012, std('#2a2a2e', 0.4, 0.5), 0, 0.14, 0, lid); screen(lid, 0.39, 0.25, MEET, 0, 0.14, 0.008, 0, 1.05); scene.add(LAPTOP); PROPS.push(LAPTOP); }
+const SCISS = new THREE.Group(); { for (const s of [-1, 1]) { const b = new THREE.Mesh(new THREE.BoxGeometry(0.012, 0.012, 0.16), std('#c8ccd0', 0.2, 0.9)); b.rotation.y = s * 0.25; SCISS.add(b); const r = new THREE.Mesh(new THREE.TorusGeometry(0.025, 0.007, 6, 12), std('#d81c1c')); r.position.set(s * 0.02, 0, 0.1); r.rotation.x = Math.PI / 2; SCISS.add(r); } scene.add(SCISS); PROPS.push(SCISS); }
+const CARROM = new THREE.Group(); { const b = D.batch({ r: 0.5 }); b.box(0.9, 0.04, 0.9, '#e8c890', 0, 0.06, 0); for (const [x, z, w, d] of [[0, 0.47, 0.98, 0.06], [0, -0.47, 0.98, 0.06], [0.47, 0, 0.06, 0.98], [-0.47, 0, 0.06, 0.98]]) b.box(w, 0.07, d, '#3a2210', x, 0.07, z);
+  for (const [x, z] of [[0.4, 0.4], [-0.4, 0.4], [0.4, -0.4], [-0.4, -0.4]]) b.add(new THREE.CylinderGeometry(0.035, 0.035, 0.01, 12), '#141414', x, 0.085, z); const r = rng(5); for (let i = 0; i < 12; i++) b.add(new THREE.CylinderGeometry(0.022, 0.022, 0.012, 12), i === 0 ? '#c41c1c' : i % 2 ? '#f4ead8' : '#2a1a10', (r() - 0.5) * 0.5, 0.088, (r() - 0.5) * 0.5);
+  CARROM.add(b.mesh()); scene.add(CARROM); PROPS.push(CARROM); }
+const BASKET = new THREE.Group(); { const b = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.16, 0.26, 14, 1, true), new THREE.MeshStandardMaterial({ color: '#b88a4a', roughness: 0.9, side: THREE.DoubleSide })); BASKET.add(b); const bot = new THREE.Mesh(new THREE.CircleGeometry(0.16, 14), std('#a87a3a')); bot.rotation.x = -Math.PI / 2; bot.position.y = -0.13; BASKET.add(bot);
+  const veg = D.batch({ r: 0.7 }); for (let i = 0; i < 6; i++) veg.add(new THREE.SphereGeometry(0.06, 8, 6), ['#d83a2a', '#2a8a3a', '#e8c040'][i % 3], (i % 3 - 1) * 0.08, 0.08, ((i / 3) | 0) * 0.08 - 0.04); BASKET.add(veg.mesh()); scene.add(BASKET); PROPS.push(BASKET); }
+const ROPE = new THREE.Mesh(new THREE.CylinderGeometry(0.008, 0.008, 1, 5), std('#d8c8a0')); scene.add(ROPE); PROPS.push(ROPE);
+const GLASS = new THREE.Group(); { const gl = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.042, 0.13, 16), new THREE.MeshStandardMaterial({ color: '#f4ead8', roughness: 0.3 })); GLASS.add(gl); const top = new THREE.Mesh(new THREE.CylinderGeometry(0.052, 0.05, 0.04, 16), std('#b8742a', 0.8)); top.position.y = 0.075; GLASS.add(top); scene.add(GLASS); PROPS.push(GLASS); }
+const NOTE = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.01, 0.16), std('#f4f0e4', 0.9)); scene.add(NOTE); PROPS.push(NOTE);
+// PPE: hood, face shield, blue gloves on the doctor (made once, shown only in the last shot)
+const PPE = []; { const m = SR.toon('#f4f6f8', { rim: 0.4 }); const hood = new THREE.Mesh(new THREE.SphereGeometry(0.33, 24, 14, 0, 6.3, 0, Math.PI * 0.62), m); addInk(hood, 1.04); doc.head.add(hood); hood.rotation.x = -0.2; PPE.push(hood);
+  const sh = new THREE.Mesh(new THREE.SphereGeometry(0.36, 24, 12, Math.PI / 2 - 0.9 + Math.PI, 1.8, Math.PI * 0.25, Math.PI * 0.42), new THREE.MeshStandardMaterial({ color: '#d8f0ff', transparent: true, opacity: 0.28, roughness: 0.05, side: THREE.DoubleSide })); sh.rotation.y = Math.PI; doc.head.add(sh); PPE.push(sh);
+  PPE.forEach(p => (p.visible = false)); }
+const ppeOn = (on) => { PPE.forEach(p => (p.visible = on)); };
+const phoneOV = (tex, t0, t1, y = 0.12) => (g, tt) => { if (tt < t0 || tt > t1) return; const S = S2(), a = clamp((tt - t0) / 0.25) * clamp((t1 - tt) / 0.2), pw = 470 * S, ph = 940 * S, x = (WW - pw) / 2, yy = HH * y + (1 - ease((tt - t0) / 0.3)) * 160 * S; g.save(); g.globalAlpha = 0.45 * a; g.fillStyle = '#000'; g.fillRect(0, 0, WW, HH); g.globalAlpha = a;
+  g.fillStyle = '#141416'; g.beginPath(); g.roundRect(x - 20 * S, yy - 20 * S, pw + 40 * S, ph + 40 * S, 54 * S); g.fill(); g.drawImage(tex.image, x, yy, pw, ph); g.restore(); };
+function holdPhone(c, tex, t, mood = 'neutral') { c.root.updateMatrixWorld(true); const F = ROTF(c), R = ROTL(c), ph = chestP(c).addScaledVector(F, 0.3).add(V(0, 0.12, 0)); arm(c, 'Right', ph.clone().addScaledVector(R, -0.05).add(V(0, -0.07, 0))); arm(c, 'Left', ph.clone().addScaledVector(R, 0.06).add(V(0, -0.08, 0)));
+  headLook(c, ph, 0.8); PHONE.visible = true; PHONE.scr.material.map = tex; PHONE.position.copy(ph).addScaledVector(F, 0.02); PHONE.lookAt(headC(c)); face(c, mood); }
+const phoneAfter = { after: () => { PHONE.scr.material.map = phoneTex; } };
+const famRoom = (t, moods = ['happy', 'happy', 'happy', 'happy']) => { stand(famA, AD4(0.8, 0, 0.2), -Math.PI / 2 - 0.3, t, moods[0]); stand(famB, AD4(-0.1, 0, 1.7), -0.6 - Math.PI / 2, t, moods[1]); place(kid, AD4(-0.62, 0, 0.8), -Math.PI / 2); sit(kid, t, 0.42, 0, { legF: 0.3 }); face(kid, moods[2]); place(nani, AD4(-0.62, 0, 0.2), -Math.PI / 2 + 0.2); sit(nani, t, 0.42, 0, { legF: 0.35 }); face(nani, moods[3]); };
+const T0b = WTi(0, 6) - 0.15;
+// 0. April 2020. For most of India, home had become the whole world. : street → inside one flat
+shot(0, (t) => { const u = u01(t, 0, T0b); indSet('day'); const p = INB[16]; stand(famB, p.clone().add(V(-0.2, 0, -0.05)), 0, t, 'neutral'); lookM(ID(-4, 1.6, 4.5), ID(-2, 3.2, 3.2), ID(0, 6, -6.6), ID(0, 7, -6.6), u, 48, 44, t, 0.3); shadowR = 14;
+  OV = baseCards(7, 'INDIA', 'APRIL 2020'); }, { look: 'indday', xf: 0 });
+shot(T0b, (t) => { const u = u01(t, T0b, L(1)); famRoom(t); lookM(AD4(3.0, 2.0, 2.2), AD4(2.6, 1.8, 1.9), AD4(-0.4, 0.9, 0.7), AD4(-0.4, 0.9, 0.7), u, 52, 48, t, 0.3); shadowR = 7;
+  OV = cardOV('HOME = THE WHOLE WORLD', T0b + 0.05, L(1) - 0.05, 0.13, 84, '#ffd400'); }, { look: 'night' });
+// 1. Offices moved to kitchen tables. Work from home became normal. : dad on a video meeting at the desk
+const T1 = WTi(1, 5) - 0.15;
+function wfh(t) { place(famA, AD4(1.9, 0, -1.55), Math.PI); sit(famA, t, 0.45, 0, { legF: 0.32 }); face(famA, Math.sin(t * 4) > 0 ? 'stern' : 'neutral'); famA.root.updateMatrixWorld(true); arm(famA, 'Right', AD4(1.98, 0.8, -2.0)); arm(famA, 'Left', AD4(1.78, 0.8, -2.0));
+  LAPTOP.visible = true; LAPTOP.position.copy(AD4(1.9, 0.77, -2.2)); LAPTOP.rotation.set(0, 0, 0); STOOL.visible = true; STOOL.position.copy(AD4(1.9, 0, -1.5)); }
+shot(L(1), (t) => { const u = u01(t, L(1), T1); wfh(t); const k = (t - L(1)) * 1.6; walkAlong(kid, [AD4(-1.5, 0, -0.3), AD4(1.5, 0, -0.3)], k % 3, { k: 1.4 }); face(kid, 'laugh');
+  lookM(AD4(0.4, 1.6, 1.2), AD4(0.6, 1.5, 0.8), AD4(1.9, 0.95, -1.9), AD4(1.9, 1.0, -2.0), u, 48, 44, t, 0.3); shadowR = 6;
+  OV = cardOV('OFFICE → KITCHEN TABLE', L(1) + 0.1, T1, 0.13, 84, '#ffd400'); }, { look: 'office' });
+shot(T1, (t) => { const u = u01(t, T1, L(2)); wfh(t); lookM(AD4(2.25, 1.22, -1.35), AD4(2.15, 1.18, -1.45), AD4(1.9, 0.92, -2.25), AD4(1.9, 0.92, -2.25), u, 42, 38, t, 0.2); shadowR = 4;
+  OV = cardOV('WORK FROM HOME', T1 + 0.05, L(2) - 0.05, 0.13, 110, '#ffd400'); }, { look: 'office' });
+// 2. Schools shut, and classes moved online, often on one family phone. : the child on the sofa with the phone
+const T2 = WTi(2, 3) - 0.15;
+const kidPhone = (t, mood) => { place(kid, AD4(-0.62, 0, 0.8), -Math.PI / 2); sit(kid, t, 0.42, 0, { legF: 0.3 }); holdPhone(kid, CLASS, t, mood); };
+shot(L(2), (t) => { const u = u01(t, L(2), T2); kidPhone(t, 'neutral'); lookM(AD4(0.6, 1.0, 1.9), AD4(0.4, 0.95, 1.6), AD4(-0.62, 0.75, 0.8), AD4(-0.62, 0.8, 0.8), u, 46, 42, t, 0.3); shadowR = 5;
+  OV = cardOV('SCHOOLS SHUT', L(2) + 0.1, T2, 0.13, 110, '#ff5a4a'); }, { look: 'office', ...phoneAfter });
+shot(T2, (t) => { const u = u01(t, T2, L(3)); kidPhone(t, 'stern'); lookM(AD4(0.2, 0.95, 1.3), AD4(0.1, 0.92, 1.15), AD4(-0.62, 0.8, 0.8), AD4(-0.62, 0.8, 0.8), u, 44, 40, t, 0.3); shadowR = 5;
+  OV = both(phoneOV(CLASS, T2 + 0.05, L(3), 0.1), cardOV('ONLINE CLASSES', T2 + 0.05, L(3) - 0.05, 0.06, 90, '#ffd400')); }, { look: 'office', ...phoneAfter });
+// 3. But millions of children had no phone, and no internet at all. : a village child with a notebook on the veranda
+shot(L(3), (t) => { const u = u01(t, L(3), L(4)); place(WALK[5], KD7(0.6, 0.3, -2.2), 0); sit(WALK[5], t, 0.6, 0.3, { legF: 0.3, noArms: true }); face(WALK[5], 'sad'); WALK[5].root.updateMatrixWorld(true); const F = ROTF(WALK[5]);
+  const np = SR.wp(WALK[5].bone('Hips')).addScaledVector(F, 0.3).add(V(0, 0.12, 0)); NOTE.visible = true; NOTE.position.copy(np); arm(WALK[5], 'Right', np.clone().add(V(-0.05, 0.03, 0))); arm(WALK[5], 'Left', np.clone().add(V(0.08, 0.02, 0)));
+  lookM(KD7(1.6, 1.0, 1.4), KD7(1.4, 0.95, 0.9), KD7(0.6, 0.75, -2.2), KD7(0.6, 0.8, -2.2), u, 46, 42, t, 0.3); shadowR = 8;
+  OV = both(popOV('NO PHONE', WTi(3, 5) - 0.05, L(4), 0.5, 0.13, 100, '#ffffff', '#e8141c'), popOV('NO INTERNET', WTi(3, 8) - 0.05, L(4), 0.5, 0.22, 100, '#ffffff', '#e8141c')); }, { look: 'kerala' });
+// 4. Masks became part of every outfit. : the street, everyone masked, in every colour
+shot(L(4), (t) => { const u = u01(t, L(4), L(5)); indSet('day'); indWalk(t, 8, { mask: true, off: 6 - L(4) * 1.1 }); WALK.forEach(w => maskVis(w, true)); lookM(ID(5, 1.6, -1.8), ID(3.5, 1.5, -2.0), ID(-8, 1.1, -5.9), ID(-9, 1.1, -5.9), u, 46, 42, t, 0.4); shadowR = 14;
+  OV = cardOV('MASKS ON', L(4) + 0.1, L(5) - 0.05, 0.13, 130, '#ffd400'); }, { look: 'indday' });
+// 5. Washing hands with soap, for 20 seconds, became a daily ritual. : rubbing hands, bubbles, a 20 second timer
+const bubbles = (g, t, cx, cy) => { const S = S2(); for (let i = 0; i < 14; i++) { const ph = (t * 0.5 + i / 14) % 1, x = cx + Math.sin(i * 2.3 + t) * 140 * S, y = cy - ph * 360 * S, r = (14 + (i % 4) * 8) * S; g.save(); g.globalAlpha = Math.sin(ph * Math.PI) * 0.85; g.strokeStyle = '#bfe8ff'; g.lineWidth = 4 * S; g.fillStyle = 'rgba(220,245,255,0.35)'; g.beginPath(); g.arc(x, y, r, 0, 7); g.fill(); g.stroke(); g.fillStyle = '#ffffff'; g.beginPath(); g.arc(x - r * 0.35, y - r * 0.35, r * 0.2, 0, 7); g.fill(); g.restore(); } };
+const timer20 = (t0) => (g, t) => { if (t < t0) return; const S = S2(), k = clamp((t - t0) / 3.4), a = clamp((t - t0) / 0.2); g.save(); g.globalAlpha = a; g.translate(WW / 2, HH * 0.2); g.scale(S, S); g.lineWidth = 18; g.strokeStyle = 'rgba(0,0,0,0.5)'; g.beginPath(); g.arc(0, 0, 110, 0, 7); g.stroke();
+  g.strokeStyle = '#2aa8e0'; g.beginPath(); g.arc(0, 0, 110, -Math.PI / 2, -Math.PI / 2 + k * Math.PI * 2); g.stroke(); g.fillStyle = '#ffffff'; g.font = '110px Anton'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.lineWidth = 12; g.strokeStyle = 'rgba(0,0,0,0.85)'; const s = String(Math.min(20, Math.round(k * 20))); g.strokeText(s, 0, 4); g.fillText(s, 0, 4);
+  g.font = '50px Anton'; g.strokeText('SECONDS', 0, 170); g.fillStyle = '#ffd400'; g.fillText('SECONDS', 0, 170); g.restore(); };
+shot(L(5), (t) => { const u = u01(t, L(5), L(6)); stand(famB, AD4(1.2, 0, 0.6), Math.PI / 2 + 0.2, t, 'happy'); famB.root.updateMatrixWorld(true); const F = ROTF(famB), R = ROTL(famB), c0 = chestP(famB).addScaledVector(F, 0.3).add(V(0, -0.05, 0)), a = t * 9;
+  arm(famB, 'Right', c0.clone().addScaledVector(R, -0.03 + Math.sin(a) * 0.04).add(V(0, Math.cos(a) * 0.03, 0))); arm(famB, 'Left', c0.clone().addScaledVector(R, 0.03 - Math.sin(a) * 0.04).add(V(0, -Math.cos(a) * 0.03, 0)));
+  lookM(AD4(2.9, 1.25, 0.9), AD4(2.7, 1.25, 0.8), AD4(1.2, 1.0, 0.6), AD4(1.2, 1.0, 0.6), u, 46, 42, t, 0.3); shadowR = 5; camera.updateMatrixWorld(true); const [hx, hy] = toScr4(c0);
+  OV = both((g, tt) => bubbles(g, tt, hx, hy), timer20(WTi(5, 4) - 0.2), cardOV('SOAP + WATER', L(5) + 0.1, WTi(5, 4) - 0.2, 0.13, 100, '#ffd400')); }, { look: 'office' });
+// 6. With salons shut, families learned to cut each other's hair. : dad trims the child's hair; snips of hair fly
+shot(L(6), (t) => { const u = u01(t, L(6), L(7)); STOOL.visible = true; STOOL.position.copy(AD4(0.9, 0, 0.9)); place(kid, AD4(0.9, 0, 0.9), Math.PI / 2 + 0.3); sit(kid, t, 0.55, 0, { legF: 0.3 }); face(kid, u < 0.5 ? 'worried' : 'shock');
+  stand(famA, AD4(0.6, 0, 0.45), 0.6, t, 'stern'); famA.root.updateMatrixWorld(true); const hp = headC(kid).add(V(-0.08 + Math.sin(t * 3) * 0.06, 0.16, 0)); arm(famA, 'Right', hp); arm(famA, 'Left', headC(kid).add(V(0.1, 0.05, -0.15)));
+  SCISS.visible = true; SCISS.position.copy(hp).add(V(0, 0.02, 0)); SCISS.rotation.set(0, t * 0.5, 0); SCISS.children.forEach((c, i) => { if (i % 2 === 0) c.rotation.y = (i ? 1 : -1) * (0.15 + Math.abs(Math.sin(t * 12)) * 0.25); });
+  lookM(AD4(2.6, 1.3, 1.7), AD4(2.3, 1.25, 1.5), AD4(0.85, 0.95, 0.8), AD4(0.85, 1.0, 0.8), u, 46, 42, t, 0.3); shadowR = 5;
+  OV = both((g, tt) => { for (let k = 0; k < 4; k++) FXR.puffs(headC(kid).add(V(0, 0.2, 0)), (tt - L(6) + k * 0.25) % 1.0, { life: 0.8 }); }, cardOV('SALONS SHUT', L(6) + 0.1, WTi(6, 3) - 0.1, 0.13, 100, '#ff5a4a'), cardOV('HOME HAIRCUTS', WTi(6, 3) - 0.1, L(7) - 0.05, 0.13, 110, '#ffd400')); }, { look: 'office' });
+// 7. Videos of whipped dalgona coffee went viral. : mum shows off the glass; sparkles
+const dalgona = (t0, t1) => (g, t) => { if (t < t0 || t > t1) return; const S = S2(), a = clamp((t - t0) / 0.2) * clamp((t1 - t) / 0.2), pop = 0.8 + 0.2 * ease((t - t0) / 0.25); g.save(); g.globalAlpha = a; g.translate(WW * 0.74, HH * 0.32); g.scale(pop * S, pop * S); g.rotate(0.08);
+  g.fillStyle = 'rgba(255,255,255,0.35)'; g.strokeStyle = '#141216'; g.lineWidth = 10; g.beginPath(); g.moveTo(-90, -120); g.lineTo(90, -120); g.lineTo(72, 150); g.lineTo(-72, 150); g.closePath(); g.fill(); g.stroke();
+  g.fillStyle = '#f4ecdc'; g.beginPath(); g.moveTo(-84, -20); g.lineTo(84, -20); g.lineTo(72, 146); g.lineTo(-72, 146); g.closePath(); g.fill(); g.fillStyle = '#c8823a'; g.beginPath(); g.moveTo(-90, -120); g.lineTo(90, -120); g.lineTo(86, -20); g.lineTo(-86, -20); g.closePath(); g.fill();
+  g.fillStyle = '#d8964a'; for (let i = 0; i < 5; i++) { g.beginPath(); g.arc(-60 + i * 30, -126 - Math.sin(i * 1.7) * 14, 30, Math.PI, 0); g.fill(); } g.lineWidth = 10; g.strokeStyle = '#141216'; g.beginPath(); g.moveTo(-90, -120); g.lineTo(90, -120); g.lineTo(72, 150); g.lineTo(-72, 150); g.closePath(); g.stroke(); g.restore(); };
+shot(L(7), (t) => { const u = u01(t, L(7), L(8)); stand(famB, AD4(0.6, 0, 0.9), Math.PI / 2 + 0.5, t, 'happy'); famB.root.updateMatrixWorld(true); const gp = headC(famB).addScaledVector(ROTF(famB), 0.35).addScaledVector(ROTL(famB), -0.18).add(V(0, -0.1, 0)); arm(famB, 'Right', gp);
+  GLASS.visible = true; GLASS.position.copy(gp).add(V(0, 0.08, 0)); lookM(AD4(2.2, 1.35, 1.6), AD4(2.0, 1.3, 1.45), AD4(0.7, 1.1, 0.9), AD4(0.7, 1.15, 0.9), u, 44, 40, t, 0.3); shadowR = 5;
+  OV = both(dalgona(L(7) + 0.3, L(8)), (g, tt) => { FXR.sparkle(GLASS.position, (tt - L(7) - 0.5) % 0.8); }, cardOV('DALGONA COFFEE', WTi(7, 2) - 0.1, L(8) - 0.05, 0.13, 100, '#ffd400'), popOV('VIRAL!', WTi(7, 6) - 0.1, L(8), 0.3, 0.5, 90, '#ffffff', '#e8141c')); }, { look: 'office' });
+// 8. Old games came back: ludo, carrom, and cards. : a carrom board on the floor, the family around it
+shot(L(8), (t) => { const u = u01(t, L(8), L(9)); CARROM.visible = true; CARROM.position.copy(AD4(0.9, 0, 0.6)); const C = AD4(0.9, 0, 0.6);
+  [[famA, 0.8, 0], [kid, -0.75, Math.PI], [nani, 0, -Math.PI / 2], [famB, 0, Math.PI / 2]].forEach(([c, d, ry], i) => { const P = i < 2 ? C.clone().add(V(d, 0, 0)) : C.clone().add(V(0, 0, i === 2 ? 0.75 : -0.75)); place(c, P, ry + Math.PI / 2 * (i < 2 ? -1 : 0) + (i < 2 ? 0 : 0)); c.root.lookAt(C.x, 0, C.z); c.root.rotation.set(0, Math.atan2(C.x - P.x, C.z - P.z), 0); sit(c, t, 0.12, 0, { legF: 0.25 }); face(c, ['happy', 'laugh', 'happy', 'smug'][i]); });
+  kid.root.updateMatrixWorld(true); arm(kid, 'Right', C.clone().add(V(-0.3, 0.12 + Math.abs(Math.sin(t * 4)) * 0.05, 0.05)));
+  lookM(AD4(2.4, 1.8, 2.0), AD4(2.1, 1.6, 1.8), AD4(0.9, 0.3, 0.6), AD4(0.9, 0.3, 0.6), u, 46, 42, t, 0.3); shadowR = 5;
+  OV = both(popOV('LUDO', WTi(8, 4) - 0.05, L(9), 0.25, 0.14, 100, '#ffffff', '#2a9a3a'), popOV('CARROM', WTi(8, 5) - 0.05, L(9), 0.5, 0.22, 100, '#141216', '#ffd400'), popOV('CARDS', WTi(8, 7) - 0.05, L(9), 0.75, 0.14, 100, '#ffffff', '#1a6ab0')); }, { look: 'night' });
+// 9. Neighbours lowered baskets from balconies, and volunteers delivered food to the elderly.
+const T9 = WTi(9, 6) - 0.15;
+shot(L(9), (t) => { const u = u01(t, L(9), T9); indSet('day'); const p = INB[13], k = ease(u01(t, L(9), L(9) + 2.2)); stand(nani, p.clone().add(V(0, 0, -0.05)), 0, t, 'happy'); nani.root.updateMatrixWorld(true); const hand = p.clone().add(V(0, 1.1, 0.75)); arm(nani, 'Right', hand);
+  const by = lerp(hand.y - 0.4, 1.0, k); BASKET.visible = true; BASKET.position.set(hand.x, by, hand.z + 0.05); ROPE.visible = true; ROPE.position.set(hand.x, (hand.y + by + 0.13) / 2, hand.z + 0.05); ROPE.scale.set(1, Math.max(0.01, hand.y - by - 0.13), 1);
+  stand(WALK[3], V(hand.x + 0.3, 0.15, IND.z - 5.4), Math.PI + 0.3, t, 'happy'); maskVis(WALK[3], true); headLook(WALK[3], headC(nani), 0.6);
+  lookM(V(hand.x - 3.2, 1.3, IND.z - 1.2), V(hand.x - 2.8, 1.5, IND.z - 1.6), V(hand.x, 2.6, IND.z - 6), V(hand.x, 3.4, IND.z - 6), u, 50, 50, t, 0.3); shadowR = 10;
+  OV = cardOV('BASKETS FROM BALCONIES', L(9) + 0.3, T9, 0.13, 80, '#ffd400'); }, { look: 'indday' });
+shot(T9, (t) => { const u = u01(t, T9, L(10)); indSet('day'); stand(WALK[6], ID(3.5, 0.15, -6.4), 0.2, t, 'happy'); stand(WALK[0], ID(3.6, 0.15, -5.1), Math.PI + 0.15, t, 'happy'); maskVis(WALK[0], true);
+  WALK[0].root.updateMatrixWorld(true); const hb = headC(WALK[0]).addScaledVector(ROTF(WALK[0]), 0.4).add(V(0, -0.45, 0)); arm(WALK[0], 'Right', hb); arm(WALK[6], 'Left', hb.clone().add(V(0.05, 0.02, -0.12))); const b = SHOPBAGS[0]; b.visible = true; b.position.copy(hb).add(V(0, 0.02, 0)); b.quaternion.identity();
+  lookM(ID(5.8, 1.5, -3.6), ID(5.4, 1.45, -3.9), ID(3.5, 1.1, -5.8), ID(3.5, 1.15, -5.8), u, 46, 42, t, 0.3); shadowR = 8;
+  OV = both(cardOV('VOLUNTEERS', T9 + 0.05, L(10) - 0.05, 0.13, 110, '#ffd400'), (g, tt) => FXR.sparkle(headC(WALK[6]).add(V(0, 0.3, 0)), (tt - T9 - 0.6) % 1.2)); }, { look: 'indday' });
+// 10. But being shut in was hard. Many felt lonely, anxious, and afraid. : a young man alone in his room at night
+shot(L(10), (t) => { const u = u01(t, L(10), L(11)); place(student, RD7(0.3, 0, 0.3), -0.6); sit(student, t, 0.1, 0, { legF: 0.3 }); BACKPACK.visible = false; face(student, ['sad', 'worried', 'worried', 'sad'][Math.min(3, Math.floor(u * 4))]); headTurn(student, 0, 0.25);
+  lookM(RD7(-1.2, 1.9, 1.3), RD7(-1.0, 1.7, 1.2), RD7(0.3, 0.4, 0.2), RD7(0.3, 0.45, 0.2), u, 52, 46, t, 0.2); shadowR = 5;
+  OV = both(popOV('LONELY', WTi(10, 8) - 0.05, L(11), 0.5, 0.12, 96, '#ffffff'), popOV('ANXIOUS', WTi(10, 9) - 0.05, L(11), 0.5, 0.19, 96, '#ffffff'), popOV('AFRAID', WTi(10, 11) - 0.05, L(11), 0.5, 0.26, 96, '#ff5a4a')); }, { look: 'night', after: () => { BACKPACK.visible = true; } });
+// 11. Video calls became the only way to see grandparents. : the child waves at grandma on the phone
+shot(L(11), (t) => { const u = u01(t, L(11), L(12)); place(kid, AD4(-0.62, 0, 0.8), -Math.PI / 2); sit(kid, t, 0.42, 0, { legF: 0.3 }); holdPhone(kid, CALL, t, 'laugh'); kid.root.updateMatrixWorld(true); arm(kid, 'Left', headC(kid).addScaledVector(ROTL(kid), 0.28).add(V(0, 0.15 + Math.sin(t * 8) * 0.05, 0)));
+  stand(famB, AD4(-0.1, 0, 1.3), -Math.PI / 2 - 0.5, t, 'happy'); lookM(AD4(0.3, 1.1, 1.5), AD4(0.15, 1.05, 1.3), AD4(-0.62, 0.8, 0.8), AD4(-0.62, 0.85, 0.8), u, 46, 42, t, 0.3); shadowR = 5;
+  OV = both(phoneOV(CALL, WTi(11, 2), L(12), 0.1), cardOV('VIDEO CALLS', L(11) + 0.1, L(12) - 0.05, 0.06, 90, '#ffd400')); }, { look: 'night', ...phoneAfter });
+// 12. The Aarogya Setu app, launched on April 2nd, was downloaded by 50 million people in under two weeks.
+const T12 = WTi(12, 8) - 0.15;
+shot(L(12), (t) => { const u = u01(t, L(12), T12); indSet('day'); indWalk(t, 4, { mask: true, off: 18 - L(12) * 1.1 }); stand(WALK[1], ID(1.2, 0.15, -5.6), 0.4, t, 'neutral'); maskVis(WALK[1], true); holdPhone(WALK[1], SETU, t, 'neutral');
+  lookM(ID(2.6, 1.5, -3.6), ID(2.4, 1.45, -3.9), ID(1.2, 1.2, -5.6), ID(1.2, 1.25, -5.6), u, 44, 40, t, 0.3); shadowR = 8;
+  OV = both(phoneOV(SETU, L(12) + 0.6, T12, 0.12), cardOV('APRIL 2, 2020', L(12) + 0.1, T12, 0.06, 80, '#ffd400')); }, { look: 'indday', ...phoneAfter });
+shot(T12, (t) => { const u = u01(t, T12, L(13)); indSet('day'); indWalk(t, 8, { mask: true, off: 4 - T12 * 1.1 }); lookM(ID(-17, 7, -1), ID(-14, 5.5, -1.5), ID(6, 0.8, -5.5), ID(7, 0.8, -5.5), u, 46, 46, t, 0.3); shadowR = 22;
+  OV = both(countOV(50, WTi(12, 10) - 0.1, (n, k) => n + ' MILLION' + (k >= 1 ? '+' : ''), 0.14, 130, '#2aa84a', 'DOWNLOADS', 0.21, 0, 0.9), cardOV('IN UNDER TWO WEEKS', WTi(12, 14), L(13) - 0.05, 0.28, 70, '#ffffff')); }, { look: 'indday' });
+// 13. Some even said the lockdown brought families closer. : dinner on the floor, everyone laughing
+shot(L(13), (t) => { const u = u01(t, L(13), L(14)); const C = AD4(0.8, 0, 0.6); [[famA, 0], [famB, 1.57], [nani, 3.14], [kid, 4.71]].forEach(([c, a], i) => { const P = C.clone().add(V(Math.sin(a) * 0.75, 0, Math.cos(a) * 0.75)); place(c, P, Math.atan2(C.x - P.x, C.z - P.z)); sit(c, t, 0.12, 0, { legF: 0.25 }); face(c, Math.sin(t * 3 + i) > -0.2 ? 'laugh' : 'happy');
+  const pl = PLATES[i]; pl.visible = true; pl.position.copy(vl(P, C, 0.45)).setY(0.03); pl.rotation.set(Math.PI / 2, 0, 0); });
+  lookM(AD4(2.6, 1.7, 2.1), AD4(2.3, 1.5, 1.9), AD4(0.8, 0.4, 0.6), AD4(0.8, 0.45, 0.6), u, 48, 44, t, 0.3); shadowR = 5;
+  OV = both(cardOV('CLOSER TOGETHER', WTi(13, 5) - 0.1, L(14) - 0.05, 0.13, 110, '#ffd400'), (g, tt) => FXR.sparkle(headC(nani).add(V(0, 0.35, 0)), (tt - L(13)) % 0.9)); }, { look: 'night' });
+// 14. But one group could never stay home: the heroes in PPE kits... : the ward, a doctor in full PPE; next-episode card
+shot(L(NEXT), (t) => { const u = u01(t, L(NEXT), L(CTA)); ppeOn(true); pats.forEach((p, i) => { inBed(p, BEDS[i], t, { lean: 0.2 }); face(p, i === 1 ? 'sleepy' : 'dazed'); }); heartTex.redraw(t);
+  walkAlong(doc, [WD4(-3.5, 0, 1.6), WD4(1.5, 0, 0.6)], (t - L(NEXT)) * 0.8, { k: 0.9 }); face(doc, 'stern');
+  lookM(WD4(1.6, 1.4, 3.2), WD4(1.2, 1.4, 2.8), WD4(-2.4, 1.3, 1.3), WD4(-1.4, 1.3, 1.0), u, 44, 42, t, 0.3); shadowR = 8;
+  OV = both((g, tt) => FXR.sweat(headC(doc), tt), cardOV('NEXT EPISODE', L(NEXT) + 0.3, L(CTA), 0.13, 60, '#ffffff'), cardOV(NEXT_TITLE, L(NEXT) + 0.5, L(CTA), 0.19, 104, '#ffd400')); }, { look: 'ward', after: () => ppeOn(false) });
+}
+//__EP8__
 // end card (every episode): like + subscribe over the dimmed virus scene, then fade
 shot(L(CTA), (t) => { const u = u01(t, L(CTA), DUR); virusTick(t); lookM(V(VOID.x + 3, VOID.y + 1.0, VOID.z + 13), V(VOID.x + 3.5, VOID.y + 1.2, VOID.z + 15), V(VOID.x, VOID.y, VOID.z), V(VOID.x, VOID.y, VOID.z), u, 40, 40, t, 0.2); shadowR = 12; U.uFade.value = clamp((t - (DUR - 0.5)) / 0.45);
   OV = (g, tt) => { const S = S2(), k = ease((tt - L(CTA)) / 0.35); g.save(); g.globalAlpha = 0.7 * k; g.fillStyle = '#05070f'; g.fillRect(0, 0, WW, HH); g.restore();
@@ -1253,7 +1631,13 @@ function renderShot(S, t) { if (lastAfter) { lastAfter(); lastAfter = null; } re
   SR.RIM.dir.value.copy(KEYDIR).transformDirection(camera.matrixWorldInverse);
   post.bokeh.enabled = false;
   U.uTime.value = t; post.render(); }
+const FXR = makeFX(og, WW, HH, camera);
+const XF = NEW ? 0.3 : 0;
 function frame(t) { let i = 0; for (let k = 0; k < SHOTS.length; k++) if (t >= SHOTS[k].t0) i = k; const S = SHOTS[i];
-  og.clearRect(0, 0, WW, HH); renderShot(S, t); og.drawImage(canvas, 0, 0); if (OV && !Q.has('noov')) OV(og, t);   // ?noov=1: no cards (thumbnail frames)
+  og.clearRect(0, 0, WW, HH); const xf = S.xf ?? XF;
+  if (i > 0 && xf > 0 && t < S.t0 + xf) { renderShot(SHOTS[i - 1], t); og.drawImage(canvas, 0, 0); if (OV && !Q.has('noov')) OV(og, t);
+    renderShot(S, t); og.globalAlpha = ease((t - S.t0) / xf); og.drawImage(canvas, 0, 0); if (OV && !Q.has('noov')) OV(og, t); og.globalAlpha = 1; }
+  else { renderShot(S, t); og.drawImage(canvas, 0, 0); if (OV && !Q.has('noov')) OV(og, t); }
   return out2.toDataURL('image/jpeg', 0.96); }
+if (Q.has('cues')) console.log('SHOTT ' + JSON.stringify(SHOTS.map(s => +s.t0.toFixed(3))));
 window.__SR = SR; window.__cam = camera; window.__T = THREE; window.__scene = scene; window.SHOTT = SHOTS.map(s => s.t0); window.DUR = Math.min(DUR, +(Q.get('dur') || 1e9)); window.frame = frame; window.FL = FL; window.ready = true;

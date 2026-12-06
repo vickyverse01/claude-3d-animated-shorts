@@ -1,0 +1,927 @@
+{
+ "duration": 75.89,
+ "lines": [
+  {
+   "id": "l00",
+   "text": "March 2020. India's cities ran on the work of millions of migrant workers.",
+   "start": 0.15,
+   "end": 5.401,
+   "words": [
+    {
+     "w": "March",
+     "t": 0.15
+    },
+    {
+     "w": "2020.",
+     "t": 0.541
+    },
+    {
+     "w": "India's",
+     "t": 1.1
+    },
+    {
+     "w": "cities",
+     "t": 1.602
+    },
+    {
+     "w": "ran",
+     "t": 2.049
+    },
+    {
+     "w": "on",
+     "t": 2.329
+    },
+    {
+     "w": "the",
+     "t": 2.552
+    },
+    {
+     "w": "work",
+     "t": 2.831
+    },
+    {
+     "w": "of",
+     "t": 3.167
+    },
+    {
+     "w": "millions",
+     "t": 3.39
+    },
+    {
+     "w": "of",
+     "t": 3.949
+    },
+    {
+     "w": "migrant",
+     "t": 4.172
+    },
+    {
+     "w": "workers.",
+     "t": 4.675
+    }
+   ]
+  },
+  {
+   "id": "l01",
+   "text": "Builders, drivers, cooks, and factory hands, far from their villages.",
+   "start": 5.751,
+   "end": 9.746,
+   "words": [
+    {
+     "w": "Builders,",
+     "t": 5.751
+    },
+    {
+     "w": "drivers,",
+     "t": 6.34
+    },
+    {
+     "w": "cooks,",
+     "t": 6.887
+    },
+    {
+     "w": "and",
+     "t": 7.349
+    },
+    {
+     "w": "factory",
+     "t": 7.559
+    },
+    {
+     "w": "hands,",
+     "t": 7.938
+    },
+    {
+     "w": "far",
+     "t": 8.4
+    },
+    {
+     "w": "from",
+     "t": 8.611
+    },
+    {
+     "w": "their",
+     "t": 8.863
+    },
+    {
+     "w": "villages.",
+     "t": 9.157
+    }
+   ]
+  },
+  {
+   "id": "l02",
+   "text": "When the lockdown came, the work stopped overnight. So did the wages.",
+   "start": 10.096,
+   "end": 14.057,
+   "words": [
+    {
+     "w": "When",
+     "t": 10.096
+    },
+    {
+     "w": "the",
+     "t": 10.357
+    },
+    {
+     "w": "lockdown",
+     "t": 10.575
+    },
+    {
+     "w": "came,",
+     "t": 11.01
+    },
+    {
+     "w": "the",
+     "t": 11.446
+    },
+    {
+     "w": "work",
+     "t": 11.663
+    },
+    {
+     "w": "stopped",
+     "t": 11.924
+    },
+    {
+     "w": "overnight.",
+     "t": 12.316
+    },
+    {
+     "w": "So",
+     "t": 12.969
+    },
+    {
+     "w": "did",
+     "t": 13.143
+    },
+    {
+     "w": "the",
+     "t": 13.361
+    },
+    {
+     "w": "wages.",
+     "t": 13.578
+    }
+   ]
+  },
+  {
+   "id": "l03",
+   "text": "With rent due and no food left, many decided to go home.",
+   "start": 14.407,
+   "end": 18.027,
+   "words": [
+    {
+     "w": "With",
+     "t": 14.407
+    },
+    {
+     "w": "rent",
+     "t": 14.697
+    },
+    {
+     "w": "due",
+     "t": 14.986
+    },
+    {
+     "w": "and",
+     "t": 15.228
+    },
+    {
+     "w": "no",
+     "t": 15.469
+    },
+    {
+     "w": "food",
+     "t": 15.662
+    },
+    {
+     "w": "left,",
+     "t": 15.952
+    },
+    {
+     "w": "many",
+     "t": 16.434
+    },
+    {
+     "w": "decided",
+     "t": 16.724
+    },
+    {
+     "w": "to",
+     "t": 17.159
+    },
+    {
+     "w": "go",
+     "t": 17.352
+    },
+    {
+     "w": "home.",
+     "t": 17.545
+    }
+   ]
+  },
+  {
+   "id": "l04",
+   "text": "But there were no trains, and no buses.",
+   "start": 18.377,
+   "end": 20.496,
+   "words": [
+    {
+     "w": "But",
+     "t": 18.377
+    },
+    {
+     "w": "there",
+     "t": 18.574
+    },
+    {
+     "w": "were",
+     "t": 18.848
+    },
+    {
+     "w": "no",
+     "t": 19.084
+    },
+    {
+     "w": "trains,",
+     "t": 19.241
+    },
+    {
+     "w": "and",
+     "t": 19.712
+    },
+    {
+     "w": "no",
+     "t": 19.908
+    },
+    {
+     "w": "buses.",
+     "t": 20.065
+    }
+   ]
+  },
+  {
+   "id": "l05",
+   "text": "On March 28th, thousands crowded Delhi's Anand Vihar bus terminal, hoping for a ride.",
+   "start": 20.847,
+   "end": 26.918,
+   "words": [
+    {
+     "w": "On",
+     "t": 20.847
+    },
+    {
+     "w": "March",
+     "t": 21.069
+    },
+    {
+     "w": "28th,",
+     "t": 21.459
+    },
+    {
+     "w": "thousands",
+     "t": 22.016
+    },
+    {
+     "w": "crowded",
+     "t": 22.629
+    },
+    {
+     "w": "Delhi's",
+     "t": 23.13
+    },
+    {
+     "w": "Anand",
+     "t": 23.631
+    },
+    {
+     "w": "Vihar",
+     "t": 24.021
+    },
+    {
+     "w": "bus",
+     "t": 24.411
+    },
+    {
+     "w": "terminal,",
+     "t": 24.69
+    },
+    {
+     "w": "hoping",
+     "t": 25.469
+    },
+    {
+     "w": "for",
+     "t": 25.915
+    },
+    {
+     "w": "a",
+     "t": 26.193
+    },
+    {
+     "w": "ride.",
+     "t": 26.361
+    }
+   ]
+  },
+  {
+   "id": "l06",
+   "text": "So they began to walk. Hundreds of kilometres, under a hot sun.",
+   "start": 27.268,
+   "end": 30.91,
+   "words": [
+    {
+     "w": "So",
+     "t": 27.268
+    },
+    {
+     "w": "they",
+     "t": 27.439
+    },
+    {
+     "w": "began",
+     "t": 27.696
+    },
+    {
+     "w": "to",
+     "t": 27.996
+    },
+    {
+     "w": "walk.",
+     "t": 28.167
+    },
+    {
+     "w": "Hundreds",
+     "t": 28.596
+    },
+    {
+     "w": "of",
+     "t": 29.025
+    },
+    {
+     "w": "kilometres,",
+     "t": 29.196
+    },
+    {
+     "w": "under",
+     "t": 29.882
+    },
+    {
+     "w": "a",
+     "t": 30.182
+    },
+    {
+     "w": "hot",
+     "t": 30.31
+    },
+    {
+     "w": "sun.",
+     "t": 30.525
+    }
+   ]
+  },
+  {
+   "id": "l07",
+   "text": "Fathers carried children on their shoulders, and mothers carried their homes on their heads.",
+   "start": 31.26,
+   "end": 36.006,
+   "words": [
+    {
+     "w": "Fathers",
+     "t": 31.26
+    },
+    {
+     "w": "carried",
+     "t": 31.638
+    },
+    {
+     "w": "children",
+     "t": 32.016
+    },
+    {
+     "w": "on",
+     "t": 32.436
+    },
+    {
+     "w": "their",
+     "t": 32.604
+    },
+    {
+     "w": "shoulders,",
+     "t": 32.898
+    },
+    {
+     "w": "and",
+     "t": 33.528
+    },
+    {
+     "w": "mothers",
+     "t": 33.738
+    },
+    {
+     "w": "carried",
+     "t": 34.116
+    },
+    {
+     "w": "their",
+     "t": 34.494
+    },
+    {
+     "w": "homes",
+     "t": 34.788
+    },
+    {
+     "w": "on",
+     "t": 35.082
+    },
+    {
+     "w": "their",
+     "t": 35.25
+    },
+    {
+     "w": "heads.",
+     "t": 35.544
+    }
+   ]
+  },
+  {
+   "id": "l08",
+   "text": "On May 1st, special Shramik trains finally began carrying workers home.",
+   "start": 36.356,
+   "end": 40.985,
+   "words": [
+    {
+     "w": "On",
+     "t": 36.356
+    },
+    {
+     "w": "May",
+     "t": 36.564
+    },
+    {
+     "w": "1st,",
+     "t": 36.824
+    },
+    {
+     "w": "special",
+     "t": 37.292
+    },
+    {
+     "w": "Shramik",
+     "t": 37.76
+    },
+    {
+     "w": "trains",
+     "t": 38.228
+    },
+    {
+     "w": "finally",
+     "t": 38.645
+    },
+    {
+     "w": "began",
+     "t": 39.113
+    },
+    {
+     "w": "carrying",
+     "t": 39.477
+    },
+    {
+     "w": "workers",
+     "t": 39.997
+    },
+    {
+     "w": "home.",
+     "t": 40.465
+    }
+   ]
+  },
+  {
+   "id": "l09",
+   "text": "But a week later, near Aurangabad, 16 exhausted workers asleep on a railway track were killed by a goods train.",
+   "start": 41.335,
+   "end": 48.487,
+   "words": [
+    {
+     "w": "But",
+     "t": 41.335
+    },
+    {
+     "w": "a",
+     "t": 41.589
+    },
+    {
+     "w": "week",
+     "t": 41.741
+    },
+    {
+     "w": "later,",
+     "t": 42.045
+    },
+    {
+     "w": "near",
+     "t": 42.603
+    },
+    {
+     "w": "Aurangabad,",
+     "t": 42.908
+    },
+    {
+     "w": "16",
+     "t": 43.719
+    },
+    {
+     "w": "exhausted",
+     "t": 43.922
+    },
+    {
+     "w": "workers",
+     "t": 44.48
+    },
+    {
+     "w": "asleep",
+     "t": 44.937
+    },
+    {
+     "w": "on",
+     "t": 45.342
+    },
+    {
+     "w": "a",
+     "t": 45.545
+    },
+    {
+     "w": "railway",
+     "t": 45.698
+    },
+    {
+     "w": "track",
+     "t": 46.154
+    },
+    {
+     "w": "were",
+     "t": 46.509
+    },
+    {
+     "w": "killed",
+     "t": 46.813
+    },
+    {
+     "w": "by",
+     "t": 47.219
+    },
+    {
+     "w": "a",
+     "t": 47.422
+    },
+    {
+     "w": "goods",
+     "t": 47.574
+    },
+    {
+     "w": "train.",
+     "t": 47.929
+    }
+   ]
+  },
+  {
+   "id": "l10",
+   "text": "And 15-year-old Jyoti Kumari cycled her injured father 1,200 kilometres, all the way home to Bihar.",
+   "start": 48.837,
+   "end": 55.962,
+   "words": [
+    {
+     "w": "And",
+     "t": 48.837
+    },
+    {
+     "w": "15-year-old",
+     "t": 49.129
+    },
+    {
+     "w": "Jyoti",
+     "t": 49.889
+    },
+    {
+     "w": "Kumari",
+     "t": 50.297
+    },
+    {
+     "w": "cycled",
+     "t": 50.765
+    },
+    {
+     "w": "her",
+     "t": 51.232
+    },
+    {
+     "w": "injured",
+     "t": 51.524
+    },
+    {
+     "w": "father",
+     "t": 52.049
+    },
+    {
+     "w": "1,200",
+     "t": 52.517
+    },
+    {
+     "w": "kilometres,",
+     "t": 52.925
+    },
+    {
+     "w": "all",
+     "t": 53.86
+    },
+    {
+     "w": "the",
+     "t": 54.152
+    },
+    {
+     "w": "way",
+     "t": 54.444
+    },
+    {
+     "w": "home",
+     "t": 54.736
+    },
+    {
+     "w": "to",
+     "t": 55.086
+    },
+    {
+     "w": "Bihar.",
+     "t": 55.32
+    }
+   ]
+  },
+  {
+   "id": "l11",
+   "text": "The Shramik trains carried more than 6 million people.",
+   "start": 56.312,
+   "end": 59.337,
+   "words": [
+    {
+     "w": "The",
+     "t": 56.312
+    },
+    {
+     "w": "Shramik",
+     "t": 56.538
+    },
+    {
+     "w": "trains",
+     "t": 56.944
+    },
+    {
+     "w": "carried",
+     "t": 57.305
+    },
+    {
+     "w": "more",
+     "t": 57.712
+    },
+    {
+     "w": "than",
+     "t": 57.983
+    },
+    {
+     "w": "6",
+     "t": 58.253
+    },
+    {
+     "w": "million",
+     "t": 58.389
+    },
+    {
+     "w": "people.",
+     "t": 58.795
+    }
+   ]
+  },
+  {
+   "id": "l12",
+   "text": "In all, over 10 million workers went back to their home states.",
+   "start": 59.687,
+   "end": 63.103,
+   "words": [
+    {
+     "w": "In",
+     "t": 59.687
+    },
+    {
+     "w": "all,",
+     "t": 59.854
+    },
+    {
+     "w": "over",
+     "t": 60.228
+    },
+    {
+     "w": "10",
+     "t": 60.478
+    },
+    {
+     "w": "million",
+     "t": 60.645
+    },
+    {
+     "w": "workers",
+     "t": 61.02
+    },
+    {
+     "w": "went",
+     "t": 61.395
+    },
+    {
+     "w": "back",
+     "t": 61.645
+    },
+    {
+     "w": "to",
+     "t": 61.895
+    },
+    {
+     "w": "their",
+     "t": 62.062
+    },
+    {
+     "w": "home",
+     "t": 62.353
+    },
+    {
+     "w": "states.",
+     "t": 62.603
+    }
+   ]
+  },
+  {
+   "id": "l13",
+   "text": "Their long walk became one of the defining images of the pandemic.",
+   "start": 63.453,
+   "end": 67.143,
+   "words": [
+    {
+     "w": "Their",
+     "t": 63.453
+    },
+    {
+     "w": "long",
+     "t": 63.768
+    },
+    {
+     "w": "walk",
+     "t": 64.038
+    },
+    {
+     "w": "became",
+     "t": 64.308
+    },
+    {
+     "w": "one",
+     "t": 64.668
+    },
+    {
+     "w": "of",
+     "t": 64.893
+    },
+    {
+     "w": "the",
+     "t": 65.073
+    },
+    {
+     "w": "defining",
+     "t": 65.298
+    },
+    {
+     "w": "images",
+     "t": 65.748
+    },
+    {
+     "w": "of",
+     "t": 66.108
+    },
+    {
+     "w": "the",
+     "t": 66.288
+    },
+    {
+     "w": "pandemic.",
+     "t": 66.513
+    }
+   ]
+  },
+  {
+   "id": "l14",
+   "text": "Back in the cities, everyone else was learning a whole new way to live...",
+   "start": 67.493,
+   "end": 71.208,
+   "words": [
+    {
+     "w": "Back",
+     "t": 67.493
+    },
+    {
+     "w": "in",
+     "t": 67.73
+    },
+    {
+     "w": "the",
+     "t": 67.888
+    },
+    {
+     "w": "cities,",
+     "t": 68.086
+    },
+    {
+     "w": "everyone",
+     "t": 68.56
+    },
+    {
+     "w": "else",
+     "t": 68.955
+    },
+    {
+     "w": "was",
+     "t": 69.193
+    },
+    {
+     "w": "learning",
+     "t": 69.39
+    },
+    {
+     "w": "a",
+     "t": 69.785
+    },
+    {
+     "w": "whole",
+     "t": 69.904
+    },
+    {
+     "w": "new",
+     "t": 70.181
+    },
+    {
+     "w": "way",
+     "t": 70.378
+    },
+    {
+     "w": "to",
+     "t": 70.576
+    },
+    {
+     "w": "live...",
+     "t": 70.734
+    }
+   ]
+  },
+  {
+   "id": "l15",
+   "text": "Like and subscribe, so you don't miss part 7.",
+   "start": 72.758,
+   "end": 75.395,
+   "words": [
+    {
+     "w": "Like",
+     "t": 72.758
+    },
+    {
+     "w": "and",
+     "t": 73.017
+    },
+    {
+     "w": "subscribe,",
+     "t": 73.233
+    },
+    {
+     "w": "so",
+     "t": 73.882
+    },
+    {
+     "w": "you",
+     "t": 74.055
+    },
+    {
+     "w": "don't",
+     "t": 74.271
+    },
+    {
+     "w": "miss",
+     "t": 74.573
+    },
+    {
+     "w": "part",
+     "t": 74.833
+    },
+    {
+     "w": "7.",
+     "t": 75.092
+    }
+   ]
+  }
+ ],
+ "tempo": 1.0,
+ "gapBeforeEnd": 1.2
+}

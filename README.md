@@ -12,6 +12,14 @@ The look and the story formula follow the **RicksClips** YouTube channel ([@Rick
 |---|---|
 | ![skit](references/images/skit-tra-loi-tat-ca.jpg) | ![close-up](references/images/character-closeup.png) |
 
+## Storybook style (new, December 2026)
+Big readable faces, slim robe and tube bodies with hats and hair, a detailed procedural castle hall, slapstick acting, 2D action effects (speed lines, impact bursts, steam, motion lines), short dissolves, word-pop captions, and procedural SFX plus a music bed. It comes from a frame-by-frame study of reference Shorts (see `references/STYLE-STUDY-2026-12.md`). Demo short: `engine/story.html`.
+```bash
+cd engine && PAGE=story.html node render.cjs out/story.mp4 1080 1920 30          # 14.6 s demo, "The Royal Taster"
+python3 ../tools/sfx.py film/story-cues.json out/sfx.wav 14.6                     # sound bed + hits
+ffmpeg -i out/story.mp4 -i out/sfx.wav -c:v copy -c:a aac -shortest out/story-sound.mp4
+```
+
 ## What's inside
 | Path | What it is |
 |---|---|
@@ -21,6 +29,7 @@ The look and the story formula follow the **RicksClips** YouTube channel ([@Rick
 | `engine/world.js`, `engine/post.js` | World and train builder; post chain with ACES grade, bloom, DOF, SMAA and n8ao ambient occlusion |
 | `engine/assets/props/` | Kenney Furniture Kit and KayKit Furniture Bits (both CC0), used for the office and home sets |
 | `tools/` | Free bold Adam narrator (`tts_free.py`, Kokoro, offline) or ElevenLabs voice, with word timings, tempo fit, word-by-word captions, contact sheets |
+| `engine/story.js`, `engine/toon/` | Storybook style: faces, acting, FX, the great hall set, and the demo short |
 | `upstream-2d/` | The original 2D skill, audio and scripts from mromidev (MIT), for reference |
 
 ## Install

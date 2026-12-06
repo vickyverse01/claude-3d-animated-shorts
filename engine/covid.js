@@ -1513,12 +1513,12 @@ function wfh(t) { place(famA, AD4(1.9, 0, -1.55), Math.PI); sit(famA, t, 0.45, 0
 shot(L(1), (t) => { const u = u01(t, L(1), T1); wfh(t); const k = (t - L(1)) * 1.6; walkAlong(kid, [AD4(-1.5, 0, -0.3), AD4(1.5, 0, -0.3)], k % 3, { k: 1.4 }); face(kid, 'laugh');
   lookM(AD4(0.4, 1.6, 1.2), AD4(0.6, 1.5, 0.8), AD4(1.9, 0.95, -1.9), AD4(1.9, 1.0, -2.0), u, 48, 44, t, 0.3); shadowR = 6;
   OV = cardOV('OFFICE → KITCHEN TABLE', L(1) + 0.1, T1, 0.13, 84, '#ffd400'); }, { look: 'office' });
-shot(T1, (t) => { const u = u01(t, T1, L(2)); wfh(t); lookM(AD4(2.25, 1.22, -1.35), AD4(2.15, 1.18, -1.45), AD4(1.9, 0.92, -2.25), AD4(1.9, 0.92, -2.25), u, 42, 38, t, 0.2); shadowR = 4;
+shot(T1, (t) => { const u = u01(t, T1, L(2)); wfh(t); lookM(AD4(2.95, 1.75, -0.95), AD4(2.8, 1.65, -1.1), AD4(1.9, 0.85, -2.25), AD4(1.9, 0.85, -2.25), u, 44, 40, t, 0.2); shadowR = 4;
   OV = cardOV('WORK FROM HOME', T1 + 0.05, L(2) - 0.05, 0.13, 110, '#ffd400'); }, { look: 'office' });
 // 2. Schools shut, and classes moved online, often on one family phone. : the child on the sofa with the phone
 const T2 = WTi(2, 3) - 0.15;
 const kidPhone = (t, mood) => { place(kid, AD4(-0.62, 0, 0.8), -Math.PI / 2); sit(kid, t, 0.42, 0, { legF: 0.3 }); holdPhone(kid, CLASS, t, mood); };
-shot(L(2), (t) => { const u = u01(t, L(2), T2); kidPhone(t, 'neutral'); lookM(AD4(0.6, 1.0, 1.9), AD4(0.4, 0.95, 1.6), AD4(-0.62, 0.75, 0.8), AD4(-0.62, 0.8, 0.8), u, 46, 42, t, 0.3); shadowR = 5;
+shot(L(2), (t) => { const u = u01(t, L(2), T2); kidPhone(t, 'neutral'); lookM(AD4(-1.8, 1.1, 1.5), AD4(-1.6, 1.05, 1.35), AD4(-0.62, 0.85, 0.8), AD4(-0.62, 0.9, 0.8), u, 46, 42, t, 0.3); shadowR = 5;
   OV = cardOV('SCHOOLS SHUT', L(2) + 0.1, T2, 0.13, 110, '#ff5a4a'); }, { look: 'office', ...phoneAfter });
 shot(T2, (t) => { const u = u01(t, T2, L(3)); kidPhone(t, 'stern'); lookM(AD4(0.2, 0.95, 1.3), AD4(0.1, 0.92, 1.15), AD4(-0.62, 0.8, 0.8), AD4(-0.62, 0.8, 0.8), u, 44, 40, t, 0.3); shadowR = 5;
   OV = both(phoneOV(CLASS, T2 + 0.05, L(3), 0.1), cardOV('ONLINE CLASSES', T2 + 0.05, L(3) - 0.05, 0.06, 90, '#ffd400')); }, { look: 'office', ...phoneAfter });

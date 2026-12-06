@@ -197,11 +197,14 @@ function build(o, pos = new THREE.Vector3(), ry = 0) {
     tunic: [[0, -0.1], [0.14, -0.1], [0.152, -0.04], [0.152, 0.2], [0.148, 0.36], [0.115, 0.46], [0.06, 0.5], [0, 0.505]],
     bean: (o.roundBottom ? [[0, -0.2], [0.12, -0.19], [0.22, -0.16], [0.29, -0.11], [0.33, -0.03], [0.335, 0.06], [0.32, 0.18], [0.285, 0.31], [0.23, 0.42], [0.14, 0.5], [0, 0.522]]   // pear: wider at the bottom (owner 2026-11-10)   // egg/pill bottom like the RicksClips cast (owner 2026-11-10)
       : [[0, -0.12], [0.19, -0.115], [0.28, -0.06], [0.31, 0.08], [0.31, 0.26], [0.29, 0.4], [0.22, 0.48], [0.09, 0.515], [0, 0.52]]).map(([r, y]) => [r * BWK, y]),
-    puffer: [[0, -0.06], [0.16, -0.06], [0.185, 0.0], [0.19, 0.1], [0.185, 0.2], [0.19, 0.3], [0.17, 0.4], [0.12, 0.47], [0.07, 0.505], [0, 0.51]] }[RK ? 'bean' : o.style];
+    // storybook bodies (2026-12-06): a slim tube (shirt/tunic) and a long robe that hides the thighs, head ~1.4x wider than the body
+    tube: [[0, -0.15], [0.15, -0.145], [0.195, -0.11], [0.205, 0.05], [0.205, 0.3], [0.19, 0.42], [0.14, 0.495], [0.06, 0.518], [0, 0.52]].map(([r, y]) => [r * BWK, y]),
+    robe: [[0, -0.8], [0.27, -0.8], [0.275, -0.76], [0.25, -0.45], [0.225, -0.1], [0.208, 0.2], [0.2, 0.36], [0.17, 0.46], [0.11, 0.51], [0, 0.522]].map(([r, y]) => [r * BWK, y]),
+    puffer: [[0, -0.06], [0.16, -0.06], [0.185, 0.0], [0.19, 0.1], [0.185, 0.2], [0.19, 0.3], [0.17, 0.4], [0.12, 0.47], [0.07, 0.505], [0, 0.51]] }[RK ? (o.body || 'bean') : o.style];
   const sc = h / 0.5, torso = new THREE.Group(); torso.position.set(hx, hy - 0.02, hz);
   const lg = new THREE.LatheGeometry(prof.map(([r, y]) => new THREE.Vector2(r, y * sc)), RK ? 32 : o.style === 'puffer' ? 14 : 10);
   const lgF = RK ? lg : lg.toNonIndexed(); if (!RK) lgF.computeVertexNormals(); const body = mesh(lgF, jm); if (RK && o.inkPx) body.add(new THREE.Mesh(body.geometry, inkPx(o.inkPx))); else ink(body, RK ? (o.bodyInk ?? 0.05) : 0.005); body.children[0].geometry = lg; body.scale.z = RK ? 0.75 : 0.8; torso.add(body);
-  const FZ = 0.31 * BWK * 0.75;
+  const FZ = (o.body ? 0.205 : 0.31) * BWK * 0.75;
   const nDet0 = torso.children.length;
   if (RK) { const det = o.details || [];
     for (const d of det) {
@@ -279,7 +282,7 @@ function build(o, pos = new THREE.Vector3(), ry = 0) {
   B('Spine1').attach(torso);
   if (RK) { const limbG = new THREE.Group(); scene.add(limbG);
     for (const d of dyn) { const s2 = d.side === 'Left' ? 1 : -1, a = new THREE.Object3D();
-      if (d.from) {} else if (d.kind === 'arm') a.position.set(s2 * 0.255 * BWK, 0.37 * sc, -0.01); else a.position.set(s2 * 0.1, -0.06 * sc, 0.0);   // inside the outline: upper third of the side / under the bottom
+      if (d.from) {} else if (d.kind === 'arm') a.position.set(s2 * (o.body ? 0.175 : 0.255) * BWK, (o.body ? 0.4 : 0.37) * sc, -0.01); else a.position.set(s2 * 0.1, -0.06 * sc, 0.0);   // inside the outline: upper third of the side / under the bottom
       if (!d.from) { torso.add(a); d.from = a; } const g = new THREE.CylinderGeometry(d.r, d.r, 1, 7); g.translate(0, 0.5, 0); const lm = d.kind === 'leg' || d.kind === 'shin' ? legM : armM; d.mesh = mesh(g, lm); limbG.add(d.mesh);
       const j = mesh(new THREE.SphereGeometry(d.r, 10, 8), lm); d.mesh.add(j); d.cap = j; } }
   // neck + head
@@ -320,6 +323,37 @@ function build(o, pos = new THREE.Vector3(), ry = 0) {
       const top = mesh(new THREE.SphereGeometry(r * 1.02, 24, 8, 0, Math.PI * 2, 0, Math.PI * 0.18), hm2); top.position.y = r * 0.82 - r * 1.02 * Math.cos(Math.PI * 0.18) + r * 0.05; head.add(top);
       const vis = mesh(new THREE.CylinderGeometry(r * 0.75, r * 0.75, 0.012, 20, 1, false, -Math.PI / 2, Math.PI), hm2, { ink: 0.003 }); vis.position.set(0, r * 0.4, r * 0.62); vis.rotation.x = 0.12; head.add(vis);
       const star = mesh(new THREE.CylinderGeometry(r * 0.11, r * 0.11, 0.008, 5), toon('#d3262c', { rim: 0 }), { cast: false }); star.rotation.x = Math.PI / 2; star.position.set(0, r * 0.66, r * 1.04); head.add(star); } }
+  // ---- storybook hair + hats (2026-12-06). All use the screen-pixel outline when o.inkPx is set. ----
+  const outl = (m, k = 1) => { if (RK && o.inkPx) m.add(new THREE.Mesh(m.geometry, inkPx(o.inkPx * k))); else ink(m, 0.006); return m; };
+  const flat = (c) => toon(c, { rim: 0.15, kick: 0, flat2: true });
+  if (o.hair) { const hc = flat(o.hairCol || '#6b3f22');
+    if (o.hair === 'bowl') { const cap = outl(mesh(new THREE.SphereGeometry(r * 1.06, 40, 20, 0, Math.PI * 2, 0, 1.12), hc)); cap.rotation.x = -0.32; cap.position.y = r * 0.02; head.add(cap);
+      const part = mesh(new THREE.TorusGeometry(r * 0.55, 0.008, 4, 16, 1.0), toon('#3a2214', { rim: 0, kick: 0, flat2: true }), { cast: false }); part.rotation.set(-Math.PI / 2 + 0.25, 0, Math.PI / 2 - 0.5); part.position.set(0, r * 0.88, r * 0.15); head.add(part); }
+    if (o.hair === 'bun') { const cap = outl(mesh(new THREE.SphereGeometry(r * 1.05, 40, 16, 0, Math.PI * 2, 0, 1.0), hc)); cap.rotation.x = -0.15; head.add(cap);
+      const bun = outl(mesh(new THREE.SphereGeometry(r * 0.3, 20, 14), hc)); bun.position.set(0, r * 1.15, -r * 0.1); head.add(bun);
+      const pin = mesh(new THREE.CylinderGeometry(0.008, 0.008, r * 0.9, 6), flat(o.pinCol || '#e8c040')); pin.rotation.z = 1.2; pin.position.copy(bun.position); head.add(pin); }
+    if (o.hair === 'quiff') { const cap = outl(mesh(new THREE.SphereGeometry(r * 1.06, 40, 16, 0, Math.PI * 2, 0, 1.05), hc)); cap.rotation.x = -0.25; head.add(cap);
+      const q = outl(mesh(new THREE.CapsuleGeometry(r * 0.32, r * 0.7, 6, 16), hc)); q.rotation.set(0.5, 0, Math.PI / 2); q.position.set(0, r * 1.02, r * 0.38); q.scale.set(1, 1, 0.8); head.add(q); }
+    if (o.hair === 'tuft') for (const sd of [-1, 1]) { const tf = outl(mesh(new THREE.SphereGeometry(r * 0.26, 16, 12), hc)); tf.scale.set(0.6, 1, 1); tf.position.set(sd * r * 0.95, r * 0.15, -r * 0.1); head.add(tf); } }
+  if (o.hat === 'tophat') { const hm3 = flat(o.hatCol || '#16151a'); const crown = outl(mesh(new THREE.CylinderGeometry(r * 0.66, r * 0.62, r * 1.05, 32), hm3)); crown.position.y = r * 1.25; head.add(crown);
+    const brim = outl(mesh(new THREE.CylinderGeometry(r * 1.05, r * 1.05, r * 0.06, 36), hm3)); brim.position.y = r * 0.74; brim.scale.z = 0.92; head.add(brim);
+    const band = mesh(new THREE.CylinderGeometry(r * 0.635, r * 0.635, r * 0.18, 32, 1, true), flat(o.bandCol || '#d9a83a')); band.position.y = r * 0.88; head.add(band); }
+  if (o.hat === 'crown') { const gold = new THREE.MeshStandardMaterial({ color: o.hatCol || '#f2b632', metalness: 0.7, roughness: 0.3, emissive: '#5a3a00', emissiveIntensity: 0.25 });
+    const ring = new THREE.Group(); const n = 7; const band = outl(mesh(new THREE.CylinderGeometry(r * 0.72, r * 0.68, r * 0.28, 28, 1, true), gold), 0.7); band.material.side = THREE.DoubleSide; ring.add(band);
+    for (let i = 0; i < n; i++) { const a = i / n * Math.PI * 2, sp = outl(mesh(new THREE.ConeGeometry(r * 0.13, r * 0.36, 4), gold), 0.6); sp.position.set(Math.sin(a) * r * 0.7, r * 0.3, Math.cos(a) * r * 0.7); ring.add(sp);
+      const gem = mesh(new THREE.SphereGeometry(r * 0.06, 8, 6), new THREE.MeshBasicMaterial({ color: ['#e2263a', '#2a6be2', '#20b060'][i % 3] })); gem.position.set(Math.sin(a) * r * 0.73, 0, Math.cos(a) * r * 0.73); ring.add(gem); }
+    ring.position.y = r * 0.9; ring.rotation.z = 0.06; head.add(ring); }
+  if (o.hat === 'scholar') { const hm3 = flat(o.hatCol || '#1b1a24'); const crown = outl(mesh(new THREE.CylinderGeometry(r * 0.78, r * 0.86, r * 0.42, 28), hm3)); crown.position.y = r * 0.92; head.add(crown);
+    const top = outl(mesh(new THREE.BoxGeometry(r * 2.3, r * 0.06, r * 1.25), hm3)); top.position.y = r * 1.16; head.add(top);
+    const trim = mesh(new THREE.BoxGeometry(r * 2.32, r * 0.03, r * 1.27), flat(o.bandCol || '#e3b23c')); trim.position.y = r * 1.12; head.add(trim);
+    for (const sd of [-1, 1]) { const tas = outl(mesh(new THREE.SphereGeometry(r * 0.09, 10, 8), flat(o.tasselCol || '#d23a2a')), 0.6); tas.position.set(sd * r * 1.15, r * 1.08, 0); head.add(tas); } }
+  if (o.hat === 'helmet') { const steel = new THREE.MeshStandardMaterial({ color: o.hatCol || '#a9aeb8', metalness: 0.6, roughness: 0.35 });
+    const dome = outl(mesh(new THREE.SphereGeometry(r * 1.08, 32, 16, 0, Math.PI * 2, 0, 1.2), steel)); dome.position.y = r * 0.22; dome.rotation.x = -0.12; head.add(dome);
+    const brimH = outl(mesh(new THREE.TorusGeometry(r * 1.0, r * 0.06, 6, 32), steel), 0.6); brimH.rotation.x = Math.PI / 2 - 0.12; brimH.position.y = r * 0.6; head.add(brimH);
+    if (o.noseGuard) { const nose = outl(mesh(new THREE.BoxGeometry(r * 0.1, r * 0.55, r * 0.05), steel), 0.6); nose.position.set(0, r * 0.12, r * 1.07); head.add(nose); }
+    if (o.plume) { const pl = outl(mesh(new THREE.SphereGeometry(r * 0.3, 14, 10), flat(o.plume)), 0.7); pl.scale.set(0.35, 1, 1.4); pl.position.set(0, r * 1.25, -r * 0.1); head.add(pl); } }
+  if (o.hat === 'chef') { const wm = flat('#fbfaf6'); const band = outl(mesh(new THREE.CylinderGeometry(r * 0.8, r * 0.8, r * 0.4, 28), wm)); band.position.y = r * 0.95; head.add(band);
+    for (const [x, z] of [[0, 0], [-0.4, 0.1], [0.4, 0.1], [0, -0.35], [0, 0.4]]) { const puff = outl(mesh(new THREE.SphereGeometry(r * 0.48, 18, 14), wm), 0.7); puff.position.set(x * r, r * 1.4, z * r); head.add(puff); } }
   B('Head').attach(head);
   const mixer = new THREE.AnimationMixer(root); const actions = Object.fromEntries(Object.keys(CLIPS).map(k => [k, mixer.clipAction(CLIPS[k])]));
   if (o.clip) { actions[o.clip].play(); mixer.setTime(o.at || 0); }
@@ -397,7 +431,7 @@ function updateLimbs(c) { if (!c.dyn) return; c.root.updateMatrixWorld(true); co
     const L = _a.distanceTo(_b); d.mesh.position.copy(_a); d.mesh.quaternion.setFromUnitVectors(_y, _b.sub(_a).normalize()); d.mesh.scale.set(sc, Math.max(L, 1e-3), sc);
     d.cap.scale.set(1, sc / Math.max(L, 1e-3), 1); d.cap.position.y = 1; } }
 // clipAt(c, clip, t): sample a Mixamo clip straight into the bones (no mixer cache, so it mixes safely with IK poses)
-function clipAt(c, clip, t) { if (!c._tr) c._tr = {}; if (!c._tr[clip]) { const cl = CLIPS[clip]; c._tr[clip] = { dur: cl.duration, tr: cl.tracks.map(tk => { const pn = THREE.PropertyBinding.parseTrackName(tk.name); const b = c.root.getObjectByName(pn.nodeName); return b ? [b, pn.propertyName, tk.createInterpolant(), tk.ValueTypeName] : null; }).filter(Boolean) }; }
+function clipAt(c, clip, t) { if (!c._tr) c._tr = {}; if (!c._tr[clip]) { const cl = CLIPS[clip]; c._tr[clip] = { dur: cl.duration, tr: cl.tracks.map(tk => { const pn = THREE.PropertyBinding.parseTrackName(tk.name); const b = c.root.getObjectByName(pn.nodeName); return b && !(b === c.root && pn.propertyName !== 'quaternion') ? [b, pn.propertyName, tk.createInterpolant(), tk.ValueTypeName] : null; }).filter(Boolean) }; }
   const T = c._tr[clip], tt = ((t % T.dur) + T.dur) % T.dur;
   for (const [b, prop, ip] of T.tr) { const v = ip.evaluate(tt); if (prop === 'quaternion') b.quaternion.set(v[0], v[1], v[2], v[3]); else if (prop === 'position') b.position.set(v[0], v[1], v[2]); else if (prop === 'scale') b.scale.set(v[0], v[1], v[2]); }
   c.root.updateMatrixWorld(true); }

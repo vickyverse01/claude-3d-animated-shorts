@@ -121,8 +121,8 @@ PLAN = {
  's21': [S(0, 'tv', 'in'), S(1, 'parade', 'R', lower=('KYIV', 'May Day, 1986'))],
  's22': [S(0, 'map:fallout', 'map', w=1.6), S(1, 'map:zone', 'map', w=1.4), S(1, 'village', 'in'), S(2, 'red_forest', 'in', lower=('THE RED FOREST', 'near Reactor 4'))],
  's23': [S(0, 'doctor', 'in'), S(1, 'candles', 'in'), S(1, 'village', 'out')],
- 's24': [S(0, 'nsc_slide', 'in', lower=('NEW SAFE CONFINEMENT', 'slid into place in 2016')), S(1, 'arch_ground', 'up'), S(2, 'arch_wide', 'out')],
- 's25': [S(0, 'trees_block', 'in'), S(1, 'wolves', 'R'), S(1, 'horses', 'L'), S(2, 'drone_night', 'in'), S(3, 'map:war', 'map', w=1.6), S(3, 'arch_hole', 'in'), S(4, 'arch_ground', 'L')],
- 's26': [S(0, 'smoke_dawn', 'in'), S(1, 'arch_ground', 'in'), S(2, 'ferris_dusk', 'in', title=('In memory of those who died,', 'and the liquidators who contained the disaster.'))],
+ 's24': [S(0, 'nsc_slide', 'in', lower=('NEW SAFE CONFINEMENT', 'slid into place in 2016')), S(1, 'arch_wide', 'R'), S(2, 'nsc_slide', 'out')],
+ 's25': [S(0, 'trees_block', 'in'), S(1, 'wolves', 'R'), S(1, 'horses', 'L'), S(2, 'drone_night', 'in'), S(3, 'map:war', 'map', w=1.6), S(3, 'arch_hole', 'in'), S(4, 'arch_wide', 'L')],
+ 's26': [S(0, 'smoke_dawn', 'in'), S(1, 'arch_wide', 'in'), S(2, 'ferris_dusk', 'in', title=('In memory of those who died,', 'and the liquidators who contained the disaster.'))],
  's27': [S(0, 'ferris_dusk', 'out', title=('Thanks for watching', 'Subscribe for more untold history'))],
 }

@@ -28,7 +28,7 @@ def load_shot(s):
     s = apply_move(dict(s))
     im = cv2.cvtColor(cv2.imread(s['img']), cv2.COLOR_BGR2RGB).astype(np.float32)
     h0, w0 = im.shape[:2]
-    S = 2.0                                                    # upscale once so close framings stay sharp
+    S = 2.0 if w0 < 1700 else 1.0                              # upscale once so close framings stay sharp (v2 stills are already 2016 px)
     im = cv2.resize(im, (int(w0 * S), int(h0 * S)), interpolation=cv2.INTER_LANCZOS4)
     d = np.asarray(Image.open(s['depth']).convert('L')).astype(np.float32) / 255.0
     d = cv2.resize(d, (im.shape[1], im.shape[0]), interpolation=cv2.INTER_CUBIC)

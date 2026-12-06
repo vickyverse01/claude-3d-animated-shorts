@@ -8,7 +8,7 @@ from voice import sentences, gap_after, LEAD, dur_of
 REAL = os.environ.get('REAL', 'real2')
 FIRE = {'explosion', 'fire_trucks', 'roof_fire', 'graphite_roof', 'smoke_dawn', 'core_open', 'wreck_aerial', 'arch_hole', 'liquidators', 'surge', 'helicopters'}
 MAXSHOT = 3.4   # v2: faster cutting, split long shots of one still into several moves
-ALT = {'in': ['R', 'out', 'L'], 'out': ['L', 'in', 'R'], 'L': ['in', 'R', 'out'], 'R': ['out', 'L', 'in'], 'up': ['in', 'L'], 'dn': ['out', 'R'], 'det': ['out', 'L']}; OUT = 'out_real'; VD = 'voice_adam'
+ALT = {'in': ['R', 'out', 'L'], 'out': ['L', 'in', 'R'], 'L': ['in', 'R', 'out'], 'R': ['out', 'L', 'in'], 'up': ['in', 'L'], 'dn': ['out', 'R'], 'det': ['out', 'L']}; OUT = os.environ.get('OUT', 'out_v2'); VD = 'voice_adam'
 T = json.load(open(f'timing_{VD}.json')); CAP = {sid: cap for sid, cap, txt, d in SCENES}; TXT = {sid: txt for sid, cap, txt, d in SCENES}
 
 def sentence_starts(sid):

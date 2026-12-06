@@ -12,9 +12,9 @@ FONT_R = '/usr/share/fonts/truetype/dejavu/DejaVuSerif.ttf'
 
 def ease(u): u = max(0.0, min(1.0, u)); return u * u * (3 - 2 * u)
 
-MOVES = {'in': dict(z=(1.0, 1.14), c0=(0.5, 0.5), c1=(0.5, 0.47)), 'out': dict(z=(1.16, 1.0), c0=(0.5, 0.47), c1=(0.5, 0.5)),
-         'L': dict(z=(1.18, 1.2), c0=(0.56, 0.5), c1=(0.44, 0.5)), 'R': dict(z=(1.18, 1.2), c0=(0.44, 0.5), c1=(0.56, 0.5)),
-         'up': dict(z=(1.2, 1.22), c0=(0.5, 0.56), c1=(0.5, 0.44)), 'dn': dict(z=(1.2, 1.22), c0=(0.5, 0.44), c1=(0.5, 0.56))}
+MOVES = {'in': dict(z=(1.0, 1.24), c0=(0.5, 0.5), c1=(0.5, 0.46)), 'out': dict(z=(1.26, 1.0), c0=(0.5, 0.46), c1=(0.5, 0.5)),   # v2: bolder moves
+         'L': dict(z=(1.25, 1.3), c0=(0.6, 0.5), c1=(0.4, 0.5)), 'R': dict(z=(1.25, 1.3), c0=(0.4, 0.5), c1=(0.6, 0.5)),
+         'up': dict(z=(1.28, 1.32), c0=(0.5, 0.6), c1=(0.5, 0.4)), 'dn': dict(z=(1.28, 1.32), c0=(0.5, 0.4), c1=(0.5, 0.6))}
 def apply_move(s):
     mv = s.get('mv')
     if mv == 'det':
@@ -53,7 +53,7 @@ def shot_frame(sh, u):
     # base framing: fit the image width to the frame at z=1 (images are 16:9-ish)
     base = iw / W
     vw = W * base / z
-    par = sh.get('par', 0.05)
+    par = sh.get('par', 0.075)
     # camera translation relative to the shot start drives parallax (near pixels shift more)
     mx = (cx - c0[0]) * iw; my = (cy - c0[1]) * ih
     dz = (z / (z0 * 1.04) - 1.0)                                         # dolly in: near things grow faster
@@ -70,6 +70,21 @@ def particles(n, seed, col=(255, 226, 168)):
     rnd = random.Random(seed)
     return [dict(x=rnd.uniform(0, W), y=rnd.uniform(H * 0.2, H), r=rnd.uniform(1.2, 4.5), vx=rnd.uniform(-14, 14), vy=rnd.uniform(-10, 6),
                  a=rnd.uniform(0.15, 0.5), ph=rnd.uniform(0, 6.3)) for _ in range(n)], col
+
+def embers(n, seed):
+    rnd = random.Random(seed)
+    return [dict(x=rnd.uniform(0, W), y=rnd.uniform(0, H), r=rnd.uniform(1.0, 3.6), vx=rnd.uniform(-30, 30), vy=rnd.uniform(-140, -50),
+                 a=rnd.uniform(0.5, 1.0), ph=rnd.uniform(0, 6.3)) for _ in range(n)]
+
+def draw_embers(img, E, t):
+    """glowing orange sparks rising and drifting (v2: moving fire on fire scenes)"""
+    ov = Image.new('RGBA', (W, H), (0, 0, 0, 0)); dr = ImageDraw.Draw(ov)
+    for p in E:
+        x = (p['x'] + p['vx'] * t + 40 * math.sin(1.3 * t + p['ph'])) % W; y = (p['y'] + p['vy'] * t) % H
+        a = p['a'] * (0.55 + 0.45 * math.sin(9 * t + p['ph'])); r = p['r']
+        dr.ellipse([x - r * 2.6, y - r * 2.6, x + r * 2.6, y + r * 2.6], fill=(255, 120, 30, int(70 * a)))
+        dr.ellipse([x - r, y - r, x + r, y + r], fill=(255, 214, 140, int(255 * a)))
+    img.alpha_composite(ov.filter(ImageFilter.GaussianBlur(1.0)))
 
 def draw_particles(img, P, t):
     ps, col = P
@@ -159,7 +174,7 @@ def render_shots(out, shots, lower=None, chapter=None, dust=90, seed='x', fade_i
     shots = [load_shot(s) for s in shots]
     t0 = 0.0
     for s in shots: s['t0'] = t0; t0 += s['dur']
-    dur = t0; P = particles(dust, seed)
+    dur = t0; P = particles(dust, seed); E = embers(110, str(seed) + 'e')
     ff = subprocess.Popen(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-',
                            '-c:v', 'libx264', '-crf', '18', '-preset', 'veryfast', '-pix_fmt', 'yuv420p', out + '.tmp.mp4'], stdin=subprocess.PIPE)
     n = int(round(dur * FPS))
@@ -171,7 +186,8 @@ def render_shots(out, shots, lower=None, chapter=None, dust=90, seed='x', fade_i
             p = shots[k - 1]; b = shot_frame(p, min(1.0, (t - p['t0']) / p['dur']))
             w = ease((t - s['t0']) / XF); a = a * w + b * (1 - w)
         img = Image.fromarray(np.clip(a, 0, 255).astype(np.uint8)).convert('RGBA')
-        if dust and 'map' not in s and not s.get('black'): draw_particles(img, P, t)
+        if s.get('fx') == 'embers': draw_embers(img, E, t)
+        elif dust and 'map' not in s and not s.get('black'): draw_particles(img, P, t)
         if lower: lower_third(img, t, *lower)
         elif chapter and 'map' not in shots[0]: chapter_title(img, t, chapter)
         elif chapter: chapter_title(img, t, chapter, t0=0.6 + shots[0]['dur'])
@@ -179,7 +195,9 @@ def render_shots(out, shots, lower=None, chapter=None, dust=90, seed='x', fade_i
             if q.get('lower'): lower_third(img, t, *q['lower'], t0=q['t0'] + 0.5, hold=3.2)
             if q.get('title'): title_card(img, t - q['t0'], *q['title'], dur=q['dur'])
             if q.get('card'): text_card(img, t - q['t0'], *q['card'], dur=q['dur'])
-        fr = grade(np.asarray(img.convert('RGB')).astype(np.float32), t, i)
+        fr = np.asarray(img.convert('RGB')).astype(np.float32)
+        if s.get('fx') == 'embers': fr = fr * (1.0 + 0.035 * math.sin(11 * t) + 0.025 * math.sin(17.3 * t + 1))   # firelight flicker
+        fr = grade(fr, t, i)
         f = min(1, t / fade_in if fade_in else 1, (dur - t) / fade_out if fade_out else 1)
         if f < 1: fr = (fr * max(0, f)).astype(np.uint8)
         ff.stdin.write(fr.tobytes())

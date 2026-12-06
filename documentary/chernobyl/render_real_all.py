@@ -5,7 +5,10 @@ import os, sys, json, subprocess
 from plan_real import PLAN
 from story import SCENES
 from voice import sentences, gap_after, LEAD, dur_of
-REAL = os.environ.get('REAL', 'real'); OUT = 'out_real'; VD = 'voice_adam'
+REAL = os.environ.get('REAL', 'real2')
+FIRE = {'explosion', 'fire_trucks', 'roof_fire', 'graphite_roof', 'smoke_dawn', 'core_open', 'wreck_aerial', 'arch_hole', 'liquidators', 'surge', 'helicopters'}
+MAXSHOT = 3.4   # v2: faster cutting, split long shots of one still into several moves
+ALT = {'in': ['R', 'out', 'L'], 'out': ['L', 'in', 'R'], 'L': ['in', 'R', 'out'], 'R': ['out', 'L', 'in'], 'up': ['in', 'L'], 'dn': ['out', 'R'], 'det': ['out', 'L']}; OUT = 'out_real'; VD = 'voice_adam'
 T = json.load(open(f'timing_{VD}.json')); CAP = {sid: cap for sid, cap, txt, d in SCENES}; TXT = {sid: txt for sid, cap, txt, d in SCENES}
 
 def sentence_starts(sid):
@@ -30,7 +33,22 @@ def scene_shots(sid):
             if sh['src'].startswith('map:'): q['map'] = sh['src'][4:]
             elif sh['src'] == 'black': q['black'] = True
             else: q['img'] = f'{REAL}/{sh["src"]}.jpg'; q['depth'] = f'{REAL}/{sh["src"]}_depth.png'
-            q['dur'] = d; shots.append(q)
+            q['dur'] = d
+            if sh['src'] in FIRE: q['fx'] = 'embers'
+            src = sh['src']
+            if 'img' in q and not q.get('title') and d > MAXSHOT * 1.25:
+                n = int(d // MAXSHOT + (1 if d % MAXSHOT > 1.2 else 0)); n = max(2, n)
+                for m in range(n):
+                    qq = dict(q); qq['dur'] = d / n
+                    if m > 0:
+                        for kk in ('lower', 'z', 'c0', 'c1', 'c'): qq.pop(kk, None)
+                        mv = ALT.get(q['mv'], ['in'])[(m - 1) % len(ALT.get(q['mv'], ['in']))]
+                        if m == 1 and q['mv'] != 'det':
+                            import random as _r; rr = _r.Random(f'{sid}{src}{j}')
+                            mv = 'det'; qq['c'] = (rr.uniform(0.3, 0.7), rr.uniform(0.38, 0.65)); qq['z'] = (1.45, 1.6)
+                        qq['mv'] = mv
+                    shots.append(qq)
+            else: shots.append(q)
     # keep frame count exact: last shot absorbs rounding
     return shots
 

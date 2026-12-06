@@ -348,8 +348,9 @@ function build(o, pos = new THREE.Vector3(), ry = 0) {
     const trim = mesh(new THREE.BoxGeometry(r * 2.32, r * 0.03, r * 1.27), flat(o.bandCol || '#e3b23c')); trim.position.y = r * 1.12; head.add(trim);
     for (const sd of [-1, 1]) { const tas = outl(mesh(new THREE.SphereGeometry(r * 0.09, 10, 8), flat(o.tasselCol || '#d23a2a')), 0.6); tas.position.set(sd * r * 1.15, r * 1.08, 0); head.add(tas); } }
   if (o.hat === 'helmet') { const steel = new THREE.MeshStandardMaterial({ color: o.hatCol || '#a9aeb8', metalness: 0.6, roughness: 0.35 });
-    const dome = outl(mesh(new THREE.SphereGeometry(r * 1.08, 32, 16, 0, Math.PI * 2, 0, 1.45), steel)); dome.position.y = r * 0.05; head.add(dome);
-    const nose = outl(mesh(new THREE.BoxGeometry(r * 0.1, r * 0.55, r * 0.05), steel), 0.6); nose.position.set(0, r * 0.12, r * 1.07); head.add(nose);
+    const dome = outl(mesh(new THREE.SphereGeometry(r * 1.08, 32, 16, 0, Math.PI * 2, 0, 1.2), steel)); dome.position.y = r * 0.22; dome.rotation.x = -0.12; head.add(dome);
+    const brimH = outl(mesh(new THREE.TorusGeometry(r * 1.0, r * 0.06, 6, 32), steel), 0.6); brimH.rotation.x = Math.PI / 2 - 0.12; brimH.position.y = r * 0.6; head.add(brimH);
+    if (o.noseGuard) { const nose = outl(mesh(new THREE.BoxGeometry(r * 0.1, r * 0.55, r * 0.05), steel), 0.6); nose.position.set(0, r * 0.12, r * 1.07); head.add(nose); }
     if (o.plume) { const pl = outl(mesh(new THREE.SphereGeometry(r * 0.3, 14, 10), flat(o.plume)), 0.7); pl.scale.set(0.35, 1, 1.4); pl.position.set(0, r * 1.25, -r * 0.1); head.add(pl); } }
   if (o.hat === 'chef') { const wm = flat('#fbfaf6'); const band = outl(mesh(new THREE.CylinderGeometry(r * 0.8, r * 0.8, r * 0.4, 28), wm)); band.position.y = r * 0.95; head.add(band);
     for (const [x, z] of [[0, 0], [-0.4, 0.1], [0.4, 0.1], [0, -0.35], [0, 0.4]]) { const puff = outl(mesh(new THREE.SphereGeometry(r * 0.48, 18, 14), wm), 0.7); puff.position.set(x * r, r * 1.4, z * r); head.add(puff); } }
@@ -430,7 +431,7 @@ function updateLimbs(c) { if (!c.dyn) return; c.root.updateMatrixWorld(true); co
     const L = _a.distanceTo(_b); d.mesh.position.copy(_a); d.mesh.quaternion.setFromUnitVectors(_y, _b.sub(_a).normalize()); d.mesh.scale.set(sc, Math.max(L, 1e-3), sc);
     d.cap.scale.set(1, sc / Math.max(L, 1e-3), 1); d.cap.position.y = 1; } }
 // clipAt(c, clip, t): sample a Mixamo clip straight into the bones (no mixer cache, so it mixes safely with IK poses)
-function clipAt(c, clip, t) { if (!c._tr) c._tr = {}; if (!c._tr[clip]) { const cl = CLIPS[clip]; c._tr[clip] = { dur: cl.duration, tr: cl.tracks.map(tk => { const pn = THREE.PropertyBinding.parseTrackName(tk.name); const b = c.root.getObjectByName(pn.nodeName); return b ? [b, pn.propertyName, tk.createInterpolant(), tk.ValueTypeName] : null; }).filter(Boolean) }; }
+function clipAt(c, clip, t) { if (!c._tr) c._tr = {}; if (!c._tr[clip]) { const cl = CLIPS[clip]; c._tr[clip] = { dur: cl.duration, tr: cl.tracks.map(tk => { const pn = THREE.PropertyBinding.parseTrackName(tk.name); const b = c.root.getObjectByName(pn.nodeName); return b && !(b === c.root && pn.propertyName !== 'quaternion') ? [b, pn.propertyName, tk.createInterpolant(), tk.ValueTypeName] : null; }).filter(Boolean) }; }
   const T = c._tr[clip], tt = ((t % T.dur) + T.dur) % T.dur;
   for (const [b, prop, ip] of T.tr) { const v = ip.evaluate(tt); if (prop === 'quaternion') b.quaternion.set(v[0], v[1], v[2], v[3]); else if (prop === 'position') b.position.set(v[0], v[1], v[2]); else if (prop === 'scale') b.scale.set(v[0], v[1], v[2]); }
   c.root.updateMatrixWorld(true); }

@@ -2,7 +2,7 @@
 // SMAA, and the studio grade (ACES + exposure, warm/purple grade, sun rays, vignette, grain) as one custom Effect.
 // Returns adapters with the same names main.js used for the three/examples chain (grade.uniforms, bloomPass, bokeh).
 import * as THREE from 'three';
-import { EffectComposer, RenderPass, EffectPass, BloomEffect, DepthOfFieldEffect, SMAAEffect, SMAAPreset, Effect, BlendFunction } from 'postprocessing';
+import { EffectComposer, RenderPass, EffectPass, BloomEffect, DepthOfFieldEffect, SMAAEffect, SMAAPreset, Effect, BlendFunction, EffectAttribute } from 'postprocessing';
 
 export function makePost({ renderer, scene, camera, W, H, RAYS_GLSL }) {
   renderer.toneMapping = THREE.NoToneMapping;   // tone mapping happens in the grade effect (HDR buffer before it)
@@ -43,5 +43,18 @@ export function makePost({ renderer, scene, camera, W, H, RAYS_GLSL }) {
   const render = () => { uniforms.uExp.value = renderer.toneMappingExposure; composer.render(); };
   // optional ambient occlusion (n8ao) right after the scene render: contact shadows in corners / under furniture (office set, 2026-11-10)
   const addAO = async (o = {}) => { const { N8AOPostPass } = await import('n8ao'); const ao = new N8AOPostPass(scene, camera, W, H); Object.assign(ao.configuration, { aoRadius: 0.9, distanceFalloff: 0.8, intensity: 2.6, color: new THREE.Color('#3a2a22'), halfRes: false }, o); composer.passes.splice(1, 0, ao); ao.renderToScreen = false; return ao; };
-  return { composer, grade, bloomPass, bokeh, render, addAO };
+  // painterly ink edges on the WORLD (storybook style, 2026-12-06): a depth-discontinuity line in screen pixels, so props and sets
+  // read as illustrated like the reference Shorts. Characters already carry their own outline. Call once: post.addInk({ px: 2 }).
+  const addInk = (o = {}) => { const IU = new Map(Object.entries({ uPx: o.px ?? 2.0, uThr: o.thr ?? 0.035, uInk: new THREE.Vector3(...(o.col || [0.16, 0.1, 0.09])), uAmt: o.amt ?? 0.85, uFar: o.far ?? 40 }).map(([k, v]) => [k, new THREE.Uniform(v)]));
+    const f = `uniform float uPx, uThr, uAmt, uFar; uniform vec3 uInk;
+      float vz(vec2 p){ return -getViewZ(readDepth(p)); }
+      void mainImage(const in vec4 inputColor, const in vec2 uv, const in float depth, out vec4 outputColor){
+        vec2 o = texelSize * uPx * (resolution.y / 1000.0) * vec2(1.0, 1.0); float c = -getViewZ(depth);
+        float a = vz(uv + vec2(o.x, 0.0)), b = vz(uv - vec2(o.x, 0.0)), d = vz(uv + vec2(0.0, o.y)), e = vz(uv - vec2(0.0, o.y));
+        float lap = abs(a + b + d + e - 4.0 * c) / max(c, 0.05);   // second difference: creases and silhouettes, not slopes
+        float edge = smoothstep(uThr, uThr * 2.2, lap) * (1.0 - smoothstep(uFar * 0.6, uFar, c));
+        outputColor = vec4(mix(inputColor.rgb, uInk * inputColor.rgb * 0.6 + uInk * 0.4, edge * uAmt), inputColor.a); }`;
+    class InkEffect extends Effect { constructor() { super('InkEffect', f, { attributes: EffectAttribute.DEPTH, uniforms: IU }); } }
+    const pass = new EffectPass(camera, new InkEffect()); const i = composer.passes.indexOf(dofPass); composer.addPass(pass, i); return Object.fromEntries(IU); };
+  return { composer, grade, bloomPass, bokeh, render, addAO, addInk };
 }

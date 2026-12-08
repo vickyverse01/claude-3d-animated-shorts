@@ -11,3 +11,7 @@ engine/assets/props/polyhaven/
 work/
 engine/covid_r*.html
 engine/covid_r*.js
+
+# generated caption overlays (rebuilt by tools/covid_episode.sh)
+engine/films/covid/ep0[4-9]/cap/
+engine/films/covid/ep[1-9][0-9]/cap/
